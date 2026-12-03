@@ -49,9 +49,11 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
         baseline = y + LINE_HEIGHT * 0.75
         css.append(timeline.shown(f"{name}-l{index}", line.at))
         texts: list[str] = []
-        covers: list[tuple[str, float, float]] = []
+        covers: list[tuple[str, float, float, bool]] = []
+        starts: list[int] = []  # each segment's column
         column, clock = 0, line.at
-        for segment in line.segments:
+        for position, segment in enumerate(line.segments):
+            starts.append(column)
             length = len(segment.text)
             stripped = segment.text.rstrip()
             lead = len(stripped) - len(stripped.lstrip())
@@ -83,23 +85,31 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
                     f"{{transform:translateX(0);animation-timing-function:steps({length},end)}}"
                     f"{percent(end, total)},100%{{transform:translateX({shift:.1f}px)}}}}"
                 )
-                covers.append((animation, PAD_X + column * CHAR_WIDTH, shift))
+                covers.append((animation, PAD_X + column * CHAR_WIDTH, shift, line.followed(position)))
                 clock = end
             column += length
         body.append(f'<g class="a" style="animation-name:{name}-l{index}">{"".join(texts)}')
-        for animation, x, shift in covers:
-            body.append(
+        for animation, x, shift, followed in covers:
+            cover = (
                 f'<g class="a cover" style="animation-name:{animation}">'
                 f'<rect x="{x:.1f}" y="{y:.1f}" width="{shift + CHAR_WIDTH:.1f}" height="{LINE_HEIGHT}"'
                 f' fill="{theme["bg"]}"/></g>'
             )
+            if followed:  # clipped to its run, so it never slides over the text after it
+                cover = (
+                    f'<clipPath id="{animation}-run"><rect x="{x:.1f}" y="{y:.1f}" width="{shift:.1f}"'
+                    f' height="{LINE_HEIGHT}"/></clipPath><g clip-path="url(#{animation}-run)">{cover}</g>'
+                )
+            body.append(cover)
         body.append("</g>")
         if line.caret_until is not None:
             x = PAD_X + column * CHAR_WIDTH
             ride = ""
-            if covers:  # the caret starts where the last typed text starts, and rides its cover
-                animation, x, _ = covers[-1]
-                ride = f' class="a" style="animation-name:{animation}"'
+            after = line.caret_after
+            if after is not None:  # it starts where the last typed text starts, and rides its cover
+                x = PAD_X + starts[after] * CHAR_WIDTH
+                if line.segments[after].text:
+                    ride = f' class="a" style="animation-name:{name}-t{index}-{starts[after]}"'
             css.append(timeline.caret(name, index, line.caret_until))
             body.append(
                 f'<g class="a caret" style="animation-name:{name}-k{index}"><g{ride}>'

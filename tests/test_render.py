@@ -202,3 +202,60 @@ def test_html_clips_that_stop_get_a_replay_button_once_every_play_is_done(spec):
 
 def test_svg_has_no_replay_button(spec):
     assert "replay" not in built(spec, "loop = false", svg.render).lower()
+
+
+BORDERED = """
+label = "x"
+cols = 12
+[[step]]
+at = 0
+lines = ["│ [type 0.3]ab[/][type 0.2][bold]cd[/][/] │"]
+caret = true
+"""
+
+
+def test_svg_clips_a_typing_cover_to_its_run_when_text_follows_it(spec):
+    clip = load(spec(BORDERED))
+    out = svg.render(clip, timeline.build(clip), "zt-x")
+    # A cover slides right as its run is typed, so it's clipped to the run, to never hide the text after it.
+    runs = re.findall(r'<clipPath id="(zt-x-t0-\d)-run"><rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', out)
+    assert runs == [("zt-x-t0-2", "40.8", "16.8"), ("zt-x-t0-4", "57.6", "16.8")]
+    assert '<g clip-path="url(#zt-x-t0-2-run)"><g class="a cover" style="animation-name:zt-x-t0-2">' in out
+    # The caret rides the last run's cover, rather than sitting at the end of the line.
+    assert re.search(r'<g class="a caret" [^>]*><g class="a" style="animation-name:zt-x-t0-4"><rect [^>]*x="57.6"', out)
+    # A run at the end of its line has nothing to hide, so its cover isn't clipped.
+    ending = load(spec(BORDERED.replace("[/] │", "[/]"), "ending.toml"))
+    out = svg.render(ending, timeline.build(ending), "zt-x")
+    assert "zt-x-t0-2-run" in out and "zt-x-t0-4-run" not in out
+
+
+def test_html_holds_a_typed_run_at_its_full_width_when_text_follows_it(spec):
+    clip = load(spec(BORDERED))
+    out = html.render(clip, timeline.build(clip), "zt-x")
+    # A run grows as it's typed. Held in a box as wide as it'll be, the text after it stays put,
+    # and the caret, in the last run's box, follows the typing.
+    first = '<span class="zt-x-type " style="animation-name:zt-x-t0-1">ab</span>'
+    second = '<span class="zt-x-type zt-x-bold" style="animation-name:zt-x-t0-2">cd</span>'
+    caret = '<span class="zt-x-caret" style="animation-name:zt-x-k0"><i></i></span>'
+    hold = '<span class="zt-x-hold" style="width:2ch">'
+    assert f"│ {hold}{first}</span>{hold}{second}{caret}</span> │</div>" in out
+    assert ".zt-x-hold{display:inline-block;vertical-align:bottom}" in out
+    # A run at the end of its line pushes nothing along, so it isn't held.
+    ending = load(spec(BORDERED.replace("[/] │", "[/]"), "ending.toml"))
+    out = html.render(ending, timeline.build(ending), "zt-x")
+    assert out.count('<span class="zt-x-hold"') == 1 and 'cd</span><span class="zt-x-caret"' in out
+    plain = load(spec(BORDERED.replace("[/] │", "[/]").replace("[type 0.3]ab[/]", "ab"), "plain.toml"))
+    assert "-hold" not in html.render(plain, timeline.build(plain), "zt-x")
+
+
+@pytest.mark.parametrize("render", [svg.render, html.render])
+def test_a_terminal_chat_ends_with_the_caret_inside_its_empty_prompt_box(spec, render):
+    clip = load(spec('label = "x"\ncols = 20\n[[message]]\nrole = "user"\ntext = "hi"\n'))
+    built = timeline.build(clip)
+    final = len(built.lines) - 2
+    out = render(clip, built, "zt-x")
+    if render is svg.render:  # after "│ > ", four columns in
+        assert re.search(rf'animation-name:zt-x-k{final}"><g><rect class="blink" x="57.6"', out)
+    else:
+        caret = f'<span class="zt-x-caret" style="animation-name:zt-x-k{final}"><i></i></span>'
+        assert f'<span class="zt-x-hold" style="width:0ch">{caret}</span>' in out

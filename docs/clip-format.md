@@ -197,7 +197,7 @@ text = "They are. Add `zoetty check docs/clips/*.toml` to your CI workflow."
 The clip is drawn as a coding agent in a terminal:
 
 - A user's message is typed into a prompt box, at `typing_speed`.
-- An assistant's turn starts with the caret blinking on an empty row for `think` seconds. Then the reply appears a row at a time, as fast as `stream_speed` streams it.
+- An assistant's turn starts with the caret blinking on an empty row for `think` seconds. Then the reply streams in a character at a time, at `stream_speed`.
 - A tool shows `● name(cmd)`, then its output after `run` seconds, a line at a time `line_gap` apart.
 - The clip ends on an empty prompt box with the caret blinking.
 
