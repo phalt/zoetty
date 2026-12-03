@@ -2,30 +2,29 @@
 
 ## 0.3.0
 
-- Chat clips: a spec with `[[message]]` entries shows a conversation with an AI assistant or coding agent, with `user`, `assistant` and `tool` messages. Terminal clips with `[[run]]` and `[[step]]` build exactly as before.
-- Three chat styles: `style = "terminal"` for a terminal coding agent, `"panel"` for an editor's agent panel with a card per tool call, and `"bubbles"` for a chat app with a composer. Every theme preset works with all three.
-- Assistant replies are markdown, and stream in after a thinking indicator. Tool cards show a running dot, then their output and a tick, or a cross with `status = "error"`.
-- `zoetty record` records tool messages the way it records runs. It runs an assistant message's `exec`, such as `claude -p` or `llm`, with the last user message on stdin, and saves the reply. zoetty never calls a model itself.
-- `expect` lists phrases a message must contain. `zoetty record` fails when a new recording drops one, and `zoetty check` fails when a committed reply or `text` drops one.
-- Sans text in `panel` and `bubbles` is wrapped with committed glyph widths and pinned with `textLength`, so it fits whatever font the viewer falls back to.
-- A typed run in a terminal clip can have text after it on the same line.
-- A chat clips docs page, with every style in a dark and a light theme.
+- Chat clips show a conversation with an AI assistant or coding agent, built from `[[message]]` entries.
+- `style` draws a chat clip as a coding agent in a terminal (`terminal`), an agent panel in an editor (`panel`) or a chat app (`bubbles`).
+- Assistant replies are markdown, and stream in after a thinking indicator.
+- `zoetty record` records tool messages the way it records runs, and saves a real reply from an assistant message's `exec` command, such as `claude -p`.
+- `expect` makes `zoetty record` and `zoetty check` fail when a message drops a phrase the clip relies on.
+- `panel` and `bubbles` wrap their sans text by committed glyph widths, so it fits in whatever font the viewer has.
+- Typed text in a terminal clip can have more text after it on the same line.
+- A chat clips page in the docs shows every style in a dark and a light theme.
+- Terminal clips with `[[run]]` and `[[step]]` build exactly as before.
 
 ## 0.2.0
 
-- `loop = false` plays a clip once and `loop = 3` plays it three times, then it stays on its final frame so people can read the end.
+- `loop = false` plays a clip once and `loop = 3` plays it three times, and then it stays on its final frame.
 - `pause_on_hover = true` pauses an HTML clip or inline SVG while the pointer is over it or it has focus.
 - HTML clips that stop show a CSS-only replay button once they finish.
-- 17 theme presets from Ghostty's themes, such as Catppuccin, Dracula, Monokai, Nord, Gruvbox and Solarized: `theme = "dracula"`, or `[theme]` with `name = "dracula"` to change some of its colours.
-- `zoetty themes` lists the presets; `zoetty themes NAME` prints one as a `[theme]` table to paste and edit.
-- A themes page in the docs: every preset, the default colours, and the CSS variables and classes for restyling HTML clips from your own stylesheet.
+- `theme = "dracula"` picks one of 17 presets from Ghostty's themes, and `[theme]` with `name = "dracula"` changes some of its colours.
+- `zoetty themes` lists the presets, and `zoetty themes NAME` prints one as a `[theme]` table to paste and edit.
+- A themes page in the docs lists every preset, the default colours, and the CSS variables and classes for restyling HTML clips.
 
 ## 0.1.0
 
-The first release.
-
-- `zoetty init`, `record`, `build` and `check`.
-- Clip specs in TOML: `[[run]]` sessions with recorded or hand-written output, or hand-timed `[[step]]`s.
+- The first release has four commands: `zoetty init`, `record`, `build` and `check`.
+- Clip specs are TOML, with `[[run]]` sessions of recorded or hand-written output, or hand-timed `[[step]]`s.
 - `zoetty record` runs commands in a pseudo-terminal the size of the clip, keeps their colours, types `input` after each prompt and ends with Ctrl-D.
-- SVG output for READMEs and anywhere that takes images; HTML fragments for docs sites, safe to put several on one page.
-- Long output wraps at `cols` and scrolls past `rows`. `[theme]` colours, optional window chrome, and reduced-motion support.
+- `zoetty build` writes SVG for READMEs and other places that take images, and HTML fragments that can share one docs page.
+- Long output wraps at `cols` and scrolls past `rows`, and clips support `[theme]` colours, optional window chrome and reduced motion.

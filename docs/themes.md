@@ -71,7 +71,7 @@ magenta = "#c678dd"
 |---|---|---|
 | `surface` | 8% of the way from `bg` to `fg` | The assistant's bubbles, and the bubble its thinking dots sit in |
 | `line` | 16% of the way from `bg` to `fg` | Borders: boxes, tool cards and the composer |
-| `inset` | The darker of `bg` and `fg` | Code blocks in bubbles: dark in a dark theme, and in a light one |
+| `inset` | The darker of `bg` and `fg` | Code blocks in bubbles, which are dark in both dark and light themes |
 | `inset-fg` | The lighter of `bg` and `fg` | Code in those blocks |
 
 The rest come straight from the theme. The user's bubble and the send button are `blue`, with the user's text in `bg`. The user's box in a panel, and tool cards, are `bar` edged with `line`. A tool's name is `blue`, its dot `yellow` while it runs, then a `green` check or a `red` cross. A panel marks each reply with a `magenta` dot, and inline code is `cyan` in both styles.
