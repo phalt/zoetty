@@ -257,6 +257,18 @@ def _blocks(message: Message) -> list[markdown.Block]:
     return markdown.parse(_read(message.output) if message.output is not None else message.text or "")
 
 
+def missing(message: Message) -> list[str]:
+    """The phrases in a message's `expect` that it doesn't show, ignoring markdown and colours.
+
+    Raises MissingCapture.
+    """
+    if message.role == "assistant":
+        shown = "\n".join(plain(block.segments) for block in _blocks(message))
+    else:
+        shown = "\n".join(plain(parse(line)) for line in _output(message))
+    return [phrase for phrase in message.expect if phrase not in shown]
+
+
 def _from_messages(clip: Clip) -> tuple[list[Line], float]:
     """A terminal coding agent: messages one after another, a blank row between them, ending on an empty prompt.
 

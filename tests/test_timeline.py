@@ -333,3 +333,37 @@ def test_long_words_break_and_tiny_terminals_still_build(spec):
 def test_every_style_lays_out_as_terminal_for_now(spec, style):
     terminal = timeline.build(load(spec(USER)))
     assert timeline.build(load(spec(f'style = "{style}"\n' + USER, "styled.toml"))) == terminal
+
+
+def test_missing_lists_the_expected_phrases_a_message_does_not_show(spec, tmp_path):
+    (tmp_path / "check.ansi").write_bytes(b"\x1b[32m\xe2\x9c\x93 docs/clips/demo.toml\x1b[0m\r\n")
+    clip = load(
+        spec(
+            """
+            label = "x"
+            [[message]]
+            role = "user"
+            text = "Is it fresh?"
+            [[message]]
+            role = "assistant"
+            text = "Run `zoetty check`\\nin **CI**."
+            expect = ["zoetty check in CI", "Run `zoetty", "fresh"]
+            [[message]]
+            role = "tool"
+            name = "Bash"
+            cmd = "zoetty check"
+            output = "check.ansi"
+            expect = ["✓ docs/clips/demo.toml", "zoetty check"]
+            [[message]]
+            role = "tool"
+            name = "Edit"
+            lines = ["[green]+ step[/]"]
+            expect = ["+ step"]
+            """
+        )
+    )
+    user, assistant, check, edit = clip.messages
+    assert timeline.missing(user) == []
+    assert timeline.missing(assistant) == ["Run `zoetty", "fresh"]
+    assert timeline.missing(check) == ["zoetty check"]
+    assert timeline.missing(edit) == []

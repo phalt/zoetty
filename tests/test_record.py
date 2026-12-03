@@ -82,3 +82,20 @@ def test_a_program_that_shows_the_end_of_input_still_has_no_marker(tmp_path):
     # Python's REPL prints ^D itself when it gets end of input; only that one is dropped.
     result = run("cat; printf '^Dbye ^D'", tmp_path, input="hi\n", timeout=10)
     assert result.output.endswith(b"bye ^D")
+
+
+def test_ask_pipes_the_prompt_in_and_keeps_what_the_command_prints(spec, tmp_path):
+    clip = load(spec('label = "x"\n[record]\nenv = { GREETING = "hi" }\n[[message]]\nrole = "user"\ntext = "x"\n'))
+    script = (
+        'test -t 0 || echo "not a terminal"; tr a-z A-Z; echo " $GREETING ${FORCE_COLOR:-plain}"; pwd; echo err >&2'
+    )
+    result = record.ask(clip, script, "what's up?")
+    assert result.output.decode().split("\n") == ["not a terminal", "WHAT'S UP? hi plain", str(tmp_path), ""]
+    assert result.exit_code == 0 and not result.timed_out
+
+
+def test_ask_reports_the_exit_code_and_times_out(spec):
+    clip = load(spec('label = "x"\n[record]\ntimeout = 0.5\n[[message]]\nrole = "user"\ntext = "x"\n'))
+    assert record.ask(clip, "exit 4", "").exit_code == 4
+    result = record.ask(clip, "echo started; sleep 30", "")
+    assert result.timed_out and result.exit_code is None and result.output == b"started\n"
