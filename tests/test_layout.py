@@ -197,3 +197,78 @@ def test_a_tool_with_nothing_to_show_and_an_empty_reply(spec):
     assert done.at == card.at and list(map(text, done.rows)) == ["✓"]  # no running dot when it doesn't run
     assert reply.rows[0].texts == [] and reply.rows[0].reveal == [] and len(reply.dots) == 1
     assert reply.at == pytest.approx(card.at + 0.6)
+
+
+BUBBLES = """
+label = "x"
+style = "bubbles"
+cols = 40
+typing_speed = 20
+[[message]]
+role = "user"
+text = "How do I stop my README demo going stale?"
+[[message]]
+role = "assistant"
+text = \"\"\"
+Check it in CI:
+
+```sh
+zoetty check
+```
+\"\"\"
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "ls"
+lines = ["ok"]
+"""
+
+
+def test_bubbles_type_each_user_message_into_the_composer_then_send_it(spec):
+    thread = layout.build(load(spec(BUBBLES)))
+    frame, typed = thread.composer
+    line, field = frame.boxes
+    # The composer sits under the view: a line, a field, and a send button with an arrow.
+    assert frame.at == 0 and frame.until is None and line.y >= thread.top + thread.view
+    assert (field.fill, field.stroke) == ("bg", "line") and thread.height > field.y + field.height
+    (button,) = frame.dots
+    placeholder, arrow = frame.rows
+    assert button.colour == "blue" and text(arrow) == "↑" and arrow.texts[0].colour == "bg"
+    assert text(placeholder) == "Message…" and placeholder.texts[0].styles == ("dim",)
+    # The message is typed a character at a time at typing_speed, then the composer clears as its bubble appears.
+    message = "How do I stop my README demo going stale?"
+    assert typed.at == timeline.START and " ".join(map(text, typed.rows)) == message
+    steps = [step for row in typed.rows for step in row.reveal]
+    assert len(steps) == len(message.replace(" ", ""))
+    assert steps[0][0] == pytest.approx(timeline.START + 0.15)
+    assert steps[-1][0] == pytest.approx(timeline.START + 0.15 + len(message) / 20, abs=0.1)
+    assert typed.until is not None and steps[-1][0] < typed.until
+    assert all(row.cover == "bg" for row in typed.rows)
+    # While it's typed, the placeholder is hidden behind the field's colour.
+    (hide,) = typed.boxes
+    assert hide.fill == "bg" and hide.x <= placeholder.texts[0].x and hide.x + hide.width < button.x - button.radius
+    bubble = thread.blocks[0]
+    assert bubble.at == typed.until
+    (box,) = bubble.boxes
+    assert (
+        box.fill == "blue" and box.x + box.width == pytest.approx(thread.width - 24) and box.x > 24
+    )  # on the right, fit
+    assert all(piece.colour == "bg" for row in bubble.rows for piece in row.texts)
+
+
+def test_bubbles_replies_sit_on_the_left_with_code_in_a_dark_inset(spec):
+    thread = layout.build(load(spec(BUBBLES)))
+    _, thinking, reply, card, *_ = thread.blocks
+    # The thinking dots sit in a small bubble where the reply will be.
+    (pill,) = thinking.boxes
+    assert pill.fill == "surface" and pill.x == 24 and len(thinking.dots) == 3
+    bubble, inset = reply.boxes
+    assert (bubble.x, bubble.fill) == (24, "surface") and bubble.width < (thread.width - 48) * 0.85
+    assert reply.dots == []  # no mark: the bubble says who's talking
+    prose, *code = reply.rows
+    assert prose.cover == "surface" and prose.texts[0].colour == "fg"
+    assert inset.fill == "inset" and [(row.cover, row.texts[0].colour) for row in code] == [("inset", "inset-fg")]
+    assert inset.x > bubble.x and inset.x + inset.width < bubble.x + bubble.width
+    # Tool calls are compact cards on the left, as wide as they need.
+    box = card.boxes[0]
+    assert (box.x, box.fill) == (24, "bar") and box.width < 200

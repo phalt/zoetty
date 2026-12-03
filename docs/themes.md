@@ -63,6 +63,19 @@ magenta = "#c678dd"
 
 `bg` is the background, `fg` the text, and `bar` the window bar. The other six colour text marked up as `[blue]`, `[green]` and so on, or printed in those ANSI colours by a recorded command. Bright ANSI colours use the same six.
 
+## Chat clips
+
+[Chat clips](chat.md) drawn as `panel` or `bubbles` use the same nine colours, and four more that zoetty mixes from `bg` and `fg`, so every preset and every theme you make works for them too:
+
+| Colour | Mixed as | Used for |
+|---|---|---|
+| `surface` | 8% of the way from `bg` to `fg` | The assistant's bubbles, and the bubble its thinking dots sit in |
+| `line` | 16% of the way from `bg` to `fg` | Borders: boxes, tool cards and the composer |
+| `inset` | The darker of `bg` and `fg` | Code blocks in bubbles: dark in a dark theme, and in a light one |
+| `inset-fg` | The lighter of `bg` and `fg` | Code in those blocks |
+
+The rest come straight from the theme. The user's bubble and the send button are `blue`, with the user's text in `bg`. The user's box in a panel, and tool cards, are `bar` edged with `line`. A tool's name is `blue`, its dot `yellow` while it runs, then a `green` check or a `red` cross. A panel marks each reply with a `magenta` dot, and inline code is `cyan` in both styles.
+
 ## Restyling HTML clips with CSS
 
 An [HTML fragment](embedding.md#html-in-a-docs-site) keeps its theme in CSS custom properties, on the clip's outer `<div>`. For a clip built to `demo.html`, with the default theme, the fragment's `<style>` has:
@@ -80,6 +93,8 @@ An [HTML fragment](embedding.md#html-in-a-docs-site) keeps its theme in CSS cust
   --magenta: #c678dd;
 }
 ```
+
+A chat clip's fragment also sets `--surface`, `--line`, `--inset` and `--inset-fg`. They're mixed when the clip is built, so if you override `--bg` or `--fg`, set them too.
 
 Every class starts with `zt-` and the output file's name, so you can restyle a clip from your page's own stylesheet, without touching the built file:
 

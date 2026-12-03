@@ -42,4 +42,4 @@ In the clip above, the last reply has `expect = ["zoetty check"]`, so rewording 
 
 ## Styles
 
-`style` picks how a chat clip is drawn. `terminal`, the default, draws a coding agent in a terminal, like the clip above. `panel` draws an agent panel in an editor: the user's message in a box, the reply as prose, and a card for each tool call, with a dot that turns into a check when it's done. `bubbles` is accepted, and drawn as `terminal` for now.
+`style` picks how a chat clip is drawn. `terminal`, the default, draws a coding agent in a terminal, like the clip above. `panel` draws an agent panel in an editor: the user's message in a box, the reply as prose, and a card for each tool call, with a dot that turns into a check when it's done. `bubbles` draws a chat app: the user's message is typed into a box at the bottom and sent as a bubble on the right, and replies come back in bubbles on the left, with code blocks in a dark inset and tool calls as compact cards.
