@@ -3,7 +3,7 @@ import re
 import pytest
 
 from zoetty.markup import COLOURS
-from zoetty.themes import DEFAULT, PRESETS
+from zoetty.themes import DEFAULT, PRESETS, surfaces
 
 KEYS = {"bg", "fg", "bar", *COLOURS}
 
@@ -53,4 +53,30 @@ def test_presets_follow_ghostty():
         "blue": "#bd93f9",
         "magenta": "#ff79c6",
         "cyan": "#8be9fd",
+    }
+
+
+def test_chat_surfaces_are_mixed_from_the_background_and_text_colours():
+    assert surfaces({"bg": "#000000", "fg": "#ffffff"}) == {
+        "surface": "#141414",  # 8% of the way from bg to fg
+        "line": "#292929",  # 16%
+        "inset": "#000000",  # code blocks in bubbles: the darker of bg and fg, under the lighter
+        "inset-fg": "#ffffff",
+    }
+    # A light theme keeps its code blocks dark. Short hex colours work too.
+    assert surfaces({"bg": "#fff", "fg": "#123"}) == {
+        "surface": "#ecedef",
+        "line": "#d9dcde",
+        "inset": "#123",
+        "inset-fg": "#fff",
+    }
+
+
+@pytest.mark.parametrize("name", PRESETS)
+def test_every_preset_has_chat_surfaces_between_its_background_and_text(name):
+    theme = PRESETS[name]
+    derived = surfaces(theme)
+    assert derived["surface"] not in (theme["bg"], theme["fg"]) and {derived["inset"], derived["inset-fg"]} == {
+        theme["bg"],
+        theme["fg"],
     }

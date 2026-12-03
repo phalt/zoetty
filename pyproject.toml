@@ -96,6 +96,8 @@ name = "Module layers, from cli down to settings"
 type = "layers"
 layers = [
     "zoetty.cli",
+    "zoetty.render",
+    "zoetty.chat_svg | zoetty.chat_html",
     "zoetty.record | zoetty.svg | zoetty.html",
     "zoetty.layout",
     "zoetty.timeline",
@@ -106,8 +108,9 @@ layers = [
 ]
 broken_contract_guidance = """
 zoetty.cli wires everything together and is the only module that knows about the others.
-The renderers only see timed lines from zoetty.timeline, or a thread from zoetty.layout, which
-builds on the timeline's wrapping and timing; recording only needs the clip.
+zoetty.render picks a clip's layout and renderers. The grid renderers only see timed lines from
+zoetty.timeline; the chat renderers draw a thread from zoetty.layout inside the grid renderers'
+window frame. zoetty.layout builds on the timeline's wrapping and timing. Recording only needs the clip.
 Lower layers must not import higher ones, and modules in the same layer are independent:
 anything two of them share belongs in a lower layer.
 """
@@ -117,6 +120,9 @@ id = "cli-owns-terminal"
 name = "Only the CLI uses click and rich"
 type = "forbidden"
 source_modules = [
+    "zoetty.render",
+    "zoetty.chat_svg",
+    "zoetty.chat_html",
     "zoetty.record",
     "zoetty.svg",
     "zoetty.html",
@@ -149,3 +155,5 @@ ancestors = ["zoetty"]
 # The renderers are mostly SVG/HTML/CSS templates, which read better unwrapped.
 "zoetty/svg.py" = ["E501"]
 "zoetty/html.py" = ["E501"]
+"zoetty/chat_svg.py" = ["E501"]
+"zoetty/chat_html.py" = ["E501"]

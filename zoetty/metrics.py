@@ -10,6 +10,8 @@ Monospace text needs no table: every character is `MONO` em wide.
 
 MONO = 0.6
 FONT = "Liberation Sans"
+# The fonts with these widths, first, for renderers to ask for.
+STACK = 'Arial,"Liberation Sans","Helvetica Neue",Helvetica,sans-serif'
 
 # Each character's advance in em, (regular, bold). Written by scripts/measure_fonts.py: rerun it to change them.
 # measured: start

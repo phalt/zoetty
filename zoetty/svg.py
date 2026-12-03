@@ -14,6 +14,20 @@ BAR = 34
 FONTS = 'ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace'
 
 
+def title_bar(clip: Clip, width: float, attributes: str = "") -> str:
+    """The window bar: three dots and the clip's title, which takes `attributes`."""
+    theme = clip.theme
+    dots = "".join(
+        f'<circle cx="{18 + k * 18}" cy="{BAR / 2}" r="5.5" fill="{theme["fg"]}" opacity=".3"/>' for k in range(3)
+    )
+    return (
+        f'<path d="M0 10a10 10 0 0 1 10-10h{width - 20}a10 10 0 0 1 10 10v{BAR - 10}h-{width}z" fill="{theme["bar"]}"/>'
+        f"{dots}"
+        f'<text x="{width / 2}" y="{BAR / 2 + 5}" text-anchor="middle" opacity=".5" fill="{theme["fg"]}"'
+        f' style="font-size:13px"{attributes}>{escape(clip.title)}</text>'
+    )
+
+
 def render(clip: Clip, timeline: Timeline, name: str) -> str:
     """The clip as an SVG document.
 
@@ -103,17 +117,7 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
     css.append(timeline.fades(name))
 
     label = escape(clip.label)
-    chrome = ""
-    if clip.chrome:
-        dots = "".join(
-            f'<circle cx="{18 + k * 18}" cy="{BAR / 2}" r="5.5" fill="{theme["fg"]}" opacity=".3"/>' for k in range(3)
-        )
-        chrome = (
-            f'<path d="M0 10a10 10 0 0 1 10-10h{width - 20}a10 10 0 0 1 10 10v{BAR - 10}h-{width}z" fill="{theme["bar"]}"/>'
-            f"{dots}"
-            f'<text x="{width / 2}" y="{BAR / 2 + 5}" text-anchor="middle" opacity=".5" fill="{theme["fg"]}"'
-            f' style="font-size:13px">{escape(clip.title)}</text>'
-        )
+    chrome = title_bar(clip, width) if clip.chrome else ""
     focus = pause = ""
     if clip.pause_on_hover:  # only when the SVG is inline: an <img> gets no pointer or focus
         focus = ' tabindex="0"'

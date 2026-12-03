@@ -337,12 +337,6 @@ def test_long_words_break_and_tiny_terminals_still_build(spec):
     assert [text(line) for line in timeline.build(tiny).lines[:3]] == ["● - a", "    b", ""]
 
 
-@pytest.mark.parametrize("style", ["panel", "bubbles"])
-def test_every_style_lays_out_as_terminal_for_now(spec, style):
-    terminal = timeline.build(load(spec(USER)))
-    assert timeline.build(load(spec(f'style = "{style}"\n' + USER, "styled.toml"))) == terminal
-
-
 def test_missing_lists_the_expected_phrases_a_message_does_not_show(spec, tmp_path):
     (tmp_path / "check.ansi").write_bytes(b"\x1b[32m\xe2\x9c\x93 docs/clips/demo.toml\x1b[0m\r\n")
     clip = load(
