@@ -98,6 +98,37 @@ def test_check(invoke, spec, tmp_path):
     assert result.exit_code == 1 and "web/static.html is out of date" in result.output
 
 
+def test_check_fails_when_a_message_does_not_show_what_it_expects(invoke, spec, tmp_path):
+    (tmp_path / "reply.md").write_text("Run `zoetty check`.")
+    chat = """
+    label = "x"
+    [[message]]
+    role = "assistant"
+    exec = "claude -p"
+    output = "reply.md"
+    expect = ["zoetty check", "in CI"]
+    [[message]]
+    role = "tool"
+    name = "Bash"
+    lines = ["[green]ok[/]"]
+    expect = ["ok", "done"]
+    """
+    spec(chat)
+    assert invoke("build", "clip.toml").exit_code == 0
+    result = invoke("check", "clip.toml")
+    assert result.exit_code == 1
+    assert result.output.splitlines() == [
+        "✗ clip.toml: message 1 doesn't contain 'in CI'",
+        "✗ clip.toml: message 2 doesn't contain 'done'",
+    ]
+
+    (tmp_path / "reply.md").write_text("Run `zoetty check` in CI.")
+    spec(chat.replace(', "done"', ""))
+    assert invoke("build", "clip.toml").exit_code == 0
+    result = invoke("check", "clip.toml")
+    assert result.exit_code == 0 and result.output == "✓ clip.toml\n"
+
+
 def test_check_reports_broken_and_unrecorded_specs(invoke, spec):
     spec("label = 1", name="broken.toml")
     spec('label = "x"\n[[run]]\ncmd = "go"\noutput = "nope.ansi"\n', name="unrecorded.toml")

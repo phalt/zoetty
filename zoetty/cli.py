@@ -60,6 +60,11 @@ def _in_terminal(clip: clips.Clip, env: dict[str, str], command: str, input: str
     )
 
 
+def _missing(number: int, phrases: list[str]) -> str:
+    """Says which `expect` phrases a message doesn't show."""
+    return f"message {number} doesn't contain {escape(', '.join(map(repr, phrases)))}"
+
+
 def _save(console: Console, clip: clips.Clip, shown: str, output: Path, result: record.Result) -> bool:
     """Write a recording to its capture file and report it. False if it timed out, which stops the clip."""
     if result.timed_out:
@@ -134,11 +139,18 @@ def check(specs: tuple[Path, ...]) -> None:
             failed = True
             continue
         stale = [out for out, content in outputs.items() if not out.exists() or out.read_text() != content]
-        if stale:
+        for out in stale:
+            why = "is out of date" if out.exists() else "doesn't exist"
+            console.print(f"[red]✗ {escape(str(out))}[/] {why}: run [bold]zoetty build {escape(str(path))}[/]")
+        unmet = [
+            (number, phrases)
+            for number, message in enumerate(clip.messages, 1)
+            if (phrases := timeline.missing(message))
+        ]
+        for number, phrases in unmet:
+            console.print(f"[red]✗ {escape(str(path))}[/]: {_missing(number, phrases)}")
+        if stale or unmet:
             failed = True
-            for out in stale:
-                why = "is out of date" if out.exists() else "doesn't exist"
-                console.print(f"[red]✗ {escape(str(out))}[/] {why}: run [bold]zoetty build {escape(str(path))}[/]")
         else:
             console.print(f"[green]✓[/] {escape(str(path))}")
     if failed:
@@ -197,7 +209,7 @@ def record_(specs: tuple[Path, ...]) -> None:
                 failed = True
                 break
             if phrases := timeline.missing(message):
-                console.print(f"  [red]✗ message {number}[/] doesn't contain {escape(', '.join(map(repr, phrases)))}")
+                console.print(f"  [red]✗[/] {_missing(number, phrases)}")
                 failed = True
     if failed:
         raise SystemExit(1)

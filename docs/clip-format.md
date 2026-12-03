@@ -212,7 +212,7 @@ The clip is drawn as a coding agent in a terminal:
 | `exec` | assistant, tool | a tool's `cmd` | What `zoetty record` runs. An assistant's `exec` gets the last user message on stdin, and needs `output`. |
 | `input` | tool | | Typed into the command while recording, as for a run. |
 | `record` | tool | `true` | Set to `false` to keep an `output` file but never re-record it. |
-| `expect` | assistant, tool | `[]` | Phrases the message must show. `zoetty record` fails when a new recording doesn't contain one. |
+| `expect` | assistant, tool | `[]` | Phrases the message must show, ignoring markdown and colours. `zoetty record` and `zoetty check` fail when it doesn't show one. |
 | `status` | tool | `"ok"` | `"error"` turns the tool's dot red. |
 | `think` | assistant | `1.0` | Seconds the caret blinks before the reply. |
 | `run` | tool | `0.8` | Seconds before the tool's output appears. |
@@ -240,7 +240,7 @@ expect = ["zoetty check"]
 
 The command runs in `[record] cwd`, with `[record] env` and `timeout`, through plain pipes rather than a terminal, so it doesn't colour its reply. zoetty never calls a model itself: the command does, with your credentials. `zoetty build` runs nothing, so it needs no network.
 
-A model replies differently every time. Put the phrases the clip relies on in `expect`, and `zoetty record` fails when a new reply drops one. If the command exits non-zero, `record` keeps the reply that was there and fails.
+A model replies differently every time. Put the phrases the clip relies on in `expect`, and `zoetty record` fails when a new reply drops one. `zoetty check` tests the committed replies and every `text` against `expect` too, so an edit that drops a phrase fails CI. If the command exits non-zero, `record` keeps the reply that was there and fails.
 
 ### Markdown in replies
 
