@@ -176,7 +176,7 @@ def _read(path: Path) -> str:
     return path.read_text(errors="replace")
 
 
-def _output(source: Run | Message) -> list[str]:
+def output(source: Run | Message) -> list[str]:
     """Markup lines of what a run or tool printed: its capture, converted, or its hand-written lines."""
     return ansi.to_markup(_read(source.output)) if source.output is not None else source.lines or []
 
@@ -190,7 +190,7 @@ def _from_runs(clip: Clip) -> tuple[list[Line], float]:
         steps.append((t, parse(f"{prompt}[type {typing:.2f}]{escape(run.cmd)}[/]"), True))
         t += 0.15 + typing + run.think
         gap = clip.line_gap if run.line_gap is None else run.line_gap
-        for line in _output(run):
+        for line in output(run):
             for row in wrap(parse(line), clip.cols):
                 steps.append((round(t, 3), row, False))
                 t += gap
@@ -221,7 +221,7 @@ def _terminal(segment: Segment, *styles: str) -> Segment:
     return Segment(segment.text, tuple(dict.fromkeys(styles)))
 
 
-def _reply(blocks: list[markdown.Block], width: int) -> list[list[Segment]]:
+def _rows(blocks: list[markdown.Block], width: int) -> list[list[Segment]]:
     """A reply's rows: blocks with a blank row between them, list items together, code blocks indented."""
     rows: list[list[Segment]] = []
     for index, block in enumerate(blocks):
@@ -259,7 +259,7 @@ def _user(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
 
 def _assistant(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
     """The reply after `think` seconds, a row at a time as fast as it streams."""
-    rows = _reply(_blocks(message), clip.cols - 2) or [[]]
+    rows = _rows(reply(message), clip.cols - 2) or [[]]
     clock = t + message.think
     steps: list[_Step] = []
     for bullet, *row in _hang(rows, Segment(BULLET, ("magenta",))):
@@ -276,7 +276,7 @@ def _tool(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
     bullet = Segment(BULLET, ("red" if message.status == "error" else "green",))
     steps: list[_Step] = [(t, row, False) for row in _hang(wrap(header, clip.cols - 2), bullet)]
     clock = t + message.run
-    rows = [row for line in _output(message) for row in wrap(parse(line), clip.cols - 4)]
+    rows = [row for line in output(message) for row in wrap(parse(line), clip.cols - 4)]
     for row in _hang(rows, RESULT):
         steps.append((round(clock, 3), row, False))
         clock += clip.line_gap
@@ -286,7 +286,8 @@ def _tool(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
 _LAYOUTS = {"user": _user, "assistant": _assistant, "tool": _tool}
 
 
-def _blocks(message: Message) -> list[markdown.Block]:
+def reply(message: Message) -> list[markdown.Block]:
+    """An assistant's reply as markdown blocks, from its text or its capture. Raises MissingCapture."""
     return markdown.parse(_read(message.output) if message.output is not None else message.text or "")
 
 
@@ -296,9 +297,9 @@ def missing(message: Message) -> list[str]:
     Raises MissingCapture.
     """
     if message.role == "assistant":
-        shown = "\n".join(plain(block.segments) for block in _blocks(message))
+        shown = "\n".join(plain(block.segments) for block in reply(message))
     else:
-        shown = "\n".join(plain(parse(line)) for line in _output(message))
+        shown = "\n".join(plain(parse(line)) for line in output(message))
     return [phrase for phrase in message.expect if phrase not in shown]
 
 

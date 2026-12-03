@@ -97,6 +97,7 @@ type = "layers"
 layers = [
     "zoetty.cli",
     "zoetty.record | zoetty.svg | zoetty.html",
+    "zoetty.layout",
     "zoetty.timeline",
     "zoetty.clip",
     "zoetty.ansi | zoetty.markdown | zoetty.metrics | zoetty.themes",
@@ -105,7 +106,8 @@ layers = [
 ]
 broken_contract_guidance = """
 zoetty.cli wires everything together and is the only module that knows about the others.
-The renderers only see timed lines from zoetty.timeline; recording only needs the clip.
+The renderers only see timed lines from zoetty.timeline, or a thread from zoetty.layout, which
+builds on the timeline's wrapping and timing; recording only needs the clip.
 Lower layers must not import higher ones, and modules in the same layer are independent:
 anything two of them share belongs in a lower layer.
 """
@@ -118,6 +120,7 @@ source_modules = [
     "zoetty.record",
     "zoetty.svg",
     "zoetty.html",
+    "zoetty.layout",
     "zoetty.timeline",
     "zoetty.clip",
     "zoetty.ansi",
