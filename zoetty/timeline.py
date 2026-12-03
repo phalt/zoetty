@@ -2,17 +2,24 @@
 
 import re
 from dataclasses import dataclass
+from itertools import dropwhile, groupby
+from operator import itemgetter
 from pathlib import Path
 
-from zoetty import ansi
-from zoetty.clip import Clip
-from zoetty.markup import Segment, escape, parse
+from zoetty import ansi, markdown
+from zoetty.clip import Clip, Message, Run
+from zoetty.markup import DEFAULT_TYPING_DELAY, Segment, escape, parse, plain
 
 START = 0.4
 FADE = 0.6
 MIN_TYPING, MAX_TYPING = 0.4, 2.2
 RULE = "─"
 PROMPT = Segment("> ", ("bold",))
+BULLET = "● "
+RESULT = Segment("  ⎿ ", ("dim",))
+
+# (time, segments, has caret): a line before `_lines` works out when its caret ends.
+_Step = tuple[float, list[Segment], bool]
 
 
 class MissingCapture(Exception):
@@ -67,8 +74,14 @@ class Timeline:
         return max(self.duration - FADE, 0)
 
     def scroll(self) -> list[tuple[float, int]]:
-        """(time, rows scrolled) each time a line lands below the bottom of the screen."""
-        return [(line.at, index - self.rows + 1) for index, line in enumerate(self.lines) if index >= self.rows]
+        """(time, rows scrolled) each time a line lands below the lowest one shown so far."""
+        stops: list[tuple[float, int]] = []
+        lowest = self.rows - 1
+        for at, index in sorted((line.at, index) for index, line in enumerate(self.lines)):
+            if index > lowest:
+                lowest = index
+                stops.append((at, index - self.rows + 1))
+        return stops
 
 
 def percent(seconds: float, total: float) -> str:
@@ -83,6 +96,7 @@ def name(path: Path) -> str:
 
 def wrap(segments: list[Segment], cols: int) -> list[list[Segment]]:
     """Split a line into rows of at most `cols` characters, the way a terminal wraps output."""
+    cols = max(cols, 1)
     rows: list[list[Segment]] = [[]]
     used = 0
     for segment in segments:
@@ -97,22 +111,53 @@ def wrap(segments: list[Segment], cols: int) -> list[list[Segment]]:
     return rows
 
 
+def fill(segments: list[Segment], width: int) -> list[list[Segment]]:
+    """Word-wrap a line into rows of at most `width` characters, breaking a word only if it's wider than a row."""
+    width = max(width, 1)
+    chars = [(char, segment.styles) for segment in segments for char in segment.text]
+    rows = []
+    while len(chars) > width:
+        cut = max((index for index, (char, _) in enumerate(chars[: width + 1]) if char == " "), default=0) or width
+        rows.append(chars[:cut])
+        chars = list(dropwhile(lambda styled: styled[0] == " ", chars[cut:]))
+    rows.append(chars)
+    return [
+        [Segment("".join(char for char, _ in run), styles) for styles, run in groupby(row, key=itemgetter(1))]
+        for row in rows
+    ]
+
+
+def _width(segments: list[Segment]) -> int:
+    return sum(len(segment.text) for segment in segments)
+
+
+def _hang(rows: list[list[Segment]], first: Segment) -> list[list[Segment]]:
+    """Rows with `first` before the first and as many spaces before the rest."""
+    rest = Segment(" " * len(first.text))
+    return [[first if index == 0 else rest, *row] for index, row in enumerate(rows)]
+
+
+def _read(path: Path) -> str:
+    if not path.exists():
+        raise MissingCapture(path)
+    return path.read_text(errors="replace")
+
+
+def _output(source: Run | Message) -> list[str]:
+    """Markup lines of what a run or tool printed: its capture, converted, or its hand-written lines."""
+    return ansi.to_markup(_read(source.output)) if source.output is not None else source.lines or []
+
+
 def _from_runs(clip: Clip) -> tuple[list[Line], float]:
-    steps: list[tuple[float, list[Segment], bool]] = []
+    steps: list[_Step] = []
     t = START
     for run in clip.runs:
         typing = min(max(len(run.cmd) / clip.typing_speed, MIN_TYPING), MAX_TYPING)
         prompt = clip.prompt if run.prompt is None else run.prompt
         steps.append((t, parse(f"{prompt}[type {typing:.2f}]{escape(run.cmd)}[/]"), True))
         t += 0.15 + typing + run.think
-        if run.output is not None:
-            if not run.output.exists():
-                raise MissingCapture(run.output)
-            output = ansi.to_markup(run.output.read_text(errors="replace"))
-        else:
-            output = run.lines or []
         gap = clip.line_gap if run.line_gap is None else run.line_gap
-        for line in output:
+        for line in _output(run):
             for row in wrap(parse(line), clip.cols):
                 steps.append((round(t, 3), row, False))
                 t += gap
@@ -133,15 +178,104 @@ def _from_steps(clip: Clip) -> tuple[list[Line], float]:
     return _lines(steps, duration), duration
 
 
+def _rule(clip: Clip) -> list[Segment]:
+    return [Segment(RULE * clip.cols, ("dim",))]
+
+
+def _terminal(segment: Segment, *styles: str) -> Segment:
+    """A markdown segment's styles as terminal styles: inline code is cyan."""
+    styles = (*styles, *("cyan" if style == "code" else style for style in segment.styles))
+    return Segment(segment.text, tuple(dict.fromkeys(styles)))
+
+
+def _reply(blocks: list[markdown.Block], width: int) -> list[list[Segment]]:
+    """A reply's rows: blocks with a blank row between them, list items together, code blocks indented."""
+    rows: list[list[Segment]] = []
+    for index, block in enumerate(blocks):
+        if index and not block.kind == blocks[index - 1].kind == "item":
+            rows.append([])
+        if block.kind == "code":
+            code = [row for line in plain(block.segments).split("\n") for row in wrap([Segment(line)], width - 2)]
+            rows += _hang(code, Segment("  "))
+        elif block.kind == "item":
+            text = [_terminal(segment) for segment in block.segments]
+            rows += _hang(fill(text, width - len(block.marker)), Segment(block.marker))
+        else:
+            bold = ("bold",) if block.kind == "heading" else ()
+            rows += fill([_terminal(segment, *bold) for segment in block.segments], width)
+    return rows
+
+
+def _user(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
+    """A prompt box the message is typed into, row by row, like a command."""
+    text = (message.text or "").strip()
+    rows = [row for line in text.split("\n") for row in fill([Segment(line)], clip.cols - 2)]
+    typing = min(max(len(text) / clip.typing_speed, MIN_TYPING), MAX_TYPING)
+    per_character = typing / max(sum(map(_width, rows)), 1)
+    steps: list[_Step] = [(t, _rule(clip), False)]
+    clock = t
+    for index, (prompt, *row) in enumerate(_hang(rows, PROMPT)):
+        seconds = round(_width(row) * per_character, 3)
+        delay = DEFAULT_TYPING_DELAY if index == 0 else 0
+        typed = [Segment(segment.text, segment.styles, seconds, delay) for segment in row]
+        steps.append((round(clock, 3), [prompt, *typed], bool(row)))
+        clock += delay + seconds
+    steps.append((t, _rule(clip), False))
+    return steps, clock
+
+
+def _assistant(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
+    """The reply after `think` seconds, a row at a time as fast as it streams."""
+    rows = _reply(_blocks(message), clip.cols - 2) or [[]]
+    clock = t + message.think
+    steps: list[_Step] = []
+    for bullet, *row in _hang(rows, Segment(BULLET, ("magenta",))):
+        steps.append((round(clock, 3), [bullet, *row], False))
+        clock += _width(row) / clip.stream_speed
+    return steps, clock
+
+
+def _tool(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
+    """The tool's name and command, then its output after `run` seconds, a line at a time."""
+    header = [Segment(message.name or "", ("bold",))]
+    if message.cmd is not None:
+        header.append(Segment(f"({message.cmd})", ("dim",)))
+    bullet = Segment(BULLET, ("red" if message.status == "error" else "green",))
+    steps: list[_Step] = [(t, row, False) for row in _hang(wrap(header, clip.cols - 2), bullet)]
+    clock = t + message.run
+    rows = [row for line in _output(message) for row in wrap(parse(line), clip.cols - 4)]
+    for row in _hang(rows, RESULT):
+        steps.append((round(clock, 3), row, False))
+        clock += clip.line_gap
+    return steps, clock
+
+
+_LAYOUTS = {"user": _user, "assistant": _assistant, "tool": _tool}
+
+
+def _blocks(message: Message) -> list[markdown.Block]:
+    return markdown.parse(_read(message.output) if message.output is not None else message.text or "")
+
+
 def _from_messages(clip: Clip) -> tuple[list[Line], float]:
+    """A terminal coding agent: messages one after another, a blank row between them, ending on an empty prompt.
+
+    An assistant thinks with the caret on that blank row.
+    """
+    steps: list[_Step] = []
     t = START
-    rule = [Segment(RULE * clip.cols, ("dim",))]
-    steps = [(t, rule, False), (t, [PROMPT], True), (t, rule, False)]
+    for index, message in enumerate(clip.messages):
+        if index:
+            steps.append((t, [], message.role == "assistant" and message.think > 0))
+        laid_out, t = _LAYOUTS[message.role](clip, message, t)
+        steps += laid_out
+        t = round(t + message.pause, 3)
+    steps += [(t, [], False), (t, _rule(clip), False), (t, [PROMPT], True), (t, _rule(clip), False)]
     duration = clip.duration or round(t + clip.hold, 2)
     return _lines(steps, duration), duration
 
 
-def _lines(steps: list[tuple[float, list[Segment], bool]], duration: float) -> list[Line]:
+def _lines(steps: list[_Step], duration: float) -> list[Line]:
     """Lines from (time, segments, has caret) steps. A caret lasts until the next line appears."""
     lines = []
     for index, (at, segments, caret) in enumerate(steps):

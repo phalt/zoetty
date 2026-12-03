@@ -25,13 +25,15 @@ lines = ["README.md  src  tests"]
 | `out` | `["<name>.svg"]` | Files `zoetty build` writes. `.svg` makes an SVG image, `.html` an HTML fragment. |
 | `prompt` | `"[dim]$[/] "` | Shown before each command. |
 | `final_prompt` | `prompt` | Left blinking at the end. |
-| `typing_speed` | `28` | Characters per second commands are typed at. Typing always takes between 0.4 and 2.2 seconds. |
+| `typing_speed` | `28` | Characters per second commands, and a chat user's messages, are typed at. Typing always takes between 0.4 and 2.2 seconds. |
 | `line_gap` | `0.07` | Seconds between output lines. |
 | `hold` | `4.0` | Seconds the last frame is held before the clip loops. |
 | `duration` | worked out | Total loop length in seconds, if you'd rather set it. |
 | `chrome` | `true` | Draw the window bar with its dots and title. |
 | `loop` | `true` | `true` loops for ever. `false` plays once, and a number plays that many times; then the clip stays on its final frame so people can read it. See [play once](#play-once). |
 | `pause_on_hover` | `false` | Pause while the pointer is over the screen, or while it has focus (a keyboard user tabbing to it, or a tap on a touch screen). Works for HTML clips and inline SVGs, not SVGs shown as images. See [embedding](embedding.md#pausing-to-read). |
+| `style` | `"terminal"` | How a [chat clip](#message-chat-clips) is drawn. `terminal` draws a coding agent in a terminal. `panel` and `bubbles` are accepted and drawn as `terminal` for now. |
+| `stream_speed` | `90` | Characters per second a chat clip's assistant replies stream at. |
 
 ## Play once
 
@@ -164,6 +166,59 @@ lines = ["[green]✓ started[/]"]
 | `at` | required | Seconds into the clip the lines appear. |
 | `lines` | required | Markup lines. |
 | `caret` | `false` | Show a blinking caret at the end of the last line, until the next step. |
+
+## `[[message]]`: chat clips
+
+A chat clip shows a conversation with an AI assistant or a coding agent: what the user typed, what the assistant replied, and the tools it ran. Give `[[message]]` entries instead of runs or steps.
+
+```toml
+label = "A user asks how to keep a README demo fresh, and an agent checks the clips"
+cols = 64
+
+[[message]]
+role = "user"
+text = "How do I keep the demo in our README from going stale?"
+
+[[message]]
+role = "assistant"
+text = "Check it in CI. First I'll see if the clips are up to date."
+
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "zoetty check docs/clips/*.toml"
+lines = ["[green]✓[/] docs/clips/demo.toml"]
+
+[[message]]
+role = "assistant"
+text = "They are. Add `zoetty check docs/clips/*.toml` to your CI workflow."
+```
+
+The clip is drawn as a coding agent in a terminal:
+
+- A user's message is typed into a prompt box, at `typing_speed`.
+- An assistant's turn starts with the caret blinking on an empty row for `think` seconds. Then the reply appears a row at a time, as fast as `stream_speed` streams it.
+- A tool shows `● name(cmd)`, then its output after `run` seconds, a line at a time `line_gap` apart.
+- The clip ends on an empty prompt box with the caret blinking.
+
+| Key | Roles | Default | What it does |
+|---|---|---|---|
+| `role` | all | required | `user`, `assistant` or `tool`. |
+| `text` | user, assistant | required for a user | The message. A user's text is typed as it is. An assistant's is [markdown](#markdown-in-replies). |
+| `name` | tool | required | The tool's name, such as `Bash` or `Edit`. |
+| `cmd` | tool | | Shown after the name: the command the tool ran, or the file it changed. |
+| `output` | tool | | A file holding the tool's captured output. |
+| `lines` | tool | | The tool's output written by hand, one [markup](#markup) string per line. |
+| `status` | tool | `"ok"` | `"error"` turns the tool's dot red. |
+| `think` | assistant | `1.0` | Seconds the caret blinks before the reply. |
+| `run` | tool | `0.8` | Seconds before the tool's output appears. |
+| `pause` | all | `0.6` | Seconds after the message, before the next one. |
+
+A tool message has `output` or `lines`, not both. Output lines wider than the screen wrap, as they do for runs.
+
+### Markdown in replies
+
+An assistant's text is a small subset of markdown: paragraphs, `**bold**`, `*italic*`, `` `code` ``, fenced code blocks, `-` and `1.` lists, and `#` headings. Headings are bold, inline code is cyan, and code blocks are indented. Anything else is shown as written.
 
 ## Limitations
 
