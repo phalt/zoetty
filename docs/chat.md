@@ -1,6 +1,6 @@
 # 💬 Chat clips
 
-A chat clip shows a conversation with an AI assistant or a coding agent: what the user asked, what the assistant replied, and the tools it ran with their output. Like a terminal clip, it's built from a TOML spec, recorded for real where it can be, and kept fresh by `zoetty check`.
+A chat clip shows a conversation with an AI assistant or a coding agent. It shows what the user asked, what the assistant replied, and the tools it ran with their output. Like a terminal clip, it's built from a TOML spec, recorded for real where it can be, and kept fresh by `zoetty check`.
 
 --8<-- "clips/chat.html"
 
@@ -30,7 +30,7 @@ output = "captures/answer.md"
 expect = ["zoetty check"]
 ```
 
-The command gets the text of the last user message before it on stdin, so `claude -p` and `llm` work as they are. A command that needs the rest of the conversation has to get it itself, for example with `claude -p --continue`. zoetty never calls a model: the command does, with your credentials. `zoetty build` and `zoetty check` run nothing.
+The command gets the text of the last user message before it on stdin, so `claude -p` and `llm` work as they are. A command that needs the rest of the conversation has to get it itself, for example with `claude -p --continue`. zoetty never calls a model. The command does, with your credentials. `zoetty build` and `zoetty check` run nothing.
 
 ## How a chat clip stays honest
 

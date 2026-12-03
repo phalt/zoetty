@@ -208,8 +208,8 @@ With the default `style`, `terminal`, the clip is drawn as a coding agent in a t
 | `role` | all | required | `user`, `assistant` or `tool`. |
 | `text` | user, assistant | required for a user | The message. A user's text is typed as it is. An assistant's is [markdown](#markdown-in-replies). |
 | `name` | tool | required | The tool's name, such as `Bash` or `Edit`. |
-| `cmd` | tool | | Shown after the name: the command the tool ran, or the file it changed. |
-| `output` | assistant, tool | | A capture file that `zoetty record` writes: what the tool printed, or the assistant's reply as markdown (`.md`). See [recording messages](#recording-messages). |
+| `cmd` | tool | | The command the tool ran, or the file it changed, shown after the name. |
+| `output` | assistant, tool | | A capture file that `zoetty record` writes: what the tool printed, or the assistant's reply as a markdown `.md` file. See [recording messages](#recording-messages). |
 | `lines` | tool | | The tool's output written by hand, one [markup](#markup) string per line. |
 | `exec` | assistant, tool | a tool's `cmd` | What `zoetty record` runs. An assistant's `exec` gets the last user message on stdin, and needs `output`. |
 | `input` | tool | | Typed into the command while recording, as for a run. |
@@ -240,7 +240,7 @@ output = "captures/answer.md"
 expect = ["zoetty check"]
 ```
 
-The command runs in `[record] cwd`, with `[record] env` and `timeout`, through plain pipes rather than a terminal, so it doesn't colour its reply. zoetty never calls a model itself: the command does, with your credentials. `zoetty build` runs nothing, so it needs no network.
+The command runs in `[record] cwd`, with `[record] env` and `timeout`, through plain pipes rather than a terminal, so it doesn't colour its reply. zoetty never calls a model itself. The command does, with your credentials. `zoetty build` runs nothing, so it needs no network.
 
 A model replies differently every time. Put the phrases the clip relies on in `expect`, and `zoetty record` fails when a new reply drops one. `zoetty check` tests the committed replies and every `text` against `expect` too, so an edit that drops a phrase fails CI. If the command exits non-zero, `record` keeps the reply that was there and fails.
 
