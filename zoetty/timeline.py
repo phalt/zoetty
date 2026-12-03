@@ -46,11 +46,11 @@ class Line:
         return sum(len(segment.text) for segment in self.segments)
 
 
-@dataclass(frozen=True)
-class Timeline:
-    lines: list[Line]
+@dataclass(frozen=True, kw_only=True)
+class Playback:
+    """How long a clip runs and how often it plays: the timing every renderer's animations share."""
+
     duration: float
-    rows: int
     plays: int | None = None  # None loops for ever
 
     @property
@@ -64,17 +64,35 @@ class Timeline:
             return f"animation-name:{name}-fade"
         return f"animation-name:{name}-fade;animation-iteration-count:{self.plays - 1};animation-fill-mode:none"
 
-    def caret(self, name: str, index: int, until: float) -> str:
-        """Keyframes showing line `index`'s caret until `until`. A clip that stops keeps its final caret."""
-        on = f"@keyframes {name}-k{index}{{0%{{opacity:0}}{percent(self.lines[index].at, self.duration)}"
-        if until >= self.duration and self.plays is not None:
-            return on + ",100%{opacity:1}}"
-        return on + f"{{opacity:1}}{percent(until, self.duration)},100%{{opacity:0}}}}"
-
     @property
     def fade(self) -> float:
         """When the screen starts fading out before the loop restarts."""
         return max(self.duration - FADE, 0)
+
+    def fades(self, name: str) -> str:
+        """Keyframes for the fade-out."""
+        return (
+            f"@keyframes {name}-fade{{0%{{opacity:1}}{percent(self.fade, self.duration)}"
+            f"{{opacity:1;animation-timing-function:ease}}100%{{opacity:0}}}}"
+        )
+
+    def shown(self, animation: str, at: float, until: float | None = None) -> str:
+        """Keyframes that show something from `at`, and hide it again from `until` if set."""
+        on = f"@keyframes {animation}{{0%{{opacity:0}}{percent(at, self.duration)}"
+        if until is None:
+            return on + ",100%{opacity:1}}"
+        return on + f"{{opacity:1}}{percent(until, self.duration)},100%{{opacity:0}}}}"
+
+
+@dataclass(frozen=True, kw_only=True)
+class Timeline(Playback):
+    lines: list[Line]
+    rows: int
+
+    def caret(self, name: str, index: int, until: float) -> str:
+        """Keyframes showing line `index`'s caret until `until`. A clip that stops keeps its final caret."""
+        kept = until >= self.duration and self.plays is not None
+        return self.shown(f"{name}-k{index}", self.lines[index].at, None if kept else until)
 
     def scroll(self) -> list[tuple[float, int]]:
         """(time, rows scrolled) each time a line lands below the lowest one shown so far."""
@@ -316,4 +334,4 @@ def build(clip: Clip) -> Timeline:
     """Everything shown in the clip, with times in seconds. Raises MissingCapture."""
     layout = _from_runs if clip.runs else _from_steps if clip.steps else _from_messages
     lines, duration = layout(clip)
-    return Timeline(lines, duration, clip.rows or len(lines), clip.plays)
+    return Timeline(lines=lines, duration=duration, rows=clip.rows or len(lines), plays=clip.plays)
