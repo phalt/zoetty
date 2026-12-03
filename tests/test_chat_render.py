@@ -33,6 +33,7 @@ cmd = "zoetty check docs/clips/demo.toml"
 lines = ["[green]✓[/] docs/clips/demo.toml <ok>"]
 """
 THEME = PRESETS["catppuccin-mocha"]
+BUBBLES = SPEC.replace('style = "panel"', 'style = "bubbles"')
 
 
 @pytest.fixture
@@ -177,6 +178,30 @@ def test_two_html_clips_on_one_page_share_no_names(clip):
     assert first and second and not first & second
 
 
+def test_bubbles_keep_the_composer_still_below_the_scrolling_thread(spec):
+    clip = load(spec("rows = 4\n" + BUBBLES))
+    thread = layout.build(clip)
+    typed = len(thread.blocks) + 1  # the composer's frame, then the message typed into it
+    out = drawn(clip, chat_svg)
+    end = out.index("</g></g></g>")  # the end of the scrolling thread
+    scrolling, composer = out[out.index('class="a scroll"') : end], out[end:]
+    assert f"zt-x-b{typed}" in composer and f"zt-x-b{typed}" not in scrolling
+    assert ">Message…</text>" in composer and f'fill="{THEME["blue"]}"/>' in composer  # the field and its button
+    # It's typed behind covers the colour of the field, then goes when the bubble, the colour of the button, comes.
+    assert '<g class="a transient" style="animation-name:zt-x-b' + str(typed) in composer
+    assert re.search(rf'<clipPath id="zt-x-clip{typed}">.*fill="{THEME["bg"]}"/></g>', composer)
+    assert re.search(rf'fill="{THEME["blue"]}"/><text [^>]*fill="{THEME["bg"]}">Add a demo', scrolling)
+    page = drawn(clip, chat_html)
+    screen = ElementTree.fromstring(page[: page.index("<style>")]).find("div[@class='zt-x-screen']")
+    assert screen is not None
+    view, *rest = screen
+    names = [block.get("style") for block in rest]
+    assert view.get("class") == "zt-x-view" and names == [
+        f"animation-name:zt-x-b{typed - 1}",
+        f"animation-name:zt-x-b{typed}",
+    ]
+
+
 def test_each_style_has_its_renderer_and_each_suffix_its_format(spec):
     panel = load(spec('out = ["a.svg", "b.html"]\n' + SPEC))
     outputs = render.outputs(panel)
@@ -184,6 +209,9 @@ def test_each_style_has_its_renderer_and_each_suffix_its_format(spec):
         panel.out[0]: chat_svg.render(panel, layout.build(panel), "zt-a"),
         panel.out[1]: chat_html.render(panel, layout.build(panel), "zt-b"),
     }
+    bubbles = load(spec(BUBBLES, "bubbles.toml"))
+    (built,) = render.outputs(bubbles).values()
+    assert built == chat_svg.render(bubbles, layout.build(bubbles), "zt-bubbles")
     terminal = load(spec(SPEC.replace('style = "panel"', ""), "terminal.toml"))
     (built,) = render.outputs(terminal).values()
     assert 'lengthAdjust="spacingAndGlyphs"' in built and 'class="s"' not in built

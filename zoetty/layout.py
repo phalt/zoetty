@@ -14,8 +14,8 @@ from typing import Literal, NamedTuple
 
 from zoetty import markdown, metrics
 from zoetty.clip import Clip, Message
-from zoetty.markup import COLOURS, Segment, parse, plain
-from zoetty.timeline import START, Playback, fill, output, percent, reply, wrap
+from zoetty.markup import COLOURS, DEFAULT_TYPING_DELAY, Segment, parse, plain
+from zoetty.timeline import MAX_TYPING, MIN_TYPING, START, Playback, fill, output, percent, reply, wrap
 
 Font = Literal["sans", "mono"]
 # A theme colour, or one of the surfaces themes.surfaces derives from them.
@@ -32,6 +32,10 @@ DOT = 3.5  # thinking dots: radius, and how far apart
 DOTS = 12
 STYLES = ("bold", "italic", "dim")
 _TOKEN = re.compile(r"\s*(?:\w+|[^\w\s]+)")  # what a reply streams in at a time: a word, or a run of punctuation
+_CHARACTER = re.compile(r"\s*\S")  # what the composer types at a time
+SEND = 0.35  # between the last character typed and the message being sent
+BUTTON = 13  # the send button's radius
+PLACEHOLDER = "Message…"
 
 
 @dataclass(frozen=True)
@@ -162,6 +166,7 @@ class Look:
     thinking: Surface  # behind the thinking dots
     gap: float  # between messages
     mark: Colour | None = None  # a dot before each reply
+    composer: bool = False  # the user's messages are typed into a box at the bottom, then sent
 
 
 LOOKS = {
@@ -173,6 +178,15 @@ LOOKS = {
         thinking=Surface(indent=18),
         gap=12,
         mark="magenta",
+    ),
+    "bubbles": Look(
+        user=Surface(fill="blue", text="bg", radius=16, pad=(14, 8), right=True, fit=True, widest=0.75),
+        assistant=Surface(fill="surface", radius=16, pad=(14, 8), fit=True, widest=0.85),
+        tool=Surface(fill="bar", stroke="line", radius=10, pad=(12, 6), fit=True, widest=0.85),
+        code=Surface(fill="inset", text="inset-fg", radius=8, pad=(10, 6)),
+        thinking=Surface(fill="surface", radius=16, pad=(14, 8), fit=True),
+        gap=10,
+        composer=True,
     ),
 }
 
@@ -243,15 +257,21 @@ def _box(surface: Surface, width: float, content: float, y: float, height: float
     return Box(x, y, across, height + 2 * surface.pad[1], surface.fill, surface.stroke, surface.radius)
 
 
-def _stream(row: Row, start: float, speed: float) -> tuple[Row, float]:
-    """The row revealed a word at a time from `start`, at `speed` characters a second, and when it's done."""
+def _stream(row: Row, start: float, speed: float, token: re.Pattern[str] = _TOKEN) -> tuple[Row, float]:
+    """The row revealed a token (a word, say) at a time from `start`, at `speed` characters a second,
+    and when it's done."""
     line = "".join(text.text for text in row.texts)
     if not line.strip():
         return row, start
     widths = (_advance(char, text.font, text.styles) for text in row.texts for char in text.text)
     edges = list(accumulate(widths, initial=row.texts[0].x))
-    reveal = [(round(start + token.start() / speed, 3), edges[token.end()]) for token in _TOKEN.finditer(line)]
+    reveal = [(round(start + match.start() / speed, 3), edges[match.end()]) for match in token.finditer(line)]
     return replace(row, reveal=reveal), round(start + len(line) / speed, 3)
+
+
+def _typing(clip: Clip, text: str) -> float:
+    """How long a user's message takes to type, as in a terminal clip."""
+    return min(max(len(text) / clip.typing_speed, MIN_TYPING), MAX_TYPING)
 
 
 def _thinking(look: Look, width: float, at: float, until: float, y: float) -> Block:
@@ -264,9 +284,11 @@ def _thinking(look: Look, width: float, at: float, until: float, y: float) -> Bl
 
 
 def _user(look: Look, clip: Clip, message: Message, t: float, y: float, width: float) -> _Laid:
-    """The user's message in its box, all at once."""
+    """The user's message in its box, all at once: straight away, or once it's typed into the composer and sent."""
     surface = look.user
     text = (message.text or "").strip()
+    if look.composer:
+        t = round(t + DEFAULT_TYPING_DELAY + _typing(clip, text) + SEND, 3)
     lines = [row for line in text.split("\n") for row in fill([Segment(line)], _span(surface, width), _sans)]
     box = _box(surface, width, max(_width(line, "sans") for line in lines), y, len(lines) * LINE["sans"])
     x, top = box.x + surface.pad[0], box.y + surface.pad[1]
@@ -396,6 +418,36 @@ def _tool(look: Look, clip: Clip, message: Message, t: float, y: float, width: f
 _LAYOUTS = {"user": _user, "assistant": _assistant, "tool": _tool}
 
 
+def _composer(clip: Clip, sent: list[tuple[float, float, str]], width: float, y: float) -> tuple[list[Block], float]:
+    """The box at the bottom of a chat app, from y down, and how tall it is.
+
+    Each of `sent`'s (start, sent at, text) is typed into it a character at a time from its start,
+    and cleared when it's sent.
+    """
+    field_y = y + 1 + PAD_Y / 2
+    x, button = PAD_X + 16, width - PAD_X - 6 - BUTTON  # the text, and the send button's centre
+    span = button - BUTTON - 8 - x
+    typed = [[row for line in text.split("\n") for row in fill([Segment(line)], span, _sans)] for *_, text in sent]
+    height = max([1, *map(len, typed)]) * LINE["sans"] + 16
+    field = Box(PAD_X, field_y, width - 2 * PAD_X, height, "bg", "line", min(height / 2, 18))
+    top, middle = field_y + 8, field_y + height - 6 - BUTTON  # the first row's top, and the button's middle
+    hint = Text(x, metrics.width(PLACEHOLDER, SIZE["sans"]), PLACEHOLDER, "sans", "fg", ("dim",))
+    across = metrics.width("↑", SIZE["sans"], bold=True)
+    arrow = Text(button - across / 2, across, "↑", "sans", "bg", ("bold",))
+    rows = [Row(top, "sans", [hint], "bg"), Row(middle - LINE["sans"] / 2, "sans", [arrow], "blue")]
+    blocks = [Block(0, [Box(0, y, width, 1, "line"), field], [Dot(button, middle, BUTTON, "blue")], rows)]
+    for (start, until, text), lines in zip(sent, typed):
+        speed = sum(len(plain(line)) for line in lines) / _typing(clip, text)
+        clock, streamed = round(start + DEFAULT_TYPING_DELAY, 3), []
+        for index, line in enumerate(lines):
+            row = Row(top + index * LINE["sans"], "sans", _texts(line, x, "sans", "fg"), "bg")
+            row, clock = _stream(row, clock, speed, _CHARACTER)
+            streamed.append(row)
+        hide = Box(x - 4, field_y + 2, span + 8, height - 4, "bg")
+        blocks.append(Block(start, [hide], rows=streamed, until=until))
+    return blocks, field_y + height + 12 - y
+
+
 def _scroll(seen: list[tuple[float, float]], top: float, view: float) -> list[tuple[float, float]]:
     """(time, pixels scrolled) each time something comes into view below the bottom of the view."""
     stops: list[tuple[float, float]] = []
@@ -415,20 +467,24 @@ def build(clip: Clip) -> Thread:
     t, y = START, PAD_Y
     blocks: list[Block] = []
     seen: list[tuple[float, float]] = []
+    sent: list[tuple[float, float, str]] = []  # what's typed into the composer: (start, sent at, text)
     for message in clip.messages:
         laid = _LAYOUTS[message.role](look, clip, message, t, y, width)
+        if message.role == "user" and look.composer:
+            sent.append((t, laid.end, (message.text or "").strip()))
         blocks += laid.blocks
         seen += laid.seen
         t, y = round(laid.end + message.pause, 3), laid.bottom + look.gap
     view = clip.rows * LINE["sans"] if clip.rows else y - look.gap - PAD_Y
+    composer, below = _composer(clip, sent, width, view + 2 * PAD_Y) if look.composer else ([], 0)
     return Thread(
         duration=clip.duration or round(t + clip.hold, 2),
         plays=clip.plays,
         width=width,
-        height=view + 2 * PAD_Y,
+        height=view + 2 * PAD_Y + below,
         top=PAD_Y,
         view=view,
         blocks=blocks,
-        composer=[],
+        composer=composer,
         scroll=_scroll(seen, PAD_Y, view),
     )
