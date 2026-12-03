@@ -13,7 +13,7 @@ A chat clip shows a conversation with an AI assistant or a coding agent: what th
 Each `[[message]]` has a `role`:
 
 - A `user` message is typed into the prompt box.
-- An `assistant` message is markdown. The caret blinks for `think` seconds, then the reply appears a row at a time.
+- An `assistant` message is markdown. The caret blinks for `think` seconds, then the reply streams in.
 - A `tool` message shows the tool's `name` and `cmd`, then its output.
 
 The three `Bash` messages have an `output` file, so `zoetty record` ran their commands and saved what they printed. The `Edit` message changes a file instead of printing anything, so its `lines` are written by hand. The assistant's replies are written by hand too, because no model was run to make these docs. Every key is in the [clip format](clip-format.md#message-chat-clips).

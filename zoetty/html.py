@@ -65,32 +65,47 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
     body: list[str] = []
     n = name
 
+    held = False
     for index, line in enumerate(timeline.lines):
         css.append(timeline.shown(f"{n}-l{index}", line.at))
         parts = []
         clock = line.at
+        caret = ""
+        if line.caret_until is not None:
+            caret = f'<span class="{n}-caret" style="animation-name:{n}-k{index}"><i></i></span>'
         for position, segment in enumerate(line.segments):
             classes = " ".join(f"{n}-{style}" for style in segment.styles)
             text = escape(segment.text)
-            if segment.typing is not None and segment.text:
+            if segment.typing is not None:
                 length = len(segment.text)
-                animation = f"{n}-t{index}-{position}"
-                start = clock + segment.delay
-                end = start + segment.typing
-                css.append(
-                    f"@keyframes {animation}{{0%,{percent(start, total)}"
-                    f"{{width:0;animation-timing-function:steps({length},end)}}"
-                    f"{percent(end, total)},100%{{width:{length}ch}}}}"
-                )
-                parts.append(f'<span class="{n}-type {classes}" style="animation-name:{animation}">{text}</span>')
-                clock = end
+                typed = ""
+                if length:
+                    animation = f"{n}-t{index}-{position}"
+                    start = clock + segment.delay
+                    end = start + segment.typing
+                    css.append(
+                        f"@keyframes {animation}{{0%,{percent(start, total)}"
+                        f"{{width:0;animation-timing-function:steps({length},end)}}"
+                        f"{percent(end, total)},100%{{width:{length}ch}}}}"
+                    )
+                    typed = f'<span class="{n}-type {classes}" style="animation-name:{animation}">{text}</span>'
+                    clock = end
+                if line.followed(position):  # held at its full width, so the text after it stays put
+                    inside = position == line.caret_after  # the caret follows the typing, inside the hold
+                    parts.append(
+                        f'<span class="{n}-hold" style="width:{length}ch">{typed}{caret if inside else ""}</span>'
+                    )
+                    caret = "" if inside else caret
+                    held = True
+                else:
+                    parts.append(typed)
             elif classes:
                 parts.append(f'<span class="{classes}">{text}</span>')
             else:
                 parts.append(text)
         if line.caret_until is not None:
             css.append(timeline.caret(n, index, line.caret_until))
-            parts.append(f'<span class="{n}-caret" style="animation-name:{n}-k{index}"><i></i></span>')
+            parts.append(caret)
         body.append(f'<div class="{n}-ln" style="animation-name:{n}-l{index}">{"".join(parts) or "&nbsp;"}</div>')
 
     stops = "".join(
@@ -101,6 +116,8 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
         f"@keyframes {n}-scroll{{0%{{transform:translateY(0)}}{stops}100%{{transform:translateY(-{last:g}em)}}}}"
     )
     css.append(timeline.fades(n))
+    if held:
+        css.append(f".{n}-hold{{display:inline-block;vertical-align:bottom}}")
 
     theme = "".join(f"--{key}:{value};" for key, value in clip.theme.items())
     colours = "".join(f".{n}-{c}{{color:var(--{c})}}" for c in ("blue", "green", "yellow", "red", "cyan", "magenta"))

@@ -7,102 +7,123 @@ text{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liber
 @keyframes zt-chat-blink{50%{opacity:0}}
 @keyframes zt-chat-l0{0%{opacity:0}2.102%,100%{opacity:1}}
 @keyframes zt-chat-l1{0%{opacity:0}2.102%,100%{opacity:1}}
-@keyframes zt-chat-t1-2{0%,2.890%{transform:translateX(0);animation-timing-function:steps(69,end)}14.451%,100%{transform:translateX(579.6px)}}
-@keyframes zt-chat-k1{0%{opacity:0}2.102%{opacity:1}17.604%,100%{opacity:0}}
-@keyframes zt-chat-l2{0%{opacity:0}2.102%,100%{opacity:1}}
-@keyframes zt-chat-l3{0%{opacity:0}17.604%,100%{opacity:1}}
-@keyframes zt-chat-k3{0%{opacity:0}17.604%{opacity:1}22.859%,100%{opacity:0}}
-@keyframes zt-chat-l4{0%{opacity:0}22.859%,100%{opacity:1}}
-@keyframes zt-chat-l5{0%{opacity:0}29.806%,100%{opacity:1}}
+@keyframes zt-chat-t1-4{0%,2.890%{transform:translateX(0);animation-timing-function:steps(62,end)}13.431%,100%{transform:translateX(520.8px)}}
+@keyframes zt-chat-k1{0%{opacity:0}2.102%{opacity:1}13.431%,100%{opacity:0}}
+@keyframes zt-chat-l2{0%{opacity:0}13.431%,100%{opacity:1}}
+@keyframes zt-chat-t2-4{0%,13.431%{transform:translateX(0);animation-timing-function:steps(6,end)}14.451%,100%{transform:translateX(50.4px)}}
+@keyframes zt-chat-k2{0%{opacity:0}13.431%{opacity:1}17.604%,100%{opacity:0}}
+@keyframes zt-chat-l3{0%{opacity:0}2.102%,100%{opacity:1}}
+@keyframes zt-chat-l4{0%{opacity:0}17.604%,100%{opacity:1}}
+@keyframes zt-chat-k4{0%{opacity:0}17.604%{opacity:1}22.859%,100%{opacity:0}}
+@keyframes zt-chat-l5{0%{opacity:0}22.859%,100%{opacity:1}}
+@keyframes zt-chat-t5-2{0%,22.859%{transform:translateX(0);animation-timing-function:steps(65,end)}26.653%,100%{transform:translateX(546.0px)}}
 @keyframes zt-chat-l6{0%{opacity:0}29.806%,100%{opacity:1}}
-@keyframes zt-chat-l7{0%{opacity:0}34.009%,100%{opacity:1}}
-@keyframes zt-chat-l8{0%{opacity:0}34.377%,100%{opacity:1}}
-@keyframes zt-chat-l9{0%{opacity:0}37.898%,100%{opacity:1}}
+@keyframes zt-chat-l7{0%{opacity:0}29.806%,100%{opacity:1}}
+@keyframes zt-chat-l8{0%{opacity:0}34.009%,100%{opacity:1}}
+@keyframes zt-chat-l9{0%{opacity:0}34.377%,100%{opacity:1}}
 @keyframes zt-chat-l10{0%{opacity:0}37.898%,100%{opacity:1}}
-@keyframes zt-chat-l11{0%{opacity:0}42.102%,100%{opacity:1}}
-@keyframes zt-chat-l12{0%{opacity:0}45.623%,100%{opacity:1}}
+@keyframes zt-chat-l11{0%{opacity:0}37.898%,100%{opacity:1}}
+@keyframes zt-chat-l12{0%{opacity:0}42.102%,100%{opacity:1}}
 @keyframes zt-chat-l13{0%{opacity:0}45.623%,100%{opacity:1}}
-@keyframes zt-chat-l14{0%{opacity:0}49.827%,100%{opacity:1}}
-@keyframes zt-chat-l15{0%{opacity:0}53.347%,100%{opacity:1}}
+@keyframes zt-chat-l14{0%{opacity:0}45.623%,100%{opacity:1}}
+@keyframes zt-chat-l15{0%{opacity:0}49.827%,100%{opacity:1}}
 @keyframes zt-chat-l16{0%{opacity:0}53.347%,100%{opacity:1}}
-@keyframes zt-chat-l17{0%{opacity:0}57.551%,100%{opacity:1}}
-@keyframes zt-chat-l18{0%{opacity:0}61.072%,100%{opacity:1}}
-@keyframes zt-chat-k18{0%{opacity:0}61.072%{opacity:1}66.327%,100%{opacity:0}}
-@keyframes zt-chat-l19{0%{opacity:0}66.327%,100%{opacity:1}}
-@keyframes zt-chat-l20{0%{opacity:0}70.236%,100%{opacity:1}}
-@keyframes zt-chat-l21{0%{opacity:0}73.332%,100%{opacity:1}}
+@keyframes zt-chat-l17{0%{opacity:0}53.347%,100%{opacity:1}}
+@keyframes zt-chat-l18{0%{opacity:0}57.551%,100%{opacity:1}}
+@keyframes zt-chat-l19{0%{opacity:0}61.072%,100%{opacity:1}}
+@keyframes zt-chat-k19{0%{opacity:0}61.072%{opacity:1}66.327%,100%{opacity:0}}
+@keyframes zt-chat-l20{0%{opacity:0}66.327%,100%{opacity:1}}
+@keyframes zt-chat-t20-2{0%,66.327%{transform:translateX(0);animation-timing-function:steps(23,end)}67.672%,100%{transform:translateX(193.2px)}}
+@keyframes zt-chat-t20-25{0%,67.672%{transform:translateX(0);animation-timing-function:steps(19,end)}68.781%,100%{transform:translateX(159.6px)}}
+@keyframes zt-chat-t20-44{0%,68.781%{transform:translateX(0);animation-timing-function:steps(25,end)}70.242%,100%{transform:translateX(210.0px)}}
+@keyframes zt-chat-l21{0%{opacity:0}70.236%,100%{opacity:1}}
+@keyframes zt-chat-t21-2{0%,70.236%{transform:translateX(0);animation-timing-function:steps(53,end)}73.332%,100%{transform:translateX(445.2px)}}
 @keyframes zt-chat-l22{0%{opacity:0}73.332%,100%{opacity:1}}
-@keyframes zt-chat-l23{0%{opacity:0}78.996%,100%{opacity:1}}
+@keyframes zt-chat-l23{0%{opacity:0}73.332%,100%{opacity:1}}
+@keyframes zt-chat-t23-2{0%,73.332%{transform:translateX(0);animation-timing-function:steps(2,end)}73.447%,100%{transform:translateX(16.8px)}}
+@keyframes zt-chat-t23-4{0%,73.447%{transform:translateX(0);animation-timing-function:steps(41,end)}75.843%,100%{transform:translateX(344.4px)}}
 @keyframes zt-chat-l24{0%{opacity:0}78.996%,100%{opacity:1}}
 @keyframes zt-chat-l25{0%{opacity:0}78.996%,100%{opacity:1}}
-@keyframes zt-chat-k25{0%{opacity:0}78.996%{opacity:1}100.000%,100%{opacity:0}}
 @keyframes zt-chat-l26{0%{opacity:0}78.996%,100%{opacity:1}}
-@keyframes zt-chat-scroll{0%{transform:translateY(0)}61.072%{transform:translateY(-21px)}66.327%{transform:translateY(-42px)}70.236%{transform:translateY(-63px)}73.332%{transform:translateY(-84px)}73.332%{transform:translateY(-105px)}78.996%{transform:translateY(-126px)}78.996%{transform:translateY(-147px)}78.996%{transform:translateY(-168px)}78.996%{transform:translateY(-189px)}100%{transform:translateY(-189px)}}
+@keyframes zt-chat-k26{0%{opacity:0}78.996%{opacity:1}100.000%,100%{opacity:0}}
+@keyframes zt-chat-l27{0%{opacity:0}78.996%,100%{opacity:1}}
+@keyframes zt-chat-scroll{0%{transform:translateY(0)}57.551%{transform:translateY(-21px)}61.072%{transform:translateY(-42px)}66.327%{transform:translateY(-63px)}70.236%{transform:translateY(-84px)}73.332%{transform:translateY(-105px)}73.332%{transform:translateY(-126px)}78.996%{transform:translateY(-147px)}78.996%{transform:translateY(-168px)}78.996%{transform:translateY(-189px)}78.996%{transform:translateY(-210px)}100%{transform:translateY(-210px)}}
 @keyframes zt-chat-fade{0%{opacity:1}96.847%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.a,.blink{animation:none!important}.cover,.caret{display:none}.scroll{transform:translateY(-189px)}}
+@media (prefers-reduced-motion:reduce){.a,.blink{animation:none!important}.cover,.caret{display:none}.scroll{transform:translateY(-210px)}}
 </style>
 <defs><clipPath id="zt-chat-screen"><rect x="0" y="52" width="653" height="378"/></clipPath></defs>
 <rect width="653" height="448" rx="10" fill="#1c1c1c"/>
 <path d="M0 10a10 10 0 0 1 10-10h633a10 10 0 0 1 10 10v24h-653z" fill="#2a2a2a"/><circle cx="18" cy="17.0" r="5.5" fill="#d0d0d0" opacity=".3"/><circle cx="36" cy="17.0" r="5.5" fill="#d0d0d0" opacity=".3"/><circle cx="54" cy="17.0" r="5.5" fill="#d0d0d0" opacity=".3"/><text x="326.5" y="22.0" text-anchor="middle" opacity=".5" fill="#d0d0d0" style="font-size:13px">~/my-project</text>
 <g clip-path="url(#zt-chat-screen)" fill="#d0d0d0"><g class="a" style="animation-name:zt-chat-fade"><g class="a scroll" style="animation-name:zt-chat-scroll">
-<g class="a" style="animation-name:zt-chat-l0"><text x="24.0" y="67.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">────────────────────────────────────────────────────────────────────────</text>
+<g class="a" style="animation-name:zt-chat-l0"><text x="24.0" y="67.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">╭──────────────────────────────────────────────────────────────────────╮</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l1"><text x="24.0" y="88.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="700">&gt;</text><text x="40.8" y="88.8" textLength="579.6" lengthAdjust="spacingAndGlyphs">Add a demo of our CLI to the README, and make sure it can&#x27;t go stale.</text>
-<g class="a cover" style="animation-name:zt-chat-t1-2"><rect x="40.8" y="73.0" width="588.0" height="21" fill="#1c1c1c"/></g>
+<g class="a" style="animation-name:zt-chat-l1"><text x="24.0" y="88.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">│</text><text x="40.8" y="88.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="700">&gt;</text><text x="57.6" y="88.8" textLength="520.8" lengthAdjust="spacingAndGlyphs">Add a demo of our CLI to the README, and make sure it can&#x27;t go</text><text x="620.4" y="88.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">│</text>
+<clipPath id="zt-chat-t1-4-run"><rect x="57.6" y="73.0" width="520.8" height="21"/></clipPath><g clip-path="url(#zt-chat-t1-4-run)"><g class="a cover" style="animation-name:zt-chat-t1-4"><rect x="57.6" y="73.0" width="529.2" height="21" fill="#1c1c1c"/></g></g>
 </g>
-<g class="a caret" style="animation-name:zt-chat-k1"><g class="a" style="animation-name:zt-chat-t1-2"><rect class="blink" x="40.8" y="75.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
-<g class="a" style="animation-name:zt-chat-l2"><text x="24.0" y="109.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">────────────────────────────────────────────────────────────────────────</text>
+<g class="a caret" style="animation-name:zt-chat-k1"><g class="a" style="animation-name:zt-chat-t1-4"><rect class="blink" x="57.6" y="75.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
+<g class="a" style="animation-name:zt-chat-l2"><text x="24.0" y="109.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">│</text><text x="57.6" y="109.8" textLength="50.4" lengthAdjust="spacingAndGlyphs">stale.</text><text x="620.4" y="109.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">│</text>
+<clipPath id="zt-chat-t2-4-run"><rect x="57.6" y="94.0" width="50.4" height="21"/></clipPath><g clip-path="url(#zt-chat-t2-4-run)"><g class="a cover" style="animation-name:zt-chat-t2-4"><rect x="57.6" y="94.0" width="58.8" height="21" fill="#1c1c1c"/></g></g>
 </g>
-<g class="a" style="animation-name:zt-chat-l3">
+<g class="a caret" style="animation-name:zt-chat-k2"><g class="a" style="animation-name:zt-chat-t2-4"><rect class="blink" x="57.6" y="96.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
+<g class="a" style="animation-name:zt-chat-l3"><text x="24.0" y="130.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">╰──────────────────────────────────────────────────────────────────────╯</text>
 </g>
-<g class="a caret" style="animation-name:zt-chat-k3"><g><rect class="blink" x="24.0" y="117.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
-<g class="a" style="animation-name:zt-chat-l4"><text x="24.0" y="151.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#c678dd">●</text><text x="40.8" y="151.8" textLength="546.0" lengthAdjust="spacingAndGlyphs">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</text>
+<g class="a" style="animation-name:zt-chat-l4">
 </g>
-<g class="a" style="animation-name:zt-chat-l5">
+<g class="a caret" style="animation-name:zt-chat-k4"><g><rect class="blink" x="24.0" y="138.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
+<g class="a" style="animation-name:zt-chat-l5"><text x="24.0" y="172.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#c678dd">●</text><text x="40.8" y="172.8" textLength="546.0" lengthAdjust="spacingAndGlyphs">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</text>
+<g class="a cover" style="animation-name:zt-chat-t5-2"><rect x="40.8" y="157.0" width="554.4" height="21" fill="#1c1c1c"/></g>
 </g>
-<g class="a" style="animation-name:zt-chat-l6"><text x="24.0" y="193.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="193.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Bash</text><text x="74.4" y="193.8" textLength="285.6" lengthAdjust="spacingAndGlyphs" opacity=".55">(zoetty init docs/clips/demo.toml)</text>
+<g class="a" style="animation-name:zt-chat-l6">
 </g>
-<g class="a" style="animation-name:zt-chat-l7"><text x="40.8" y="214.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="214.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">✓</text><text x="74.4" y="214.8" textLength="218.4" lengthAdjust="spacingAndGlyphs">wrote docs/clips/demo.toml</text>
+<g class="a" style="animation-name:zt-chat-l7"><text x="24.0" y="214.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="214.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Bash</text><text x="74.4" y="214.8" textLength="285.6" lengthAdjust="spacingAndGlyphs" opacity=".55">(zoetty init docs/clips/demo.toml)</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l8"><text x="74.4" y="235.8" textLength="42.0" lengthAdjust="spacingAndGlyphs">next:</text><text x="124.8" y="235.8" textLength="277.2" lengthAdjust="spacingAndGlyphs" font-weight="700">zoetty build docs/clips/demo.toml</text>
+<g class="a" style="animation-name:zt-chat-l8"><text x="40.8" y="235.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="235.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">✓</text><text x="74.4" y="235.8" textLength="218.4" lengthAdjust="spacingAndGlyphs">wrote docs/clips/demo.toml</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l9">
+<g class="a" style="animation-name:zt-chat-l9"><text x="74.4" y="256.8" textLength="42.0" lengthAdjust="spacingAndGlyphs">next:</text><text x="124.8" y="256.8" textLength="277.2" lengthAdjust="spacingAndGlyphs" font-weight="700">zoetty build docs/clips/demo.toml</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l10"><text x="24.0" y="277.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="277.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Bash</text><text x="74.4" y="277.8" textLength="294.0" lengthAdjust="spacingAndGlyphs" opacity=".55">(zoetty build docs/clips/demo.toml)</text>
+<g class="a" style="animation-name:zt-chat-l10">
 </g>
-<g class="a" style="animation-name:zt-chat-l11"><text x="40.8" y="298.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="298.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">✓</text><text x="74.4" y="298.8" textLength="159.6" lengthAdjust="spacingAndGlyphs">docs/clips/demo.svg</text><text x="242.4" y="298.8" textLength="58.8" lengthAdjust="spacingAndGlyphs" opacity=".55">(4.2KB)</text>
+<g class="a" style="animation-name:zt-chat-l11"><text x="24.0" y="298.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="298.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Bash</text><text x="74.4" y="298.8" textLength="294.0" lengthAdjust="spacingAndGlyphs" opacity=".55">(zoetty build docs/clips/demo.toml)</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l12">
+<g class="a" style="animation-name:zt-chat-l12"><text x="40.8" y="319.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="319.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">✓</text><text x="74.4" y="319.8" textLength="159.6" lengthAdjust="spacingAndGlyphs">docs/clips/demo.svg</text><text x="242.4" y="319.8" textLength="58.8" lengthAdjust="spacingAndGlyphs" opacity=".55">(4.2KB)</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l13"><text x="24.0" y="340.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="340.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Edit</text><text x="74.4" y="340.8" textLength="92.4" lengthAdjust="spacingAndGlyphs" opacity=".55">(README.md)</text>
+<g class="a" style="animation-name:zt-chat-l13">
 </g>
-<g class="a" style="animation-name:zt-chat-l14"><text x="40.8" y="361.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="361.8" textLength="361.2" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">+ ![A demo of the CLI](docs/clips/demo.svg)</text>
+<g class="a" style="animation-name:zt-chat-l14"><text x="24.0" y="361.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="361.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Edit</text><text x="74.4" y="361.8" textLength="92.4" lengthAdjust="spacingAndGlyphs" opacity=".55">(README.md)</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l15">
+<g class="a" style="animation-name:zt-chat-l15"><text x="40.8" y="382.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="382.8" textLength="361.2" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">+ ![A demo of the CLI](docs/clips/demo.svg)</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l16"><text x="24.0" y="403.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="403.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Bash</text><text x="74.4" y="403.8" textLength="294.0" lengthAdjust="spacingAndGlyphs" opacity=".55">(zoetty check docs/clips/demo.toml)</text>
+<g class="a" style="animation-name:zt-chat-l16">
 </g>
-<g class="a" style="animation-name:zt-chat-l17"><text x="40.8" y="424.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="424.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">✓</text><text x="74.4" y="424.8" textLength="168.0" lengthAdjust="spacingAndGlyphs">docs/clips/demo.toml</text>
+<g class="a" style="animation-name:zt-chat-l17"><text x="24.0" y="424.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">●</text><text x="40.8" y="424.8" textLength="33.6" lengthAdjust="spacingAndGlyphs" font-weight="700">Bash</text><text x="74.4" y="424.8" textLength="294.0" lengthAdjust="spacingAndGlyphs" opacity=".55">(zoetty check docs/clips/demo.toml)</text>
 </g>
-<g class="a" style="animation-name:zt-chat-l18">
+<g class="a" style="animation-name:zt-chat-l18"><text x="40.8" y="445.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">⎿</text><text x="57.6" y="445.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#2fcf7a">✓</text><text x="74.4" y="445.8" textLength="168.0" lengthAdjust="spacingAndGlyphs">docs/clips/demo.toml</text>
 </g>
-<g class="a caret" style="animation-name:zt-chat-k18"><g><rect class="blink" x="24.0" y="432.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
-<g class="a" style="animation-name:zt-chat-l19"><text x="24.0" y="466.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#c678dd">●</text><text x="40.8" y="466.8" textLength="184.8" lengthAdjust="spacingAndGlyphs">Done. The README shows</text><text x="234.0" y="466.8" textLength="159.6" lengthAdjust="spacingAndGlyphs" fill="#4fc6d6">docs/clips/demo.svg</text><text x="393.6" y="466.8" textLength="210.0" lengthAdjust="spacingAndGlyphs">, built from real output.</text>
+<g class="a" style="animation-name:zt-chat-l19">
 </g>
-<g class="a" style="animation-name:zt-chat-l20"><text x="40.8" y="487.8" textLength="445.2" lengthAdjust="spacingAndGlyphs">Add this step to CI, so a stale clip fails the build:</text>
+<g class="a caret" style="animation-name:zt-chat-k19"><g><rect class="blink" x="24.0" y="453.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
+<g class="a" style="animation-name:zt-chat-l20"><text x="24.0" y="487.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" fill="#c678dd">●</text><text x="40.8" y="487.8" textLength="184.8" lengthAdjust="spacingAndGlyphs">Done. The README shows</text><text x="234.0" y="487.8" textLength="159.6" lengthAdjust="spacingAndGlyphs" fill="#4fc6d6">docs/clips/demo.svg</text><text x="393.6" y="487.8" textLength="210.0" lengthAdjust="spacingAndGlyphs">, built from real output.</text>
+<clipPath id="zt-chat-t20-2-run"><rect x="40.8" y="472.0" width="193.2" height="21"/></clipPath><g clip-path="url(#zt-chat-t20-2-run)"><g class="a cover" style="animation-name:zt-chat-t20-2"><rect x="40.8" y="472.0" width="201.6" height="21" fill="#1c1c1c"/></g></g>
+<clipPath id="zt-chat-t20-25-run"><rect x="234.0" y="472.0" width="159.6" height="21"/></clipPath><g clip-path="url(#zt-chat-t20-25-run)"><g class="a cover" style="animation-name:zt-chat-t20-25"><rect x="234.0" y="472.0" width="168.0" height="21" fill="#1c1c1c"/></g></g>
+<g class="a cover" style="animation-name:zt-chat-t20-44"><rect x="393.6" y="472.0" width="218.4" height="21" fill="#1c1c1c"/></g>
 </g>
-<g class="a" style="animation-name:zt-chat-l21">
+<g class="a" style="animation-name:zt-chat-l21"><text x="40.8" y="508.8" textLength="445.2" lengthAdjust="spacingAndGlyphs">Add this step to CI, so a stale clip fails the build:</text>
+<g class="a cover" style="animation-name:zt-chat-t21-2"><rect x="40.8" y="493.0" width="453.6" height="21" fill="#1c1c1c"/></g>
 </g>
-<g class="a" style="animation-name:zt-chat-l22"><text x="57.6" y="529.8" textLength="344.4" lengthAdjust="spacingAndGlyphs">- run: uvx zoetty check docs/clips/*.toml</text>
+<g class="a" style="animation-name:zt-chat-l22">
 </g>
-<g class="a" style="animation-name:zt-chat-l23">
+<g class="a" style="animation-name:zt-chat-l23"><text x="57.6" y="550.8" textLength="344.4" lengthAdjust="spacingAndGlyphs">- run: uvx zoetty check docs/clips/*.toml</text>
+<clipPath id="zt-chat-t23-2-run"><rect x="40.8" y="535.0" width="16.8" height="21"/></clipPath><g clip-path="url(#zt-chat-t23-2-run)"><g class="a cover" style="animation-name:zt-chat-t23-2"><rect x="40.8" y="535.0" width="25.2" height="21" fill="#1c1c1c"/></g></g>
+<g class="a cover" style="animation-name:zt-chat-t23-4"><rect x="57.6" y="535.0" width="352.8" height="21" fill="#1c1c1c"/></g>
 </g>
-<g class="a" style="animation-name:zt-chat-l24"><text x="24.0" y="571.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">────────────────────────────────────────────────────────────────────────</text>
+<g class="a" style="animation-name:zt-chat-l24">
 </g>
-<g class="a" style="animation-name:zt-chat-l25"><text x="24.0" y="592.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="700">&gt;</text>
+<g class="a" style="animation-name:zt-chat-l25"><text x="24.0" y="592.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">╭──────────────────────────────────────────────────────────────────────╮</text>
 </g>
-<g class="a caret" style="animation-name:zt-chat-k25"><g><rect class="blink" x="40.8" y="579.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
-<g class="a" style="animation-name:zt-chat-l26"><text x="24.0" y="613.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">────────────────────────────────────────────────────────────────────────</text>
+<g class="a" style="animation-name:zt-chat-l26"><text x="24.0" y="613.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">│</text><text x="40.8" y="613.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" font-weight="700">&gt;</text><text x="620.4" y="613.8" textLength="8.4" lengthAdjust="spacingAndGlyphs" opacity=".55">│</text>
+</g>
+<g class="a caret" style="animation-name:zt-chat-k26"><g><rect class="blink" x="57.6" y="600.0" width="8.4" height="17" fill="#d0d0d0"/></g></g>
+<g class="a" style="animation-name:zt-chat-l27"><text x="24.0" y="634.8" textLength="604.8" lengthAdjust="spacingAndGlyphs" opacity=".55">╰──────────────────────────────────────────────────────────────────────╯</text>
 </g>
 </g></g></g>
 </svg>

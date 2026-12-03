@@ -16,6 +16,7 @@ FADE = 0.6
 MIN_TYPING, MAX_TYPING = 0.4, 2.2
 RULE = "─"
 PROMPT = Segment("> ", ("bold",))
+SIDE = "│ "  # a prompt box's left side, and backwards its right
 BULLET = "● "
 RESULT = Segment("  ⎿ ", ("dim",))
 
@@ -44,6 +45,19 @@ class Line:
     @property
     def columns(self) -> int:
         return sum(len(segment.text) for segment in self.segments)
+
+    @property
+    def caret_after(self) -> int | None:
+        """The segment the caret follows: the last typed one, which may be empty to mark the spot.
+
+        None puts it at the end of the line.
+        """
+        typed = [index for index, segment in enumerate(self.segments) if segment.typing is not None]
+        return typed[-1] if typed else None
+
+    def followed(self, index: int) -> bool:
+        """Whether text follows segment `index`, which typing it mustn't hide or push along."""
+        return any(segment.text.strip() for segment in self.segments[index + 1 :])
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -211,8 +225,15 @@ def _from_steps(clip: Clip) -> tuple[list[Line], float]:
     return _lines(steps, duration), duration
 
 
-def _rule(clip: Clip) -> list[Segment]:
-    return [Segment(RULE * clip.cols, ("dim",))]
+def _edge(clip: Clip, left: str, right: str) -> list[Segment]:
+    """A prompt box's top or bottom edge."""
+    return [Segment(left + RULE * (clip.cols - 2) + right, ("dim",))]
+
+
+def _boxed(clip: Clip, row: list[Segment]) -> list[Segment]:
+    """A row inside a prompt box, between its sides."""
+    pad = " " * max(clip.cols - 4 - _width(row), 0)
+    return [Segment(SIDE, ("dim",)), *row, Segment(pad + SIDE[::-1], ("dim",))]
 
 
 def _terminal(segment: Segment, *styles: str) -> Segment:
@@ -242,28 +263,29 @@ def _rows(blocks: list[markdown.Block], width: int) -> list[list[Segment]]:
 def _user(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
     """A prompt box the message is typed into, row by row, like a command."""
     text = (message.text or "").strip()
-    rows = [row for line in text.split("\n") for row in fill([Segment(line)], clip.cols - 2)]
+    rows = [row for line in text.split("\n") for row in fill([Segment(line)], max(clip.cols - 6, 1))]
     typing = min(max(len(text) / clip.typing_speed, MIN_TYPING), MAX_TYPING)
     per_character = typing / max(sum(map(_width, rows)), 1)
-    steps: list[_Step] = [(t, _rule(clip), False)]
+    steps: list[_Step] = [(t, _edge(clip, "╭", "╮"), False)]
     clock = t
     for index, (prompt, *row) in enumerate(_hang(rows, PROMPT)):
         seconds = round(_width(row) * per_character, 3)
         delay = DEFAULT_TYPING_DELAY if index == 0 else 0
         typed = [Segment(segment.text, segment.styles, seconds, delay) for segment in row]
-        steps.append((round(clock, 3), [prompt, *typed], bool(row)))
+        steps.append((round(clock, 3), _boxed(clip, [prompt, *typed]), bool(row)))
         clock += delay + seconds
-    steps.append((t, _rule(clip), False))
+    steps.append((t, _edge(clip, "╰", "╯"), False))
     return steps, clock
 
 
 def _assistant(clip: Clip, message: Message, t: float) -> tuple[list[_Step], float]:
-    """The reply after `think` seconds, a row at a time as fast as it streams."""
+    """The reply after `think` seconds, typed a character at a time as fast as it streams."""
     rows = _rows(reply(message), clip.cols - 2) or [[]]
     clock = t + message.think
     steps: list[_Step] = []
     for bullet, *row in _hang(rows, Segment(BULLET, ("magenta",))):
-        steps.append((round(clock, 3), [bullet, *row], False))
+        typed = [Segment(part.text, part.styles, round(len(part.text) / clip.stream_speed, 3), 0) for part in row]
+        steps.append((round(clock, 3), [bullet, *typed], False))
         clock += _width(row) / clip.stream_speed
     return steps, clock
 
@@ -316,7 +338,8 @@ def _from_messages(clip: Clip) -> tuple[list[Line], float]:
         laid_out, t = _LAYOUTS[message.role](clip, message, t)
         steps += laid_out
         t = round(t + message.pause, 3)
-    steps += [(t, [], False), (t, _rule(clip), False), (t, [PROMPT], True), (t, _rule(clip), False)]
+    empty = _boxed(clip, [PROMPT, Segment("", typing=0, delay=0)])  # an empty typed run marks the caret's spot
+    steps += [(t, [], False), (t, _edge(clip, "╭", "╮"), False), (t, empty, True), (t, _edge(clip, "╰", "╯"), False)]
     duration = clip.duration or round(t + clip.hold, 2)
     return _lines(steps, duration), duration
 
