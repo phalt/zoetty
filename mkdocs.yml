@@ -37,6 +37,7 @@ nav:
     - 🎨 Themes: themes.md
     - 🖼️ Embedding clips: embedding.md
     - 🎬 Examples: examples.md
+    - 💬 Chat clips: chat.md
     - 🤖 Using zoetty with an agent: agents.md
   - 🗒️ Change Log: CHANGELOG.md
 

@@ -29,6 +29,8 @@ def test_docs_clips_are_built_and_up_to_date(path):
         assert out.read_text() == render(clip, lines, timeline.name(out)), (
             f"{out.name} is stale: run `uv run zoetty build {path.relative_to(ROOT)}`"
         )
+    for number, message in enumerate(clip.messages, 1):
+        assert not timeline.missing(message), f"message {number} doesn't show {timeline.missing(message)}"
 
 
 @pytest.mark.parametrize("page", PAGES, ids=lambda path: path.name)
