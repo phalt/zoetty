@@ -7,6 +7,7 @@ What differs between styles is one table, LOOKS, rather than a branch per style.
 """
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 from itertools import accumulate
 from typing import Literal, NamedTuple
@@ -14,7 +15,7 @@ from typing import Literal, NamedTuple
 from zoetty import markdown, metrics
 from zoetty.clip import Clip, Message
 from zoetty.markup import COLOURS, Segment, parse, plain
-from zoetty.timeline import START, Playback, fill, output, reply, wrap
+from zoetty.timeline import START, Playback, fill, output, percent, reply, wrap
 
 Font = Literal["sans", "mono"]
 # A theme colour, or one of the surfaces themes.surfaces derives from them.
@@ -26,6 +27,7 @@ MONO = SIZE["mono"] * metrics.MONO  # every monospace character's width
 COLUMN = 8.4  # a terminal clip's column, so a chat clip `cols` wide is as wide as a terminal one
 PAD_X, PAD_Y = 24, 18
 PARAGRAPH = 8  # between the paragraphs, lists and code blocks of a reply
+EASE = 0.3  # seconds the thread takes to scroll
 DOT = 3.5  # thinking dots: radius, and how far apart
 DOTS = 12
 STYLES = ("bold", "italic", "dim")
@@ -53,10 +55,14 @@ class Row:
     """
 
     y: float  # top
-    height: float
+    font: Font  # sets its height, though inline code in a sans row is monospace
     texts: list[Text]
     cover: Colour
     reveal: list[tuple[float, float]] = field(default_factory=list)
+
+    @property
+    def height(self) -> float:
+        return LINE[self.font]
 
 
 @dataclass(frozen=True)
@@ -108,6 +114,26 @@ class Thread(Playback):
     blocks: list[Block]
     composer: list[Block]
     scroll: list[tuple[float, float]]
+
+    @property
+    def last(self) -> float:
+        """How far the thread has scrolled at the end."""
+        return self.scroll[-1][1] if self.scroll else 0
+
+    def scrolls(self, name: str, length: Callable[[float], str]) -> str:
+        """Keyframes that scroll the thread up, easing into each new place over EASE seconds, as chat apps do."""
+        frames, before = [], 0.0
+        for (at, shift), (after, _) in zip(self.scroll, [*self.scroll[1:], (self.duration, 0)]):
+            frames.append(
+                f"{percent(at, self.duration)}{{transform:translateY(-{length(before)});"
+                "animation-timing-function:ease-out}"
+                f"{percent(min(at + EASE, after), self.duration)}{{transform:translateY(-{length(shift)})}}"
+            )
+            before = shift
+        return (
+            f"@keyframes {name}-scroll{{0%{{transform:translateY(0)}}{''.join(frames)}"
+            f"100%{{transform:translateY(-{length(self.last)})}}}}"
+        )
 
 
 @dataclass(frozen=True)
@@ -246,7 +272,7 @@ def _user(look: Look, clip: Clip, message: Message, t: float, y: float, width: f
     x, top = box.x + surface.pad[0], box.y + surface.pad[1]
     cover = surface.fill or "bg"
     rows = [
-        Row(top + index * LINE["sans"], LINE["sans"], _texts(line, x, "sans", surface.text), cover)
+        Row(top + index * LINE["sans"], "sans", _texts(line, x, "sans", surface.text), cover)
         for index, line in enumerate(lines)
     ]
     bottom = box.y + box.height
@@ -309,7 +335,7 @@ def _assistant(look: Look, clip: Clip, message: Message, t: float, y: float, wid
             left, colour, cover = x + code.pad[0], code.text, code.fill or cover
             cursor += code.pad[1]
         for indent, segments in part.rows:
-            rows.append(Row(cursor, LINE[part.font], _texts(segments, left + indent, part.font, colour), cover))
+            rows.append(Row(cursor, part.font, _texts(segments, left + indent, part.font, colour), cover))
             cursor += LINE[part.font]
         cursor += code.pad[1] if part.font == "mono" else 0
     clock, streamed, seen = start, [], []
@@ -344,21 +370,19 @@ def _tool(look: Look, clip: Clip, message: Message, t: float, y: float, width: f
     box = _box(surface, width, content, y, len(heads) * LINE["mono"] + below)
     x, top, cover = box.x + pad_x, box.y + pad_y, surface.fill or "bg"
     rows = [
-        Row(top + index * LINE["mono"], LINE["mono"], _texts(row, x, "mono", surface.text), cover)
+        Row(top + index * LINE["mono"], "mono", _texts(row, x, "mono", surface.text), cover)
         for index, row in enumerate(heads)
     ]
     boxes = [box]
     done = round(t + message.run, 3)
     mark = box.x + box.width - pad_x - MONO
     error = message.status == "error"
-    finished = [
-        Row(top, LINE["mono"], [Text(mark, MONO, "✗" if error else "✓", "mono", "red" if error else "green")], cover)
-    ]
+    finished = [Row(top, "mono", [Text(mark, MONO, "✗" if error else "✓", "mono", "red" if error else "green")], cover)]
     if outs:
         divider = top + len(heads) * LINE["mono"] + pad_y
         boxes.append(Box(box.x, divider, box.width, 1, surface.stroke or surface.text))
         finished += [
-            Row(divider + 1 + pad_y + index * LINE["mono"], LINE["mono"], _texts(row, x, "mono", surface.text), cover)
+            Row(divider + 1 + pad_y + index * LINE["mono"], "mono", _texts(row, x, "mono", surface.text), cover)
             for index, row in enumerate(outs)
         ]
     blocks = [Block(t, boxes, rows=rows)]

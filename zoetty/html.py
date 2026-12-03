@@ -1,11 +1,57 @@
 """Render a clip as an HTML fragment (a <div> and a <style>) for pages you control."""
 
 from html import escape
+from typing import NamedTuple
 
 from zoetty.clip import Clip
-from zoetty.timeline import Timeline, percent
+from zoetty.timeline import Playback, Timeline, percent
 
 FONTS = 'ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace'
+BAR_CSS = (
+    ".{n}-bar{{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}}\n"
+    ".{n}-bar span{{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}}\n"
+    ".{n}-bar b{{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}}"
+)
+
+
+class Controls(NamedTuple):
+    """Where a clip's image role goes, and its replay button and the CSS for pausing and replaying."""
+
+    outer: str  # attributes of the clip's outer <div>
+    screen: str  # attributes of its screen
+    replay: str  # the replay button
+    css: str
+    still: str  # CSS for reduced motion
+
+
+def window(clip: Clip, playback: Playback, n: str) -> tuple[str, Controls]:
+    """The window bar, and the controls around the screen, that every HTML clip shares."""
+    bar = ""
+    if clip.chrome:
+        bar = f'<div class="{n}-bar"><span></span><span></span><span></span><b>{escape(clip.title)}</b></div>\n'
+    image = f' role="img" aria-label="{escape(clip.label)}"'
+    outer, screen, replay, extra, still = image, "", "", "", ""
+    if clip.pause_on_hover or playback.plays is not None:
+        # The screen is the image, so a focusable screen or a replay button beside it stays reachable.
+        outer, screen = "", image
+    if clip.pause_on_hover:  # everything pauses, the replay button's timer included
+        screen += ' tabindex="0"'
+        extra += f"\n.{n}:has(.{n}-screen:hover) *,.{n}:has(.{n}-screen:focus) *{{animation-play-state:paused}}"
+    if playback.plays is not None:
+        # Shown once every play is done. Holding it removes every animation; letting go restarts them all.
+        done = round(playback.plays * playback.duration, 3)
+        replay = f'\n<button type="button" class="{n}-replay"><span aria-hidden="true">↻</span> Replay</button>'
+        extra += (
+            f"\n.{n}{{position:relative}}"
+            f".{n}-replay{{visibility:hidden;animation:{n}-done 0s {done:g}s forwards;"
+            "position:absolute;top:.3em;right:.6em;font:inherit;font-size:.85em;color:var(--fg);"
+            "background:var(--bg);border:0;border-radius:.4em;padding:.15em .6em;cursor:pointer;opacity:.75}"
+            f".{n}-replay:hover,.{n}-replay:focus-visible{{opacity:1}}.{n}-replay:focus-visible{{visibility:visible}}"
+            f"\n@keyframes {n}-done{{to{{visibility:visible}}}}"
+            f"\n.{n}:has(.{n}-replay:active) *{{animation-name:none!important}}"
+        )
+        still = f".{n}-replay{{display:none}}"
+    return bar, Controls(outer, screen, replay, extra, still)
 
 
 def render(clip: Clip, timeline: Timeline, name: str) -> str:
@@ -58,39 +104,14 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
 
     theme = "".join(f"--{key}:{value};" for key, value in clip.theme.items())
     colours = "".join(f".{n}-{c}{{color:var(--{c})}}" for c in ("blue", "green", "yellow", "red", "cyan", "magenta"))
-    bar = ""
-    if clip.chrome:
-        bar = f'<div class="{n}-bar"><span></span><span></span><span></span><b>{escape(clip.title)}</b></div>\n'
-    image = f' role="img" aria-label="{escape(clip.label)}"'
-    outer, screen, replay, extra, still = image, "", "", "", ""
-    if clip.pause_on_hover or timeline.plays is not None:
-        # The screen is the image, so a focusable screen or a replay button beside it stays reachable.
-        outer, screen = "", image
-    if clip.pause_on_hover:  # everything pauses, the replay button's timer included
-        screen += ' tabindex="0"'
-        extra += f"\n.{n}:has(.{n}-screen:hover) *,.{n}:has(.{n}-screen:focus) *{{animation-play-state:paused}}"
-    if timeline.plays is not None:
-        # Shown once every play is done. Holding it removes every animation; letting go restarts them all.
-        replay = f'\n<button type="button" class="{n}-replay"><span aria-hidden="true">↻</span> Replay</button>'
-        extra += (
-            f"\n.{n}{{position:relative}}"
-            f".{n}-replay{{visibility:hidden;animation:{n}-done 0s {round(timeline.plays * total, 3):g}s forwards;"
-            "position:absolute;top:.3em;right:.6em;font:inherit;font-size:.85em;color:var(--fg);"
-            "background:var(--bg);border:0;border-radius:.4em;padding:.15em .6em;cursor:pointer;opacity:.75}"
-            f".{n}-replay:hover,.{n}-replay:focus-visible{{opacity:1}}.{n}-replay:focus-visible{{visibility:visible}}"
-            f"\n@keyframes {n}-done{{to{{visibility:visible}}}}"
-            f"\n.{n}:has(.{n}-replay:active) *{{animation-name:none!important}}"
-        )
-        still = f".{n}-replay{{display:none}}"
+    bar, (outer, screen, replay, extra, still) = window(clip, timeline, n)
     newline = "\n"
     return f"""<div class="{n}"{outer}>
 {bar}<div class="{n}-screen"{screen} style="{timeline.fading(n)}"><div class="{n}-view"><div class="{n}-body" style="animation-name:{n}-scroll">{"".join(body)}</div></div></div>{replay}
 </div>
 <style>
 .{n}{{{theme}font:clamp(9px,1.6vw,14px)/1.5 {FONTS};background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;width:min(100%,calc({clip.cols}ch + 3em));box-shadow:0 10px 30px #0006;text-align:left;margin:1.5em 0}}
-.{n}-bar{{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}}
-.{n}-bar span{{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}}
-.{n}-bar b{{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}}
+{BAR_CSS.format(n=n)}
 .{n}-screen{{padding:1em 1.5em 1.2em}}
 .{n}-view{{height:{timeline.rows * 1.5:g}em;overflow:hidden}}
 .{n}-screen,.{n}-body,.{n}-ln,.{n}-type,.{n}-caret{{animation-duration:{total}s;animation-iteration-count:{timeline.iterations};animation-timing-function:step-end}}

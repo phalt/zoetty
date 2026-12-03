@@ -5,7 +5,7 @@ from rich.console import Console
 from rich.markup import escape
 
 from zoetty import clip as clips
-from zoetty import html, record, svg, themes, timeline
+from zoetty import record, render, themes, timeline
 from zoetty.settings import VERSION
 
 STARTER = """# A zoetty clip. Build it with: zoetty build {path}
@@ -43,14 +43,6 @@ def _load(console: Console, path: Path) -> clips.Clip | None:
         for problem in error.problems:
             console.print(f"  [red]•[/] {escape(problem)}")
         return None
-
-
-def _render(clip: clips.Clip) -> dict[Path, str]:
-    """What each of the clip's output files should contain. Raises MissingCapture."""
-    lines = timeline.build(clip)
-    return {
-        out: (svg.render if out.suffix == ".svg" else html.render)(clip, lines, timeline.name(out)) for out in clip.out
-    }
 
 
 def _in_terminal(clip: clips.Clip, env: dict[str, str], command: str, input: str | None) -> record.Result:
@@ -108,7 +100,7 @@ def build(specs: tuple[Path, ...]) -> None:
             failed = True
             continue
         try:
-            outputs = _render(clip)
+            outputs = render.outputs(clip)
         except timeline.MissingCapture as error:
             console.print(f"[red]✗ {escape(str(path))}[/]: {escape(str(error))}")
             failed = True
@@ -133,7 +125,7 @@ def check(specs: tuple[Path, ...]) -> None:
             failed = True
             continue
         try:
-            outputs = _render(clip)
+            outputs = render.outputs(clip)
         except timeline.MissingCapture as error:
             console.print(f"[red]✗ {escape(str(path))}[/]: {escape(str(error))}")
             failed = True

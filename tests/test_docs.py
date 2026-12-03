@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from zoetty import html, svg, timeline
+from zoetty import html, render, timeline
 from zoetty.clip import load
 from zoetty.themes import DEFAULT, PRESETS
 
@@ -23,12 +23,8 @@ def fences(path: Path, language: str) -> list[str]:
 @pytest.mark.parametrize("path", CLIPS, ids=lambda path: str(path.relative_to(DOCS / "clips")))
 def test_docs_clips_are_built_and_up_to_date(path):
     clip = load(path)
-    lines = timeline.build(clip)
-    for out in clip.out:
-        render = svg.render if out.suffix == ".svg" else html.render
-        assert out.read_text() == render(clip, lines, timeline.name(out)), (
-            f"{out.name} is stale: run `uv run zoetty build {path.relative_to(ROOT)}`"
-        )
+    for out, content in render.outputs(clip).items():
+        assert out.read_text() == content, f"{out.name} is stale: run `uv run zoetty build {path.relative_to(ROOT)}`"
     for number, message in enumerate(clip.messages, 1):
         assert not timeline.missing(message), f"message {number} doesn't show {timeline.missing(message)}"
 

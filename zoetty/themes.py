@@ -224,3 +224,29 @@ PRESETS = {
         "cyan": "#7dcfff",
     },
 }
+
+
+def _rgb(colour: str) -> tuple[int, ...]:
+    digits = colour[1:] if len(colour) == 7 else "".join(digit * 2 for digit in colour[1:])
+    return tuple(int(digits[index : index + 2], 16) for index in (0, 2, 4))
+
+
+def _mix(start: str, end: str, share: float) -> str:
+    """The colour `share` of the way from `start` to `end`."""
+    return "#" + "".join(f"{round(a + (b - a) * share):02x}" for a, b in zip(_rgb(start), _rgb(end)))
+
+
+def _luminance(colour: str) -> float:
+    red, green, blue = _rgb(colour)
+    return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+
+
+def surfaces(theme: dict[str, str]) -> dict[str, str]:
+    """The colours chat clips derive from a theme's background and text.
+
+    `surface` (assistant bubbles) and `line` (borders) are 8% and 16% of the way from `bg` to `fg`.
+    `inset` is the darker of the two, for code blocks in bubbles, with `inset-fg` the lighter on it.
+    """
+    bg, fg = theme["bg"], theme["fg"]
+    dark, light = sorted((bg, fg), key=_luminance)
+    return {"surface": _mix(bg, fg, 0.08), "line": _mix(bg, fg, 0.16), "inset": dark, "inset-fg": light}
