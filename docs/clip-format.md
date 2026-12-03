@@ -21,7 +21,7 @@ lines = ["README.md  src  tests"]
 | `label` | required | What the clip shows, in words. Used as the alt text and `aria-label`, so people who can't see the animation still get it. |
 | `title` | `""` | Shown in the window bar, like a terminal's title. |
 | `cols` | `80` | Terminal width in columns. Recording uses it too, so output wraps where it would in a real terminal of that size. |
-| `rows` | every line | Visible rows. Output scrolls once it passes this. |
+| `rows` | every line | Visible rows. Output scrolls once it passes this. A `panel` or `bubbles` chat clip shows this many rows of its sans text, or all of it without `rows`. |
 | `out` | `["<name>.svg"]` | Files `zoetty build` writes. `.svg` makes an SVG image, `.html` an HTML fragment. |
 | `prompt` | `"[dim]$[/] "` | Shown before each command. |
 | `final_prompt` | `prompt` | Left blinking at the end. |
@@ -33,7 +33,7 @@ lines = ["README.md  src  tests"]
 | `loop` | `true` | `true` loops for ever. `false` plays once, and a number plays that many times; then the clip stays on its final frame so people can read it. See [play once](#play-once). |
 | `pause_on_hover` | `false` | Pause while the pointer is over the screen, or while it has focus (a keyboard user tabbing to it, or a tap on a touch screen). Works for HTML clips and inline SVGs, not SVGs shown as images. See [embedding](embedding.md#pausing-to-read). |
 | `style` | `"terminal"` | How a [chat clip](#message-chat-clips) is drawn. `terminal` draws a coding agent in a terminal, `panel` an agent panel in an editor, and `bubbles` a chat app. |
-| `stream_speed` | `90` | Characters per second a chat clip's assistant replies stream at. |
+| `stream_speed` | `90` | Characters per second a chat clip's assistant replies stream at. `terminal` streams them a character at a time, and `panel` and `bubbles` a word at a time. |
 
 ## Play once
 
@@ -194,12 +194,14 @@ role = "assistant"
 text = "They are. Add `zoetty check docs/clips/*.toml` to your CI workflow."
 ```
 
-The clip is drawn as a coding agent in a terminal:
+With the default `style`, `terminal`, the clip is drawn as a coding agent in a terminal:
 
 - A user's message is typed into a prompt box, at `typing_speed`.
 - An assistant's turn starts with the caret blinking on an empty row for `think` seconds. Then the reply streams in a character at a time, at `stream_speed`.
 - A tool shows `● name(cmd)`, then its output after `run` seconds, a line at a time `line_gap` apart.
 - The clip ends on an empty prompt box with the caret blinking.
+
+`style = "panel"` draws it as an agent panel in an editor, and `style = "bubbles"` as a chat app. [Chat clips](chat.md#styles) shows all three. A tool's output lands all at once in those styles, after `run` seconds.
 
 | Key | Roles | Default | What it does |
 |---|---|---|---|
@@ -244,7 +246,7 @@ A model replies differently every time. Put the phrases the clip relies on in `e
 
 ### Markdown in replies
 
-An assistant's text is a small subset of markdown: paragraphs, `**bold**`, `*italic*`, `` `code` ``, fenced code blocks, `-` and `1.` lists, and `#` headings. Headings are bold, inline code is cyan, and code blocks are indented. Anything else is shown as written.
+An assistant's text is a small subset of markdown: paragraphs, `**bold**`, `*italic*`, `` `code` ``, fenced code blocks, `-` and `1.` lists, and `#` headings. Headings are bold, inline code is cyan, and code blocks are indented, or in a box in `panel` and `bubbles`. Anything else is shown as written.
 
 ## Limitations
 

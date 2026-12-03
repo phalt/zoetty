@@ -11,7 +11,7 @@ out = ["demo.svg", "demo.html"]
 | Use it in | READMEs, PyPI, anything that shows images | Docs sites and pages you control |
 | How | `![alt](demo.svg)` or `<img>` | Paste or include the file's contents |
 | Text | Part of the image | Real text people can select and copy |
-| Fonts | The viewer's monospace font | The page's, or a monospace font you load |
+| Fonts | The viewer's monospace font, and its sans font for a chat clip's prose | The page's, or a monospace font you load |
 | Size | A few KB | A few KB |
 
 Both loop for ever and fade out before restarting, or play a set number of times with [`loop`](clip-format.md#play-once). Both show the finished screen with no animation for people who prefer reduced motion.
@@ -33,6 +33,8 @@ PyPI shows your README too, but it can't follow relative paths. Use the file's f
 The image is served from `main`, so it updates when you merge, and a README on an old PyPI release shows the latest clip.
 
 Inside an image, an SVG can't load web fonts, so it uses the viewer's monospace font. zoetty pins every run of text to its column, so the layout holds whichever font that is.
+
+[Chat clips](chat.md#styles) drawn as `panel` or `bubbles` set their prose in Arial, or a font with Arial's widths such as Liberation Sans or Helvetica. zoetty wraps the prose by those widths when it builds the clip, and pins each run of text to its measured width in the SVG, so the prose fits its bubbles in whatever sans font the viewer has.
 
 ## HTML in a docs site
 

@@ -42,4 +42,46 @@ In the clip above, the last reply has `expect = ["zoetty check"]`, so rewording 
 
 ## Styles
 
-`style` picks how a chat clip is drawn. `terminal`, the default, draws a coding agent in a terminal, like the clip above. `panel` draws an agent panel in an editor: the user's message in a box, the reply as prose, and a card for each tool call, with a dot that turns into a check when it's done. `bubbles` draws a chat app: the user's message is typed into a box at the bottom and sent as a bubble on the right, and replies come back in bubbles on the left, with code blocks in a dark inset and tool calls as compact cards.
+`style` picks how a chat clip is drawn. The clips on this page are one conversation, in each style.
+
+| | `terminal` (the default) | `panel` | `bubbles` |
+|---|---|---|---|
+| Looks like | A coding agent in a terminal | An agent panel in an editor | A chat app |
+| User message | Typed into a prompt box | In a box, all at once | Typed into the composer at the bottom, then sent as a bubble on the right |
+| Thinking | The caret blinks | Three dots pulse | Three dots pulse, in a bubble |
+| Reply | After a dot, a character at a time | Prose after a dot, a word at a time | In a bubble on the left, a word at a time |
+| Code block | Indented | In a box | In a dark inset |
+| Tool call | `● name(cmd)`, its output under `⎿` | A card with a dot that blinks while it runs, then turns into a check, or a cross if it failed | The same card, as narrow as it can be |
+| Font | Monospace | Sans, with monospace code and cards | Sans, with monospace code and cards |
+
+`panel` and `bubbles` take their colours from the [theme](themes.md#chat-clips), like a terminal clip, mixing a few more from its background and text. Their sans text is measured, so it wraps the same in every browser, with no web fonts. `rows` sets how many rows of sans text show before the thread scrolls, and without it the window fits the whole thread.
+
+### `terminal`
+
+The clip at the top of the page.
+
+### `panel`
+
+```toml
+style = "panel"
+```
+
+--8<-- "clips/chat-panel.html"
+
+In a light theme, `github-light`:
+
+--8<-- "clips/chat-panel-light.html"
+
+### `bubbles`
+
+```toml
+style = "bubbles"
+```
+
+--8<-- "clips/chat-bubbles.html"
+
+In a light theme, `github-light`:
+
+--8<-- "clips/chat-bubbles-light.html"
+
+Each is built from a spec in [`docs/clips/`](https://github.com/phalt/zoetty/tree/main/docs/clips): `chat-panel.toml`, `chat-bubbles.toml`, and their `-light` versions.
