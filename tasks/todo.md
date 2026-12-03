@@ -130,3 +130,9 @@ Status: done (2026-11-22). Plan: [tasks/plan.md](plan.md#theme-presets).
 - [x] `zoetty themes` lists every preset with swatches
 - [x] `zoetty themes NAME` prints the preset as a `[theme]` table that loads; unknown names fail listing the presets
 - [x] Docs: command line, changelog
+
+# Chat clips
+
+Status: built, awaiting CI. Spec, plan and tasks 19-30: [specs/CHAT.md](../specs/CHAT.md). Release: 0.3.0.
+
+Task boxes live in `specs/CHAT.md` and are ticked once CI is green.
