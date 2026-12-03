@@ -1,6 +1,6 @@
 # Spec: chat clips
 
-Status: proposed (2026-12-03), needs sign-off. This changes the spec format, so it sits under "Ask first" in [SPEC.md](SPEC.md#boundaries).
+Status: approved (2026-12-03). Version target: 0.3.0, with every phase below.
 
 ## Objective
 
@@ -74,7 +74,7 @@ lines = ["  ## Quick start", "[green]+ ![demo](docs/clips/demo.svg)[/]"]
 
 [[message]]
 role = "assistant"
-exec = "claude -p"                   # `record` pipes the conversation so far to this, and saves stdout
+exec = "claude -p"                   # `record` pipes the last user message to this, and saves stdout
 output = "captures/answer.md"
 expect = ["zoetty check"]            # `record` and `check` fail if the reply doesn't contain these
 ```
@@ -96,7 +96,7 @@ Keys each role allows (everything is optional unless marked):
 | `pause` | yes | yes | yes | Seconds after the message. Default 0.6 |
 
 - An assistant message has `text` or `output`, not both. A tool message has at most one of `output` and `lines`.
-- `record` runs an assistant `exec` with the conversation so far on stdin, as plain text, one `User:`, `Assistant:` or `Tool:` block per earlier message. zoetty never calls a model itself: the command does, with the user's own credentials. Nothing changes at build time, which still needs no network.
+- `record` runs an assistant `exec` with the text of the last user message before it on stdin, so `claude -p` and `llm` work as they are. A command that needs more context gets it itself, for example with `claude -p --continue`. zoetty never calls a model itself: the command does, with the user's own credentials. Nothing changes at build time, which still needs no network.
 - Markdown subset for `text` and `.md` captures: paragraphs, `**bold**`, `*italic*`, `` `code` ``, fenced code blocks, `-` and `1.` lists, and headings, which render as bold. Anything else is shown as written. `markdown.py` converts it at build time, the way `ansi.py` converts captures, so a converter fix improves every clip without re-recording.
 
 ## What "kept honest" means for chat
@@ -171,7 +171,7 @@ Streaming reuses the typing cover: a rectangle in the colour of the surface unde
 Top to bottom, enforced by import-linter as now:
 
 - `cli.py`
-- `record.py`: runs tool `exec`s as now, and assistant `exec`s with the conversation on stdin. Checks `expect`.
+- `record.py`: runs tool `exec`s as now, and assistant `exec`s with the last user message on stdin. Checks `expect`.
 - `svg.py`, `html.py`: grid renderers. `chat_svg.py`, `chat_html.py`: block renderers (phase 2)
 - `timeline.py`: runs, steps and `terminal`-style messages become `Line`s. `layout.py`: messages become `Block`s (phase 2)
 - `clip.py`: loads `[[message]]`
@@ -187,7 +187,7 @@ Each task ends green on `make format ty lint-imports test` with 100% line and br
 - [ ] Task 19. `clip.py` loads `[[message]]` and `style`, with every check in the table above. `run`, `step` and `message` are exclusive. Existing specs load unchanged.
 - [ ] Task 20. `markdown.py` turns the subset into markup lines. Code blocks and inline code keep their text exactly.
 - [ ] Task 21. `timeline.py` lays out `terminal` style: a prompt box with the user message typed in it, bullets, indented tool results, the thinking dots, streamed replies. Existing clips build byte for byte as before.
-- [ ] Task 22. `record` runs tool messages as runs, and runs assistant `exec`s with the conversation on stdin. `expect` failures are reported per message.
+- [ ] Task 22. `record` runs tool messages as runs, and runs assistant `exec`s with the last user message on stdin. `expect` failures are reported per message.
 - [ ] Task 23. `check` fails when a capture or `text` misses its `expect`.
 - [ ] Task 24. Docs: clip format, a chat page with a recorded example in `docs/clips/`, the agents page, changelog.
 
@@ -206,8 +206,12 @@ Each task ends green on `make format ty lint-imports test` with 100% line and br
 - **Shared state.** `clip.py`, `SPEC.md` and `docs/clip-format.md` are shared writes, so they stay with the task 19 owner.
 - **Decomposition.** One owner per phase, because the tasks share types. Fan-out happens inside the phase after task 19.
 
-## Open questions
+## Decisions
 
-1. Ship `bubbles` at all? It is the most work: the composer, right alignment and the sans risk. A plain chat demo also proves less than an agent running real tools. I'd ship `terminal` and `panel` and add `bubbles` when someone asks.
-2. Assistant stdin. Is the whole conversation as plain text right, or should it be only the last user message, so that `claude -p` and `llm` work without a wrapper script?
-3. Import transcripts (`zoetty import session.jsonl`) from Claude Code, Codex and similar tools, to start a spec from a real session. Later, not 0.x.
+1. Ship all three styles, `bubbles` included.
+2. An assistant `exec` gets the last user message on stdin, nothing more.
+3. Importing transcripts (`zoetty import session.jsonl`) is later, not 0.3.0.
+
+### Phase 3: release 0.3.0
+
+- [ ] Task 30. Version 0.3.0, changelog, README chat clip, `tasks/` updated.

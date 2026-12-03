@@ -70,3 +70,9 @@ People want their clips to match their terminal. `[theme]` already holds the nin
 - 17 presets in `zoetty/themes.py`, taken from Ghostty's bundled themes (iTerm2-Color-Schemes): `background`/`foreground` become `bg`/`fg`, palette 1-6 the six colours. Ghostty has no window bar colour, so `bar` is each theme's own darker surface (Catppuccin's mantle, Dracula's `#21222c`).
 - `zoetty themes` lists the presets with swatches; `zoetty themes NAME` prints that preset as a `[theme]` table to paste and edit.
 - A Themes docs page: a gallery clip per preset, the default theme as a `[theme]` table, and the HTML fragment's CSS variables and classes, so people and agents can restyle a clip from the page's CSS. All tested against the code.
+
+## Chat clips
+
+Status: approved (2026-12-03). Spec, mocks and tasks 19-30: [specs/CHAT.md](../specs/CHAT.md). Release: 0.3.0.
+
+`[[message]]` specs render conversations with an assistant or agent in three styles: `terminal`, `panel` and `bubbles`. Phase 1 compiles `terminal` style to the existing `Line`s, so the schema, recording, `expect` and markdown ship with no renderer changes. Phase 2 adds a block layout and chat renderers for `panel` and `bubbles`, with committed sans glyph widths so text fits without web fonts.
