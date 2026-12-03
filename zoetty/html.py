@@ -20,7 +20,7 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
     n = name
 
     for index, line in enumerate(timeline.lines):
-        css.append(f"@keyframes {n}-l{index}{{0%{{opacity:0}}{percent(line.at, total)},100%{{opacity:1}}}}")
+        css.append(timeline.shown(f"{n}-l{index}", line.at))
         parts = []
         clock = line.at
         for position, segment in enumerate(line.segments):
@@ -54,10 +54,7 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
     css.append(
         f"@keyframes {n}-scroll{{0%{{transform:translateY(0)}}{stops}100%{{transform:translateY(-{last:g}em)}}}}"
     )
-    css.append(
-        f"@keyframes {n}-fade{{0%{{opacity:1}}{percent(timeline.fade, total)}"
-        f"{{opacity:1;animation-timing-function:ease}}100%{{opacity:0}}}}"
-    )
+    css.append(timeline.fades(n))
 
     theme = "".join(f"--{key}:{value};" for key, value in clip.theme.items())
     colours = "".join(f".{n}-{c}{{color:var(--{c})}}" for c in ("blue", "green", "yellow", "red", "cyan", "magenta"))

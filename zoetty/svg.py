@@ -33,7 +33,7 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
     for index, line in enumerate(timeline.lines):
         y = top + index * LINE_HEIGHT
         baseline = y + LINE_HEIGHT * 0.75
-        css.append(f"@keyframes {name}-l{index}{{0%{{opacity:0}}{percent(line.at, total)},100%{{opacity:1}}}}")
+        css.append(timeline.shown(f"{name}-l{index}", line.at))
         texts: list[str] = []
         covers: list[tuple[str, float, float]] = []
         column, clock = 0, line.at
@@ -100,10 +100,7 @@ def render(clip: Clip, timeline: Timeline, name: str) -> str:
     css.append(
         f"@keyframes {name}-scroll{{0%{{transform:translateY(0)}}{stops}100%{{transform:translateY(-{last}px)}}}}"
     )
-    css.append(
-        f"@keyframes {name}-fade{{0%{{opacity:1}}{percent(timeline.fade, total)}"
-        f"{{opacity:1;animation-timing-function:ease}}100%{{opacity:0}}}}"
-    )
+    css.append(timeline.fades(name))
 
     label = escape(clip.label)
     chrome = ""
