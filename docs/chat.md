@@ -6,9 +6,9 @@ A chat clip shows a conversation with an AI assistant or a coding agent. It show
 
 ## The spec
 
-```toml
+````toml
 --8<-- "clips/chat.toml"
-```
+````
 
 Each `[[message]]` has a `role`:
 
