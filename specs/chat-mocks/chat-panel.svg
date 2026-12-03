@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="540" viewBox="0 0 600 540" role="img" aria-label="An agent adds a demo clip to a README: it runs zoetty init and zoetty build, edits README.md, and confirms zoetty check passes">
+<title>An agent adds a demo clip to a README: it runs zoetty init and zoetty build, edits README.md, and confirms zoetty check passes</title>
+<style>
+.sans{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:13px;white-space:pre}
+.a{animation-duration:12.97s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.pulse{animation:chat-panel-pulse 1.2s ease-in-out infinite}
+@keyframes chat-panel-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.spin{animation:chat-panel-blink 0.8s step-end infinite}
+@keyframes chat-panel-blink{50%{opacity:.2}}
+@keyframes chat-panel-fade{0%{opacity:1}95.374%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@keyframes chat-panel-e1{0%{opacity:0}2.222%,100%{opacity:1}}
+@keyframes chat-panel-e2{0%{opacity:0}7.222%,100%{opacity:1}}
+@keyframes chat-panel-s4{0%,7.222%{transform:translateX(0);animation-timing-function:steps(15,end)}12.870%,100%{transform:translateX(504.2px)}}
+@keyframes chat-panel-e5{0%{opacity:0}7.222%,100%{opacity:1}}
+@keyframes chat-panel-e6{0%{opacity:0}15.093%,100%{opacity:1}}
+@keyframes chat-panel-e7{0%{opacity:0}15.093%{opacity:1}20.093%,100%{opacity:0}}
+@keyframes chat-panel-e8{0%{opacity:0}20.093%,100%{opacity:1}}
+@keyframes chat-panel-e9{0%{opacity:0}20.093%,100%{opacity:1}}
+@keyframes chat-panel-e10{0%{opacity:0}23.426%,100%{opacity:1}}
+@keyframes chat-panel-e11{0%{opacity:0}23.426%{opacity:1}28.426%,100%{opacity:0}}
+@keyframes chat-panel-e12{0%{opacity:0}28.426%,100%{opacity:1}}
+@keyframes chat-panel-e13{0%{opacity:0}28.426%,100%{opacity:1}}
+@keyframes chat-panel-e14{0%{opacity:0}31.759%,100%{opacity:1}}
+@keyframes chat-panel-e15{0%{opacity:0}31.759%{opacity:1}34.537%,100%{opacity:0}}
+@keyframes chat-panel-e16{0%{opacity:0}34.537%,100%{opacity:1}}
+@keyframes chat-panel-e17{0%{opacity:0}34.537%,100%{opacity:1}}
+@keyframes chat-panel-e18{0%{opacity:0}37.870%,100%{opacity:1}}
+@keyframes chat-panel-e19{0%{opacity:0}37.870%{opacity:1}40.648%,100%{opacity:0}}
+@keyframes chat-panel-e20{0%{opacity:0}40.648%,100%{opacity:1}}
+@keyframes chat-panel-e21{0%{opacity:0}40.648%,100%{opacity:1}}
+@keyframes chat-panel-e22{0%{opacity:0}43.981%,100%{opacity:1}}
+@keyframes chat-panel-s24{0%,43.981%{transform:translateX(0);animation-timing-function:steps(15,end)}49.537%,100%{transform:translateX(496.0px)}}
+@keyframes chat-panel-s25{0%,49.537%{transform:translateX(0);animation-timing-function:steps(1,end)}50.370%,100%{transform:translateX(53.2px)}}
+@keyframes chat-panel-e26{0%{opacity:0}43.981%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.a,.pulse,.spin{animation:none!important}.cover,.transient{display:none}}
+</style>
+<rect width="600" height="540" rx="10" fill="#1e1e2e"/>
+
+<g class="a" style="animation-name:chat-panel-fade">
+<g class="a" style="animation-name:chat-panel-e1"><rect x="20" y="54" width="560" height="40" rx="8" fill="#181825" stroke="#313244"/><text class="sans" x="36" y="79" fill="#cdd6f4">Add a demo clip of our CLI to the README and keep it checked in CI.</text></g>
+<g class="a" style="animation-name:chat-panel-e2"><circle cx="28" cy="120" r="4" fill="#f5c2e7"/><text class="sans" x="42" y="125" fill="#cdd6f4">I&#x27;ll write a starter clip, build it, embed it, then check it.</text></g>
+<clipPath id="chat-panel-c3"><rect x="36" y="108" width="550" height="24"/></clipPath>
+<g class="a" style="animation-name:chat-panel-e5"><g clip-path="url(#chat-panel-c3)"><g class="a cover" style="animation-name:chat-panel-s4"><rect x="40" y="110" width="506.2" height="20" fill="#1e1e2e"/></g></g></g>
+<g class="a" style="animation-name:chat-panel-e6"><rect x="36" y="142" width="544" height="82" rx="8" fill="#181825" stroke="#313244"/><line x1="36" x2="580" y1="172" y2="172" stroke="#313244"/><text class="mono" x="50" y="162" fill="#89b4fa" font-weight="700">Bash</text><text class="mono" x="91.2" y="162" fill="#cdd6f4" opacity=".8">zoetty init docs/clips/demo.toml</text></g>
+<g class="a transient" style="animation-name:chat-panel-e7"><circle class="spin" cx="562" cy="157" r="4" fill="#f9e2af"/></g>
+<g class="a" style="animation-name:chat-panel-e8"><text class="mono" x="556" y="162" fill="#a6e3a1">✓</text></g>
+<g class="a" style="animation-name:chat-panel-e9"><text class="mono" x="50" y="192" fill="#a6e3a1">✓ wrote docs/clips/demo.toml</text><text class="mono" x="50" y="211" fill="#cdd6f4">  next: zoetty build docs/clips/demo.toml</text></g>
+<g class="a" style="animation-name:chat-panel-e10"><rect x="36" y="236" width="544" height="63" rx="8" fill="#181825" stroke="#313244"/><line x1="36" x2="580" y1="266" y2="266" stroke="#313244"/><text class="mono" x="50" y="256" fill="#89b4fa" font-weight="700">Bash</text><text class="mono" x="91.2" y="256" fill="#cdd6f4" opacity=".8">zoetty build docs/clips/demo.toml</text></g>
+<g class="a transient" style="animation-name:chat-panel-e11"><circle class="spin" cx="562" cy="251" r="4" fill="#f9e2af"/></g>
+<g class="a" style="animation-name:chat-panel-e12"><text class="mono" x="556" y="256" fill="#a6e3a1">✓</text></g>
+<g class="a" style="animation-name:chat-panel-e13"><text class="mono" x="50" y="286" fill="#a6e3a1">✓ docs/clips/demo.svg (4.2KB)</text></g>
+<g class="a" style="animation-name:chat-panel-e14"><rect x="36" y="311" width="544" height="82" rx="8" fill="#181825" stroke="#313244"/><line x1="36" x2="580" y1="341" y2="341" stroke="#313244"/><text class="mono" x="50" y="331" fill="#89b4fa" font-weight="700">Edit</text><text class="mono" x="91.2" y="331" fill="#cdd6f4" opacity=".8">README.md</text></g>
+<g class="a transient" style="animation-name:chat-panel-e15"><circle class="spin" cx="562" cy="326" r="4" fill="#f9e2af"/></g>
+<g class="a" style="animation-name:chat-panel-e16"><text class="mono" x="556" y="331" fill="#a6e3a1">✓</text></g>
+<g class="a" style="animation-name:chat-panel-e17"><text class="mono" x="50" y="361" fill="#cdd6f4">  ## Quick start</text><text class="mono" x="50" y="380" fill="#a6e3a1">+ ![Running two commands](docs/clips/demo.svg)</text></g>
+<g class="a" style="animation-name:chat-panel-e18"><rect x="36" y="405" width="544" height="63" rx="8" fill="#181825" stroke="#313244"/><line x1="36" x2="580" y1="435" y2="435" stroke="#313244"/><text class="mono" x="50" y="425" fill="#89b4fa" font-weight="700">Edit</text><text class="mono" x="91.2" y="425" fill="#cdd6f4" opacity=".8">.github/workflows/ci.yml</text></g>
+<g class="a transient" style="animation-name:chat-panel-e19"><circle class="spin" cx="562" cy="420" r="4" fill="#f9e2af"/></g>
+<g class="a" style="animation-name:chat-panel-e20"><text class="mono" x="556" y="425" fill="#a6e3a1">✓</text></g>
+<g class="a" style="animation-name:chat-panel-e21"><text class="mono" x="50" y="455" fill="#a6e3a1">+ - run: uvx zoetty check docs/clips/*.toml</text></g>
+<g class="a" style="animation-name:chat-panel-e22"><circle cx="28" cy="490" r="4" fill="#f5c2e7"/><text class="sans" x="42" y="495" fill="#cdd6f4">Done. The clip is in the README and CI fails if it ever goes</text><text class="sans" x="42" y="515" fill="#cdd6f4">stale.</text></g>
+<clipPath id="chat-panel-c23"><rect x="36" y="478" width="550" height="44"/></clipPath>
+<g class="a" style="animation-name:chat-panel-e26"><g clip-path="url(#chat-panel-c23)"><g class="a cover" style="animation-name:chat-panel-s24"><rect x="40" y="480" width="498.0" height="20" fill="#1e1e2e"/></g><g class="a cover" style="animation-name:chat-panel-s25"><rect x="40" y="500" width="55.2" height="20" fill="#1e1e2e"/></g></g></g>
+</g>
+<path d="M0 10a10 10 0 0 1 10-10h580a10 10 0 0 1 10 10v24h-600z" fill="#181825"/><circle cx="18" cy="17.0" r="5.5" fill="#cdd6f4" opacity=".3"/><circle cx="36" cy="17.0" r="5.5" fill="#cdd6f4" opacity=".3"/><circle cx="54" cy="17.0" r="5.5" fill="#cdd6f4" opacity=".3"/><text x="300.0" y="22.0" text-anchor="middle" opacity=".55" fill="#cdd6f4" class="sans" font-size="13">Agent · my-project</text>
+</svg>
