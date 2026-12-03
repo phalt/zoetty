@@ -713,6 +713,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/" class="md-nav__link">
         
   
@@ -909,6 +936,12 @@
 </code></pre></div>
 <p>A command that exits non-zero is marked <code>!</code> and still recorded. A failing setup command or a timeout stops that clip and makes <code>record</code> exit 1.</p>
 <p>Runs with <code>lines</code> are never executed, so <code>record</code> is safe to run on every clip.</p>
+<p>In a <a href="../clip-format/#message-chat-clips">chat clip</a>, tool messages with an <code>output</code> file are recorded the same way. An assistant message with <code>exec</code> gets its reply from that command, with the last user message on stdin. <code>record</code> exits 1 if a new recording doesn't contain a phrase from its message's <code>expect</code>, or if an assistant's command fails. A failed command leaves the old reply in place.</p>
+<div class="highlight"><pre><span></span><code>docs/clips/chat.toml
+  ✓ zoetty check docs/clips/*.toml · exit 0 → docs/clips/captures/chat-check.ansi
+  ✓ claude -p · exit 0 → docs/clips/captures/chat-answer.md
+  ✗ message 4 doesn't contain 'zoetty check'
+</code></pre></div>
 <h2 id="zoetty-build-spec"><code>zoetty build SPEC...</code></h2>
 <p>Renders each spec to its <code>out</code> files.</p>
 <div class="highlight"><pre><span></span><code>zoetty<span class="w"> </span>build<span class="w"> </span>docs/clips/*.toml
@@ -918,11 +951,12 @@
 </code></pre></div>
 <p>If a spec is broken, or a run's <code>output</code> hasn't been recorded yet, <code>build</code> says so, carries on with the others, and exits 1.</p>
 <h2 id="zoetty-check-spec"><code>zoetty check SPEC...</code></h2>
-<p>Checks each spec is valid and that every one of its <code>out</code> files exists and matches a fresh build. Nothing is written. Exits 1 if anything is wrong, so it's made for CI:</p>
+<p>Checks each spec is valid and that every one of its <code>out</code> files exists and matches a fresh build. In a chat clip, it also checks that every message shows the phrases in its <code>expect</code>. Nothing is written. Exits 1 if anything is wrong, so it's made for CI:</p>
 <div class="highlight"><pre><span></span><code>zoetty<span class="w"> </span>check<span class="w"> </span>docs/clips/*.toml
 </code></pre></div>
 <div class="highlight"><pre><span></span><code>✓ docs/clips/hello.toml
 ✗ docs/clips/zen.svg is out of date: run zoetty build docs/clips/zen.toml
+✗ docs/clips/chat.toml: message 4 doesn't contain 'zoetty check'
 </code></pre></div>
 <p><code>check</code> doesn't re-record anything: it trusts the captures in your repo. It only needs zoetty installed, not the tools your clips show.</p>
 <h2 id="zoetty-themes-name"><code>zoetty themes [NAME]</code></h2>

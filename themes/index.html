@@ -611,6 +611,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#chat-clips" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat clips
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#restyling-html-clips-with-css" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -683,6 +694,33 @@
     
   
   🎬 Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
 
     
   </span>
@@ -823,6 +861,17 @@
     <span class="md-ellipsis">
       <span class="md-typeset">
         Making your own
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chat-clips" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Chat clips
       </span>
     </span>
   </a>
@@ -977,6 +1026,40 @@
 <span class="n">magenta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"#c678dd"</span>
 </code></pre></div>
 <p><code>bg</code> is the background, <code>fg</code> the text, and <code>bar</code> the window bar. The other six colour text marked up as <code>[blue]</code>, <code>[green]</code> and so on, or printed in those ANSI colours by a recorded command. Bright ANSI colours use the same six.</p>
+<h2 id="chat-clips">Chat clips</h2>
+<p><a href="../chat/">Chat clips</a> drawn as <code>panel</code> or <code>bubbles</code> use the same nine colours, and four more that zoetty mixes from <code>bg</code> and <code>fg</code>, so every preset and every theme you make works for them too:</p>
+<table>
+<thead>
+<tr>
+<th>Colour</th>
+<th>Mixed as</th>
+<th>Used for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>surface</code></td>
+<td>8% of the way from <code>bg</code> to <code>fg</code></td>
+<td>The assistant's bubbles, and the bubble its thinking dots sit in</td>
+</tr>
+<tr>
+<td><code>line</code></td>
+<td>16% of the way from <code>bg</code> to <code>fg</code></td>
+<td>Borders: boxes, tool cards and the composer</td>
+</tr>
+<tr>
+<td><code>inset</code></td>
+<td>The darker of <code>bg</code> and <code>fg</code></td>
+<td>Code blocks in bubbles, which are dark in both dark and light themes</td>
+</tr>
+<tr>
+<td><code>inset-fg</code></td>
+<td>The lighter of <code>bg</code> and <code>fg</code></td>
+<td>Code in those blocks</td>
+</tr>
+</tbody>
+</table>
+<p>The rest come straight from the theme. The user's bubble and the send button are <code>blue</code>, with the user's text in <code>bg</code>. The user's box in a panel, and tool cards, are <code>bar</code> edged with <code>line</code>. A tool's name is <code>blue</code>, its dot <code>yellow</code> while it runs, then a <code>green</code> check or a <code>red</code> cross. A panel marks each reply with a <code>magenta</code> dot, and inline code is <code>cyan</code> in both styles.</p>
 <h2 id="restyling-html-clips-with-css">Restyling HTML clips with CSS</h2>
 <p>An <a href="../embedding/#html-in-a-docs-site">HTML fragment</a> keeps its theme in CSS custom properties, on the clip's outer <code>&lt;div&gt;</code>. For a clip built to <code>demo.html</code>, with the default theme, the fragment's <code>&lt;style&gt;</code> has:</p>
 <div class="highlight"><pre><span></span><code><span class="p">.</span><span class="nc">zt-demo</span><span class="w"> </span><span class="p">{</span>
@@ -991,6 +1074,7 @@
 <span class="w">  </span><span class="nv">--magenta</span><span class="p">:</span><span class="w"> </span><span class="mh">#c678dd</span><span class="p">;</span>
 <span class="p">}</span>
 </code></pre></div>
+<p>A chat clip's fragment also sets <code>--surface</code>, <code>--line</code>, <code>--inset</code> and <code>--inset-fg</code>. They're mixed when the clip is built, so if you override <code>--bg</code> or <code>--fg</code>, set them too.</p>
 <p>Every class starts with <code>zt-</code> and the output file's name, so you can restyle a clip from your page's own stylesheet, without touching the built file:</p>
 <table>
 <thead>

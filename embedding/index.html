@@ -752,6 +752,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/" class="md-nav__link">
         
   
@@ -1001,7 +1028,7 @@
 </tr>
 <tr>
 <td>Fonts</td>
-<td>The viewer's monospace font</td>
+<td>The viewer's monospace font, and its sans font for a chat clip's prose</td>
 <td>The page's, or a monospace font you load</td>
 </tr>
 <tr>
@@ -1021,6 +1048,7 @@
 </code></pre></div>
 <p>The image is served from <code>main</code>, so it updates when you merge, and a README on an old PyPI release shows the latest clip.</p>
 <p>Inside an image, an SVG can't load web fonts, so it uses the viewer's monospace font. zoetty pins every run of text to its column, so the layout holds whichever font that is.</p>
+<p><a href="../chat/#styles">Chat clips</a> drawn as <code>panel</code> or <code>bubbles</code> set their prose in Arial, or a font with Arial's widths such as Liberation Sans or Helvetica. zoetty wraps the prose by those widths when it builds the clip, and pins each run of text to its measured width in the SVG, so the prose fits its bubbles in whatever sans font the viewer has.</p>
 <h2 id="html-in-a-docs-site">HTML in a docs site</h2>
 <p>The <code>.html</code> file is a fragment: a <code>&lt;div&gt;</code> and a <code>&lt;style&gt;</code>, with no <code>&lt;html&gt;</code> or <code>&lt;body&gt;</code>. Every class and animation name starts with the file's name (<code>zt-demo-...</code>), so several clips can share a page.</p>
 <p>With MkDocs, include it with the <a href="https://facelessuser.github.io/pymdown-extensions/extensions/snippets/">snippets</a> extension:</p>

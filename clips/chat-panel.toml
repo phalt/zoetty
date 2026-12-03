@@ -1,0 +1,56 @@
+# chat.toml's conversation, drawn as an agent panel in an editor, in a dark theme.
+# Its captures are chat.toml's: `zoetty record docs/clips/chat.toml` records them for every style.
+title = "~/my-project"
+label = "A user asks an agent for a README demo that can't go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI"
+style = "panel"
+theme = "catppuccin-mocha"
+cols = 72
+rows = 18
+out = ["chat-panel.svg", "chat-panel.html"]
+
+[[message]]
+role = "user"
+text = "Add a demo of our CLI to the README, and make sure it can't go stale."
+
+[[message]]
+role = "assistant"
+text = "I'll write a zoetty clip, build it, and check it the way CI will."
+
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "zoetty init docs/clips/demo.toml"
+record = false
+output = "captures/chat-init.ansi"
+
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "zoetty build docs/clips/demo.toml"
+record = false
+output = "captures/chat-build.ansi"
+
+[[message]]
+role = "tool"
+name = "Edit"
+cmd = "README.md"
+lines = ['[green]+ !\[A demo of the CLI](docs/clips/demo.svg)[/]']
+
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "zoetty check docs/clips/demo.toml"
+record = false
+output = "captures/chat-check.ansi"
+expect = ["✓ docs/clips/demo.toml"]
+
+[[message]]
+role = "assistant"
+expect = ["zoetty check"]
+text = """
+Done. The README shows `docs/clips/demo.svg`, built from real output. Add this step to CI, so a stale clip fails the build:
+
+```yaml
+- run: uvx zoetty check docs/clips/*.toml
+```
+"""

@@ -601,6 +601,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#message-chat-clips" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>[[message]]</code>: chat clips
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[[message]]: chat clips">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recording-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording messages
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markdown-in-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Markdown in replies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limitations" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -716,6 +755,33 @@
     
   
   🎬 Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
 
     
   </span>
@@ -907,6 +973,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#message-chat-clips" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>[[message]]</code>: chat clips
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="[[message]]: chat clips">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#recording-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording messages
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#markdown-in-replies" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Markdown in replies
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#limitations" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -975,7 +1080,7 @@
 <tr>
 <td><code>rows</code></td>
 <td>every line</td>
-<td>Visible rows. Output scrolls once it passes this.</td>
+<td>Visible rows. Output scrolls once it passes this. A <code>panel</code> or <code>bubbles</code> chat clip shows this many rows of its sans text, or all of it without <code>rows</code>.</td>
 </tr>
 <tr>
 <td><code>out</code></td>
@@ -995,7 +1100,7 @@
 <tr>
 <td><code>typing_speed</code></td>
 <td><code>28</code></td>
-<td>Characters per second commands are typed at. Typing always takes between 0.4 and 2.2 seconds.</td>
+<td>Characters per second commands, and a chat user's messages, are typed at. Typing always takes between 0.4 and 2.2 seconds.</td>
 </tr>
 <tr>
 <td><code>line_gap</code></td>
@@ -1026,6 +1131,16 @@
 <td><code>pause_on_hover</code></td>
 <td><code>false</code></td>
 <td>Pause while the pointer is over the screen, or while it has focus (a keyboard user tabbing to it, or a tap on a touch screen). Works for HTML clips and inline SVGs, not SVGs shown as images. See <a href="../embedding/#pausing-to-read">embedding</a>.</td>
+</tr>
+<tr>
+<td><code>style</code></td>
+<td><code>"terminal"</code></td>
+<td>How a <a href="#message-chat-clips">chat clip</a> is drawn. <code>terminal</code> draws a coding agent in a terminal, <code>panel</code> an agent panel in an editor, and <code>bubbles</code> a chat app.</td>
+</tr>
+<tr>
+<td><code>stream_speed</code></td>
+<td><code>90</code></td>
+<td>Characters per second a chat clip's assistant replies stream at. <code>terminal</code> streams them a character at a time, and <code>panel</code> and <code>bubbles</code> a word at a time.</td>
 </tr>
 </tbody>
 </table>
@@ -1236,6 +1351,151 @@
 </tr>
 </tbody>
 </table>
+<h2 id="message-chat-clips"><code>[[message]]</code>: chat clips</h2>
+<p>A chat clip shows a conversation with an AI assistant or a coding agent: what the user typed, what the assistant replied, and the tools it ran. Give <code>[[message]]</code> entries instead of runs or steps.</p>
+<div class="highlight"><pre><span></span><code><span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"A user asks how to keep a README demo fresh, and an agent checks the clips"</span>
+<span class="n">cols</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">64</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"user"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"How do I keep the demo in our README from going stale?"</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assistant"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Check it in CI. First I'll see if the clips are up to date."</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tool"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Bash"</span>
+<span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"zoetty check docs/clips/*.toml"</span>
+<span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"[green]✓[/] docs/clips/demo.toml"</span><span class="p">]</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assistant"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"They are. Add `zoetty check docs/clips/*.toml` to your CI workflow."</span>
+</code></pre></div>
+<p>With the default <code>style</code>, <code>terminal</code>, the clip is drawn as a coding agent in a terminal:</p>
+<ul>
+<li>A user's message is typed into a prompt box, at <code>typing_speed</code>.</li>
+<li>An assistant's turn starts with the caret blinking on an empty row for <code>think</code> seconds. Then the reply streams in a character at a time, at <code>stream_speed</code>.</li>
+<li>A tool shows <code>● name(cmd)</code>, then its output after <code>run</code> seconds, a line at a time <code>line_gap</code> apart.</li>
+<li>The clip ends on an empty prompt box with the caret blinking.</li>
+</ul>
+<p><code>style = "panel"</code> draws it as an agent panel in an editor, and <code>style = "bubbles"</code> as a chat app. <a href="../chat/#styles">Chat clips</a> shows all three. A tool's output lands all at once in those styles, after <code>run</code> seconds.</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Roles</th>
+<th>Default</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>role</code></td>
+<td>all</td>
+<td>required</td>
+<td><code>user</code>, <code>assistant</code> or <code>tool</code>.</td>
+</tr>
+<tr>
+<td><code>text</code></td>
+<td>user, assistant</td>
+<td>required for a user</td>
+<td>The message. A user's text is typed as it is. An assistant's is <a href="#markdown-in-replies">markdown</a>.</td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td>tool</td>
+<td>required</td>
+<td>The tool's name, such as <code>Bash</code> or <code>Edit</code>.</td>
+</tr>
+<tr>
+<td><code>cmd</code></td>
+<td>tool</td>
+<td></td>
+<td>The command the tool ran, or the file it changed, shown after the name.</td>
+</tr>
+<tr>
+<td><code>output</code></td>
+<td>assistant, tool</td>
+<td></td>
+<td>A capture file that <code>zoetty record</code> writes: what the tool printed, or the assistant's reply as a markdown <code>.md</code> file. See <a href="#recording-messages">recording messages</a>.</td>
+</tr>
+<tr>
+<td><code>lines</code></td>
+<td>tool</td>
+<td></td>
+<td>The tool's output written by hand, one <a href="#markup">markup</a> string per line.</td>
+</tr>
+<tr>
+<td><code>exec</code></td>
+<td>assistant, tool</td>
+<td>a tool's <code>cmd</code></td>
+<td>What <code>zoetty record</code> runs. An assistant's <code>exec</code> gets the last user message on stdin, and needs <code>output</code>.</td>
+</tr>
+<tr>
+<td><code>input</code></td>
+<td>tool</td>
+<td></td>
+<td>Typed into the command while recording, as for a run.</td>
+</tr>
+<tr>
+<td><code>record</code></td>
+<td>tool</td>
+<td><code>true</code></td>
+<td>Set to <code>false</code> to keep an <code>output</code> file but never re-record it.</td>
+</tr>
+<tr>
+<td><code>expect</code></td>
+<td>assistant, tool</td>
+<td><code>[]</code></td>
+<td>Phrases the message must show, ignoring markdown and colours. <code>zoetty record</code> and <code>zoetty check</code> fail when it doesn't show one.</td>
+</tr>
+<tr>
+<td><code>status</code></td>
+<td>tool</td>
+<td><code>"ok"</code></td>
+<td><code>"error"</code> turns the tool's dot red.</td>
+</tr>
+<tr>
+<td><code>think</code></td>
+<td>assistant</td>
+<td><code>1.0</code></td>
+<td>Seconds the caret blinks before the reply.</td>
+</tr>
+<tr>
+<td><code>run</code></td>
+<td>tool</td>
+<td><code>0.8</code></td>
+<td>Seconds before the tool's output appears.</td>
+</tr>
+<tr>
+<td><code>pause</code></td>
+<td>all</td>
+<td><code>0.6</code></td>
+<td>Seconds after the message, before the next one.</td>
+</tr>
+</tbody>
+</table>
+<p>An assistant message has <code>text</code>, or <code>exec</code> and <code>output</code>. A tool message has <code>output</code> or <code>lines</code>, not both. Output lines wider than the screen wrap, as they do for runs.</p>
+<h3 id="recording-messages">Recording messages</h3>
+<p><code>zoetty record</code> records a tool message that has an <code>output</code> file the way it records a run: in a pseudo-terminal, with <code>input</code>, <code>record = false</code> and <code>[record]</code> working the same.</p>
+<p>An assistant message with <code>exec</code> and <code>output</code> gets a real reply. <code>zoetty record</code> runs <code>exec</code> with the text of the last user message before it on stdin, and saves what the command prints to <code>output</code>. <code>claude -p</code> and <code>llm</code> work as they are. A command that needs the rest of the conversation has to get it itself, for example with <code>claude -p --continue</code>.</p>
+<div class="highlight"><pre><span></span><code><span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"user"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"How do I keep the demo in our README from going stale?"</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assistant"</span>
+<span class="n">exec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"claude -p"</span>
+<span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"captures/answer.md"</span>
+<span class="n">expect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"zoetty check"</span><span class="p">]</span>
+</code></pre></div>
+<p>The command runs in <code>[record] cwd</code>, with <code>[record] env</code> and <code>timeout</code>, through plain pipes rather than a terminal, so it doesn't colour its reply. zoetty never calls a model itself. The command does, with your credentials. <code>zoetty build</code> runs nothing, so it needs no network.</p>
+<p>A model replies differently every time. Put the phrases the clip relies on in <code>expect</code>, and <code>zoetty record</code> fails when a new reply drops one. <code>zoetty check</code> tests the committed replies and every <code>text</code> against <code>expect</code> too, so an edit that drops a phrase fails CI. If the command exits non-zero, <code>record</code> keeps the reply that was there and fails.</p>
+<h3 id="markdown-in-replies">Markdown in replies</h3>
+<p>An assistant's text is a small subset of markdown: paragraphs, <code>**bold**</code>, <code>*italic*</code>, <code>`code`</code>, fenced code blocks, <code>-</code> and <code>1.</code> lists, and <code>#</code> headings. Headings are bold, inline code is cyan, and code blocks are indented, or in a box in <code>panel</code> and <code>bubbles</code>. Anything else is shown as written.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li>zoetty reads output line by line rather than emulating a terminal. Colours are kept and a carriage return keeps what was last written on the line (so simple spinners end up showing their final state), but full-screen programs and progress bars that move the cursor won't look right.</li>

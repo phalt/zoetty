@@ -593,6 +593,33 @@
   
   
     <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
       <a href="../agents/" class="md-nav__link">
         
   
@@ -687,6 +714,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#030" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.3.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -757,6 +795,17 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
+  <a href="#030" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        0.3.0
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#020" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -799,23 +848,34 @@
 
 
 <h1 id="change-log">Change log</h1>
+<h2 id="030">0.3.0</h2>
+<ul>
+<li>Chat clips show a conversation with an AI assistant or coding agent, built from <code>[[message]]</code> entries.</li>
+<li><code>style</code> draws a chat clip as a coding agent in a terminal (<code>terminal</code>), an agent panel in an editor (<code>panel</code>) or a chat app (<code>bubbles</code>).</li>
+<li>Assistant replies are markdown, and stream in after a thinking indicator.</li>
+<li><code>zoetty record</code> records tool messages the way it records runs, and saves a real reply from an assistant message's <code>exec</code> command, such as <code>claude -p</code>.</li>
+<li><code>expect</code> makes <code>zoetty record</code> and <code>zoetty check</code> fail when a message drops a phrase the clip relies on.</li>
+<li><code>panel</code> and <code>bubbles</code> wrap their sans text by committed glyph widths, so it fits in whatever font the viewer has.</li>
+<li>Typed text in a terminal clip can have more text after it on the same line.</li>
+<li>A chat clips page in the docs shows every style in a dark and a light theme.</li>
+<li>Terminal clips with <code>[[run]]</code> and <code>[[step]]</code> build exactly as before.</li>
+</ul>
 <h2 id="020">0.2.0</h2>
 <ul>
-<li><code>loop = false</code> plays a clip once and <code>loop = 3</code> plays it three times, then it stays on its final frame so people can read the end.</li>
+<li><code>loop = false</code> plays a clip once and <code>loop = 3</code> plays it three times, and then it stays on its final frame.</li>
 <li><code>pause_on_hover = true</code> pauses an HTML clip or inline SVG while the pointer is over it or it has focus.</li>
 <li>HTML clips that stop show a CSS-only replay button once they finish.</li>
-<li>17 theme presets from Ghostty's themes, such as Catppuccin, Dracula, Monokai, Nord, Gruvbox and Solarized: <code>theme = "dracula"</code>, or <code>[theme]</code> with <code>name = "dracula"</code> to change some of its colours.</li>
-<li><code>zoetty themes</code> lists the presets; <code>zoetty themes NAME</code> prints one as a <code>[theme]</code> table to paste and edit.</li>
-<li>A themes page in the docs: every preset, the default colours, and the CSS variables and classes for restyling HTML clips from your own stylesheet.</li>
+<li><code>theme = "dracula"</code> picks one of 17 presets from Ghostty's themes, and <code>[theme]</code> with <code>name = "dracula"</code> changes some of its colours.</li>
+<li><code>zoetty themes</code> lists the presets, and <code>zoetty themes NAME</code> prints one as a <code>[theme]</code> table to paste and edit.</li>
+<li>A themes page in the docs lists every preset, the default colours, and the CSS variables and classes for restyling HTML clips.</li>
 </ul>
 <h2 id="010">0.1.0</h2>
-<p>The first release.</p>
 <ul>
-<li><code>zoetty init</code>, <code>record</code>, <code>build</code> and <code>check</code>.</li>
-<li>Clip specs in TOML: <code>[[run]]</code> sessions with recorded or hand-written output, or hand-timed <code>[[step]]</code>s.</li>
+<li>The first release has four commands: <code>zoetty init</code>, <code>record</code>, <code>build</code> and <code>check</code>.</li>
+<li>Clip specs are TOML, with <code>[[run]]</code> sessions of recorded or hand-written output, or hand-timed <code>[[step]]</code>s.</li>
 <li><code>zoetty record</code> runs commands in a pseudo-terminal the size of the clip, keeps their colours, types <code>input</code> after each prompt and ends with Ctrl-D.</li>
-<li>SVG output for READMEs and anywhere that takes images; HTML fragments for docs sites, safe to put several on one page.</li>
-<li>Long output wraps at <code>cols</code> and scrolls past <code>rows</code>. <code>[theme]</code> colours, optional window chrome, and reduced-motion support.</li>
+<li><code>zoetty build</code> writes SVG for READMEs and other places that take images, and HTML fragments that can share one docs page.</li>
+<li>Long output wraps at <code>cols</code> and scrolls past <code>rows</code>, and clips support <code>[theme]</code> colours, optional window chrome and reduced motion.</li>
 </ul>
 
 

@@ -12,7 +12,7 @@
       
       
       
-        <link rel="prev" href="../examples/">
+        <link rel="prev" href="../chat/">
       
       
         <link rel="next" href="../CHANGELOG/">
@@ -597,6 +597,33 @@
                   
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../chat/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
     
   
   
@@ -885,6 +912,7 @@ embed the SVG in README.md, and add `zoetty check docs/clips/*.toml` to CI.
 <li>Use <code>exec</code> when the command needs a path or prefix the reader shouldn't see (<code>.venv/bin/tool</code>, <code>uv run tool</code>, <code>cd example &amp;&amp;</code>).</li>
 <li>Use <code>input</code> for anything that prompts or for a REPL. It's sent after the program goes quiet, then Ctrl-D.</li>
 <li>To match the project's colours, set <code>theme</code> to the closest <a href="../themes/">preset</a>, and for HTML fragments override its CSS variables in the site's stylesheet.</li>
+<li>If people use the project through an agent, such as an MCP server, a CLI an agent drives or a prompt library, a <a href="../chat/">chat clip</a> may show it better. Use <code>[[message]]</code> entries for the user, the assistant and each tool call. Give tool messages <code>output</code> files so their output is recorded. If a model command such as <code>claude -p</code> is installed, record the assistant's reply with <code>exec</code>, and list the phrases it must contain in <code>expect</code>.</li>
 </ul>
 </li>
 <li><strong>Record it</strong>: <code>zoetty record docs/clips/&lt;name&gt;.toml</code>. Read the output: every run should be <code>✓</code>, or <code>!</code> if the command is meant to fail. Open the capture files and check they hold what you expected. Never edit captures by hand: fix the spec or the setup and record again.</li>
@@ -940,7 +968,7 @@ make sure `zoetty check docs/clips/*.toml` passes.
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
           
-          <a href="../examples/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 🎬 Examples">
+          <a href="../chat/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 💬 Chat clips">
             <div class="md-footer__button md-icon">
               
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
@@ -950,7 +978,7 @@ make sure `zoetty check docs/clips/*.toml` passes.
                 Previous
               </span>
               <div class="md-ellipsis">
-                🎬 Examples
+                💬 Chat clips
               </div>
             </div>
           </a>

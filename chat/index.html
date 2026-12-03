@@ -1,0 +1,1445 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://phalt.github.io/zoetty/chat/">
+      
+      
+      
+        <link rel="prev" href="../examples/">
+      
+      
+        <link rel="next" href="../agents/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="zensical-0.1.0">
+    
+    
+      
+        <title>💬 Chat clips - zoetty</title>
+      
+    
+    
+      
+        
+      
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.4ab2de0c.min.css">
+      
+        
+          
+        
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Inter:300,300i,400,400i,500,500i,700,700i%7CJetBrains+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Inter";--md-code-font:"JetBrains Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
+    <div data-md-component="skip">
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href="./.." title="zoetty" class="md-header__button md-logo" aria-label="zoetty" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            zoetty
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              💬 Chat clips
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="deep-purple" data-md-color-accent="amber"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
+  <button type="button" class="md-search__button">
+    Search
+  </button>
+</div>
+      
+    
+    <div class="md-header__source">
+      
+        <a href="https://github.com/phalt/zoetty" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    phalt/zoetty
+  </div>
+</a>
+      
+    </div>
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="./.." class="md-tabs__link">
+        
+  
+  🎞️ Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../why/" class="md-tabs__link">
+        
+  
+  💡 Why zoetty
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../install/" class="md-tabs__link">
+        
+  
+  🚀 Install
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+      
+    
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../clip-format/" class="md-tabs__link">
+          
+  
+  📝 Documentation
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="../CHANGELOG/" class="md-tabs__link">
+        
+  
+  🗒️ Change Log
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="./.." title="zoetty" class="md-nav__button md-logo" aria-label="zoetty" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-book-open" viewBox="0 0 24 24"><path d="M12 5v16M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z"/></svg>
+
+    </a>
+    zoetty
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/phalt/zoetty" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2026 Fonticons, Inc.--><path fill="currentColor" d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    phalt/zoetty
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="./.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🎞️ Home
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../why/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💡 Why zoetty
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../install/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🚀 Install
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  📝 Documentation
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
+  
+  📝 Documentation
+
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../clip-format/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  📜 Clip format
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  📟 Command line
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../themes/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🎨 Themes
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../embedding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🖼️ Embedding clips
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🎬 Examples
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="././" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  💬 Chat clips
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The spec
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-chat-clip-stays-honest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How a chat clip stays honest
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Styles
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Styles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>terminal</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>panel</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bubbles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>bubbles</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+                
+              
+                
+                  
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agents/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🤖 Using zoetty with an agent
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+                
+              
+            </ul>
+          </nav>
+        
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../CHANGELOG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+  🗒️ Change Log
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  
+                    
+                    
+                    
+                      
+                    
+                    
+                      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+                      <div class="md-sidebar-button__wrapper">
+                        <label class="md-sidebar-button" for="__toc"></label>
+                      </div>
+                    
+                  
+                  <div class="md-sidebar__inner">
+                    
+
+
+<nav class="md-nav md-nav--secondary" aria-label="On this page">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      On this page
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#the-spec" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        The spec
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#how-a-chat-clip-stays-honest" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        How a chat clip stays honest
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#styles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Styles
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Styles">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#terminal" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>terminal</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#panel" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>panel</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#bubbles" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        <code>bubbles</code>
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
+                
+                  
+
+  
+  
+
+
+<h1 id="chat-clips">💬 Chat clips</h1>
+<p>A chat clip shows a conversation with an AI assistant or a coding agent. It shows what the user asked, what the assistant replied, and the tools it ran with their output. Like a terminal clip, it's built from a TOML spec, recorded for real where it can be, and kept fresh by <code>zoetty check</code>.</p>
+<div class="zt-chat" role="img" aria-label="A user asks an agent for a README demo that can&#x27;t go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI">
+<div class="zt-chat-bar"><span></span><span></span><span></span><b>~/my-project</b></div>
+<div class="zt-chat-screen" style="animation-name:zt-chat-fade"><div class="zt-chat-view"><div class="zt-chat-body" style="animation-name:zt-chat-scroll"><div class="zt-chat-ln" style="animation-name:zt-chat-l0"><span class="zt-chat-dim">╭──────────────────────────────────────────────────────────────────────╮</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l1"><span class="zt-chat-dim">│ </span><span class="zt-chat-bold">&gt; </span><span class="zt-chat-hold" style="width:62ch"><span class="zt-chat-type " style="animation-name:zt-chat-t1-2">Add a demo of our CLI to the README, and make sure it can&#x27;t go</span><span class="zt-chat-caret" style="animation-name:zt-chat-k1"><i></i></span></span><span class="zt-chat-dim">     │</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l2"><span class="zt-chat-dim">│ </span>  <span class="zt-chat-hold" style="width:6ch"><span class="zt-chat-type " style="animation-name:zt-chat-t2-2">stale.</span><span class="zt-chat-caret" style="animation-name:zt-chat-k2"><i></i></span></span><span class="zt-chat-dim">                                                             │</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l3"><span class="zt-chat-dim">╰──────────────────────────────────────────────────────────────────────╯</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l4"><span class="zt-chat-caret" style="animation-name:zt-chat-k4"><i></i></span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l5"><span class="zt-chat-magenta">● </span><span class="zt-chat-type " style="animation-name:zt-chat-t5-1">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l6">&nbsp;</div><div class="zt-chat-ln" style="animation-name:zt-chat-l7"><span class="zt-chat-green">● </span><span class="zt-chat-bold">Bash</span><span class="zt-chat-dim">(zoetty init docs/clips/demo.toml)</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l8"><span class="zt-chat-dim">  ⎿ </span><span class="zt-chat-green">✓</span> wrote docs/clips/demo.toml</div><div class="zt-chat-ln" style="animation-name:zt-chat-l9">      next: <span class="zt-chat-bold">zoetty build docs/clips/demo.toml</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l10">&nbsp;</div><div class="zt-chat-ln" style="animation-name:zt-chat-l11"><span class="zt-chat-green">● </span><span class="zt-chat-bold">Bash</span><span class="zt-chat-dim">(zoetty build docs/clips/demo.toml)</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l12"><span class="zt-chat-dim">  ⎿ </span><span class="zt-chat-green">✓</span> docs/clips/demo.svg <span class="zt-chat-dim">(4.2KB)</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l13">&nbsp;</div><div class="zt-chat-ln" style="animation-name:zt-chat-l14"><span class="zt-chat-green">● </span><span class="zt-chat-bold">Edit</span><span class="zt-chat-dim">(README.md)</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l15"><span class="zt-chat-dim">  ⎿ </span><span class="zt-chat-green">+ ![A demo of the CLI](docs/clips/demo.svg)</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l16">&nbsp;</div><div class="zt-chat-ln" style="animation-name:zt-chat-l17"><span class="zt-chat-green">● </span><span class="zt-chat-bold">Bash</span><span class="zt-chat-dim">(zoetty check docs/clips/demo.toml)</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l18"><span class="zt-chat-dim">  ⎿ </span><span class="zt-chat-green">✓</span> docs/clips/demo.toml</div><div class="zt-chat-ln" style="animation-name:zt-chat-l19"><span class="zt-chat-caret" style="animation-name:zt-chat-k19"><i></i></span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l20"><span class="zt-chat-magenta">● </span><span class="zt-chat-hold" style="width:23ch"><span class="zt-chat-type " style="animation-name:zt-chat-t20-1">Done. The README shows </span></span><span class="zt-chat-hold" style="width:19ch"><span class="zt-chat-type zt-chat-cyan" style="animation-name:zt-chat-t20-2">docs/clips/demo.svg</span></span><span class="zt-chat-type " style="animation-name:zt-chat-t20-3">, built from real output.</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l21">  <span class="zt-chat-type " style="animation-name:zt-chat-t21-1">Add this step to CI, so a stale clip fails the build:</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l22">  </div><div class="zt-chat-ln" style="animation-name:zt-chat-l23">  <span class="zt-chat-hold" style="width:2ch"><span class="zt-chat-type " style="animation-name:zt-chat-t23-1">  </span></span><span class="zt-chat-type " style="animation-name:zt-chat-t23-2">- run: uvx zoetty check docs/clips/*.toml</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l24">&nbsp;</div><div class="zt-chat-ln" style="animation-name:zt-chat-l25"><span class="zt-chat-dim">╭──────────────────────────────────────────────────────────────────────╮</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l26"><span class="zt-chat-dim">│ </span><span class="zt-chat-bold">&gt; </span><span class="zt-chat-hold" style="width:0ch"><span class="zt-chat-caret" style="animation-name:zt-chat-k26"><i></i></span></span><span class="zt-chat-dim">                                                                   │</span></div><div class="zt-chat-ln" style="animation-name:zt-chat-l27"><span class="zt-chat-dim">╰──────────────────────────────────────────────────────────────────────╯</span></div></div></div></div>
+</div>
+<style>
+.zt-chat{--bg:#1c1c1c;--fg:#d0d0d0;--bar:#2a2a2a;--blue:#4b8fe3;--green:#2fcf7a;--yellow:#e6e04a;--red:#e05252;--cyan:#4fc6d6;--magenta:#c678dd;font:clamp(9px,1.6vw,14px)/1.5 ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;width:min(100%,calc(72ch + 3em));box-shadow:0 10px 30px #0006;text-align:left;margin:1.5em 0}
+.zt-chat-bar{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}
+.zt-chat-bar span{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}
+.zt-chat-bar b{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}
+.zt-chat-screen{padding:1em 1.5em 1.2em}
+.zt-chat-view{height:27em;overflow:hidden}
+.zt-chat-screen,.zt-chat-body,.zt-chat-ln,.zt-chat-type,.zt-chat-caret{animation-duration:19.03s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.zt-chat-ln{white-space:pre;opacity:0}
+.zt-chat-type{display:inline-block;vertical-align:bottom;overflow:hidden;width:0}
+.zt-chat-caret{opacity:0}
+.zt-chat-caret i{display:inline-block;width:.6em;height:1.15em;vertical-align:-.2em;background:var(--fg);animation:zt-chat-blink 1s step-end infinite}
+@keyframes zt-chat-blink{50%{opacity:0}}
+.zt-chat-dim{opacity:.55}.zt-chat-bold{font-weight:700}.zt-chat-italic{font-style:italic}.zt-chat-blue{color:var(--blue)}.zt-chat-green{color:var(--green)}.zt-chat-yellow{color:var(--yellow)}.zt-chat-red{color:var(--red)}.zt-chat-cyan{color:var(--cyan)}.zt-chat-magenta{color:var(--magenta)}
+@keyframes zt-chat-l0{0%{opacity:0}2.102%,100%{opacity:1}}
+@keyframes zt-chat-l1{0%{opacity:0}2.102%,100%{opacity:1}}
+@keyframes zt-chat-t1-2{0%,2.890%{width:0;animation-timing-function:steps(62,end)}13.431%,100%{width:62ch}}
+@keyframes zt-chat-k1{0%{opacity:0}2.102%{opacity:1}13.431%,100%{opacity:0}}
+@keyframes zt-chat-l2{0%{opacity:0}13.431%,100%{opacity:1}}
+@keyframes zt-chat-t2-2{0%,13.431%{width:0;animation-timing-function:steps(6,end)}14.451%,100%{width:6ch}}
+@keyframes zt-chat-k2{0%{opacity:0}13.431%{opacity:1}17.604%,100%{opacity:0}}
+@keyframes zt-chat-l3{0%{opacity:0}2.102%,100%{opacity:1}}
+@keyframes zt-chat-l4{0%{opacity:0}17.604%,100%{opacity:1}}
+@keyframes zt-chat-k4{0%{opacity:0}17.604%{opacity:1}22.859%,100%{opacity:0}}
+@keyframes zt-chat-l5{0%{opacity:0}22.859%,100%{opacity:1}}
+@keyframes zt-chat-t5-1{0%,22.859%{width:0;animation-timing-function:steps(65,end)}26.653%,100%{width:65ch}}
+@keyframes zt-chat-l6{0%{opacity:0}29.806%,100%{opacity:1}}
+@keyframes zt-chat-l7{0%{opacity:0}29.806%,100%{opacity:1}}
+@keyframes zt-chat-l8{0%{opacity:0}34.009%,100%{opacity:1}}
+@keyframes zt-chat-l9{0%{opacity:0}34.377%,100%{opacity:1}}
+@keyframes zt-chat-l10{0%{opacity:0}37.898%,100%{opacity:1}}
+@keyframes zt-chat-l11{0%{opacity:0}37.898%,100%{opacity:1}}
+@keyframes zt-chat-l12{0%{opacity:0}42.102%,100%{opacity:1}}
+@keyframes zt-chat-l13{0%{opacity:0}45.623%,100%{opacity:1}}
+@keyframes zt-chat-l14{0%{opacity:0}45.623%,100%{opacity:1}}
+@keyframes zt-chat-l15{0%{opacity:0}49.827%,100%{opacity:1}}
+@keyframes zt-chat-l16{0%{opacity:0}53.347%,100%{opacity:1}}
+@keyframes zt-chat-l17{0%{opacity:0}53.347%,100%{opacity:1}}
+@keyframes zt-chat-l18{0%{opacity:0}57.551%,100%{opacity:1}}
+@keyframes zt-chat-l19{0%{opacity:0}61.072%,100%{opacity:1}}
+@keyframes zt-chat-k19{0%{opacity:0}61.072%{opacity:1}66.327%,100%{opacity:0}}
+@keyframes zt-chat-l20{0%{opacity:0}66.327%,100%{opacity:1}}
+@keyframes zt-chat-t20-1{0%,66.327%{width:0;animation-timing-function:steps(23,end)}67.672%,100%{width:23ch}}
+@keyframes zt-chat-t20-2{0%,67.672%{width:0;animation-timing-function:steps(19,end)}68.781%,100%{width:19ch}}
+@keyframes zt-chat-t20-3{0%,68.781%{width:0;animation-timing-function:steps(25,end)}70.242%,100%{width:25ch}}
+@keyframes zt-chat-l21{0%{opacity:0}70.236%,100%{opacity:1}}
+@keyframes zt-chat-t21-1{0%,70.236%{width:0;animation-timing-function:steps(53,end)}73.332%,100%{width:53ch}}
+@keyframes zt-chat-l22{0%{opacity:0}73.332%,100%{opacity:1}}
+@keyframes zt-chat-l23{0%{opacity:0}73.332%,100%{opacity:1}}
+@keyframes zt-chat-t23-1{0%,73.332%{width:0;animation-timing-function:steps(2,end)}73.447%,100%{width:2ch}}
+@keyframes zt-chat-t23-2{0%,73.447%{width:0;animation-timing-function:steps(41,end)}75.843%,100%{width:41ch}}
+@keyframes zt-chat-l24{0%{opacity:0}78.996%,100%{opacity:1}}
+@keyframes zt-chat-l25{0%{opacity:0}78.996%,100%{opacity:1}}
+@keyframes zt-chat-l26{0%{opacity:0}78.996%,100%{opacity:1}}
+@keyframes zt-chat-k26{0%{opacity:0}78.996%{opacity:1}100.000%,100%{opacity:0}}
+@keyframes zt-chat-l27{0%{opacity:0}78.996%,100%{opacity:1}}
+@keyframes zt-chat-scroll{0%{transform:translateY(0)}57.551%{transform:translateY(-1.5em)}61.072%{transform:translateY(-3em)}66.327%{transform:translateY(-4.5em)}70.236%{transform:translateY(-6em)}73.332%{transform:translateY(-7.5em)}73.332%{transform:translateY(-9em)}78.996%{transform:translateY(-10.5em)}78.996%{transform:translateY(-12em)}78.996%{transform:translateY(-13.5em)}78.996%{transform:translateY(-15em)}100%{transform:translateY(-15em)}}
+@keyframes zt-chat-fade{0%{opacity:1}96.847%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+.zt-chat-hold{display:inline-block;vertical-align:bottom}
+@media (prefers-reduced-motion:reduce){.zt-chat *{animation:none!important}.zt-chat-ln{opacity:1}.zt-chat-type{width:auto}.zt-chat-caret{display:none}.zt-chat-body{transform:translateY(-15em)}}
+</style>
+
+<h2 id="the-spec">The spec</h2>
+<p><div class="highlight"><pre><span></span><code><span class="c1"># A chat clip: a coding agent adds a zoetty demo to a README.</span>
+<span class="c1"># The tool messages are recorded by zoetty record; the assistant's text is written by hand.</span>
+<span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"~/my-project"</span>
+<span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"A user asks an agent for a README demo that can't go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI"</span>
+<span class="n">cols</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">72</span>
+<span class="n">rows</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">18</span>
+<span class="n">out</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"chat.svg"</span><span class="p">,</span><span class="w"> </span><span class="s2">"chat.html"</span><span class="p">]</span>
+
+<span class="k">[record]</span>
+<span class="n">cwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"/tmp"</span>
+<span class="n">setup</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"rm -rf zoetty-chat"</span><span class="p">,</span><span class="w"> </span><span class="s2">"mkdir zoetty-chat"</span><span class="p">]</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"user"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Add a demo of our CLI to the README, and make sure it can't go stale."</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assistant"</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"I'll write a zoetty clip, build it, and check it the way CI will."</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tool"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Bash"</span>
+<span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"zoetty init docs/clips/demo.toml"</span>
+<span class="n">exec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cd zoetty-chat &amp;&amp; zoetty init docs/clips/demo.toml"</span>
+<span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"captures/chat-init.ansi"</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tool"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Bash"</span>
+<span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"zoetty build docs/clips/demo.toml"</span>
+<span class="n">exec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cd zoetty-chat &amp;&amp; zoetty build docs/clips/demo.toml"</span>
+<span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"captures/chat-build.ansi"</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tool"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Edit"</span>
+<span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"README.md"</span>
+<span class="n">lines</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s1">'[green]+ !\[A demo of the CLI](docs/clips/demo.svg)[/]'</span><span class="p">]</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"tool"</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"Bash"</span>
+<span class="n">cmd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"zoetty check docs/clips/demo.toml"</span>
+<span class="n">exec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"cd zoetty-chat &amp;&amp; zoetty check docs/clips/demo.toml"</span>
+<span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"captures/chat-check.ansi"</span>
+<span class="n">expect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"✓ docs/clips/demo.toml"</span><span class="p">]</span>
+
+<span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assistant"</span>
+<span class="n">expect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"zoetty check"</span><span class="p">]</span>
+<span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"""</span>
+<span class="s2">Done. The README shows `docs/clips/demo.svg`, built from real output. Add this step to CI, so a stale clip fails the build:</span>
+
+<span class="s2">```yaml</span>
+<span class="s2">- run: uvx zoetty check docs/clips/*.toml</span>
+</code></pre></div>
+"""</p>
+<div class="highlight"><pre><span></span><code>Each `[[message]]` has a `role`:
+
+- A `user` message is typed into the prompt box.
+- An `assistant` message is markdown. The caret blinks for `think` seconds, then the reply streams in.
+- A `tool` message shows the tool's `name` and `cmd`, then its output.
+
+The three `Bash` messages have an `output` file, so `zoetty record` ran their commands and saved what they printed. The `Edit` message changes a file instead of printing anything, so its `lines` are written by hand. The assistant's replies are written by hand too, because no model was run to make these docs. Every key is in the [clip format](clip-format.md#message-chat-clips).
+
+## Recording a real reply
+
+Give an assistant message an `exec` command and an `output` file, and `zoetty record` saves a real reply:
+
+```toml
+[[message]]
+role = "assistant"
+exec = "claude -p"
+output = "captures/answer.md"
+expect = ["zoetty check"]
+</code></pre></div>
+<p>The command gets the text of the last user message before it on stdin, so <code>claude -p</code> and <code>llm</code> work as they are. A command that needs the rest of the conversation has to get it itself, for example with <code>claude -p --continue</code>. zoetty never calls a model. The command does, with your credentials. <code>zoetty build</code> and <code>zoetty check</code> run nothing.</p>
+<h2 id="how-a-chat-clip-stays-honest">How a chat clip stays honest</h2>
+<ul>
+<li><strong>Tool output is real.</strong> Tool messages are recorded the way runs are, so the clip shows what the tool printed. <code>zoetty check</code> catches a clip that no longer matches its captures, without the tool installed.</li>
+<li><strong>Assistant replies are real, but can't be reproduced.</strong> A model answers differently each time, so <code>zoetty check</code> can't run it again. The reply is committed as a capture, and <code>check</code> compares the built clip with it, as it does for tool output.</li>
+<li><strong><code>expect</code> keeps replies on message.</strong> List the phrases the clip relies on, such as the name of your command. <code>zoetty record</code> fails when a new reply drops one, and <code>zoetty check</code> fails when an edit to a reply or a <code>text</code> drops one.</li>
+</ul>
+<p>In the clip above, the last reply has <code>expect = ["zoetty check"]</code>, so rewording it without the command makes <code>zoetty check</code> fail.</p>
+<h2 id="styles">Styles</h2>
+<p><code>style</code> picks how a chat clip is drawn. The clips on this page are one conversation, in each style.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>terminal</code> (the default)</th>
+<th><code>panel</code></th>
+<th><code>bubbles</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Looks like</td>
+<td>A coding agent in a terminal</td>
+<td>An agent panel in an editor</td>
+<td>A chat app</td>
+</tr>
+<tr>
+<td>User message</td>
+<td>Typed into a prompt box</td>
+<td>In a box, all at once</td>
+<td>Typed into the composer at the bottom, then sent as a bubble on the right</td>
+</tr>
+<tr>
+<td>Thinking</td>
+<td>The caret blinks</td>
+<td>Three dots pulse</td>
+<td>Three dots pulse, in a bubble</td>
+</tr>
+<tr>
+<td>Reply</td>
+<td>After a dot, a character at a time</td>
+<td>Prose after a dot, a word at a time</td>
+<td>In a bubble on the left, a word at a time</td>
+</tr>
+<tr>
+<td>Code block</td>
+<td>Indented</td>
+<td>In a box</td>
+<td>In a dark inset</td>
+</tr>
+<tr>
+<td>Tool call</td>
+<td><code>● name(cmd)</code>, its output under <code>⎿</code></td>
+<td>A card with a dot that blinks while it runs, then turns into a check, or a cross if it failed</td>
+<td>The same card, as narrow as it can be</td>
+</tr>
+<tr>
+<td>Font</td>
+<td>Monospace</td>
+<td>Sans, with monospace code and cards</td>
+<td>Sans, with monospace code and cards</td>
+</tr>
+</tbody>
+</table>
+<p><code>panel</code> and <code>bubbles</code> take their colours from the <a href="../themes/#chat-clips">theme</a>, like a terminal clip, mixing a few more from its background and text. Their sans text is measured, so it wraps the same in every browser, with no web fonts. <code>rows</code> sets how many rows of sans text show before the thread scrolls, and without it the window fits the whole thread.</p>
+<h3 id="terminal"><code>terminal</code></h3>
+<p>The clip at the top of the page.</p>
+<h3 id="panel"><code>panel</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"panel"</span>
+</code></pre></div>
+<div class="zt-chat-panel" role="img" aria-label="A user asks an agent for a README demo that can&#x27;t go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI">
+<div class="zt-chat-panel-bar"><span></span><span></span><span></span><b>~/my-project</b></div>
+<div class="zt-chat-panel-screen" style="animation-name:zt-chat-panel-fade"><div class="zt-chat-panel-view"><div class="zt-chat-panel-body" style="animation-name:zt-chat-panel-scroll"><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b0"><i class="zt-chat-panel-x" style="left:1.7143em;top:1.2857em;width:43.2143em;height:2.7857em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><div class="zt-chat-panel-r" style="left:2.7143em;top:1.9286em">Add a demo of our CLI to the README, and make sure it can&#x27;t go stale.</div></div><div class="zt-chat-panel-b zt-chat-panel-transient" style="animation-name:zt-chat-panel-b1"><i class="zt-chat-panel-d zt-chat-panel-pulse" style="left:3em;top:5.4286em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-panel-d zt-chat-panel-pulse" style="left:3.8571em;top:5.4286em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-panel-d zt-chat-panel-pulse" style="left:4.7143em;top:5.4286em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b2"><i class="zt-chat-panel-d" style="left:1.7857em;top:5.3929em;width:0.5714em;height:0.5714em;background:var(--magenta)"></i><div class="zt-chat-panel-r zt-chat-panel-s" style="left:3em;top:4.9286em;width:25.144em;animation-name:zt-chat-panel-r2-0">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</div></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b3"><i class="zt-chat-panel-x" style="left:3em;top:7.2857em;width:41.9286em;height:5.8571em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-x" style="left:3em;top:9.5em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:8.3077em"><span class="zt-chat-panel-blue zt-chat-panel-bold">Bash</span> <span class="zt-chat-panel-dim">zoetty init docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-b zt-chat-panel-transient" style="animation-name:zt-chat-panel-b4"><i class="zt-chat-panel-d zt-chat-panel-blink" style="left:43.3643em;top:8.1071em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b5"><div class="zt-chat-panel-r zt-chat-panel-m" style="left:46.7077em;top:8.3077em"><span class="zt-chat-panel-green">✓</span></div><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:10.7692em"><span class="zt-chat-panel-green">✓</span> wrote docs/clips/demo.toml</div><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:12.2308em">  next: <span class="zt-chat-panel-bold">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b6"><i class="zt-chat-panel-x" style="left:3em;top:14em;width:41.9286em;height:4.5em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-x" style="left:3em;top:16.2143em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:15.5385em"><span class="zt-chat-panel-blue zt-chat-panel-bold">Bash</span> <span class="zt-chat-panel-dim">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-b zt-chat-panel-transient" style="animation-name:zt-chat-panel-b7"><i class="zt-chat-panel-d zt-chat-panel-blink" style="left:43.3643em;top:14.8214em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b8"><div class="zt-chat-panel-r zt-chat-panel-m" style="left:46.7077em;top:15.5385em"><span class="zt-chat-panel-green">✓</span></div><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:18em"><span class="zt-chat-panel-green">✓</span> docs/clips/demo.svg <span class="zt-chat-panel-dim">(4.2KB)</span></div></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b9"><i class="zt-chat-panel-x" style="left:3em;top:19.3571em;width:41.9286em;height:4.5em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-x" style="left:3em;top:21.5714em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:21.3077em"><span class="zt-chat-panel-blue zt-chat-panel-bold">Edit</span> <span class="zt-chat-panel-dim">README.md</span></div></div><div class="zt-chat-panel-b zt-chat-panel-transient" style="animation-name:zt-chat-panel-b10"><i class="zt-chat-panel-d zt-chat-panel-blink" style="left:43.3643em;top:20.1786em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b11"><div class="zt-chat-panel-r zt-chat-panel-m" style="left:46.7077em;top:21.3077em"><span class="zt-chat-panel-green">✓</span></div><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:23.7692em"><span class="zt-chat-panel-green">+ ![A demo of the CLI](docs/clips/demo.svg)</span></div></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b12"><i class="zt-chat-panel-x" style="left:3em;top:24.7143em;width:41.9286em;height:4.5em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-x" style="left:3em;top:26.9286em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:27.0769em"><span class="zt-chat-panel-blue zt-chat-panel-bold">Bash</span> <span class="zt-chat-panel-dim">zoetty check docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-b zt-chat-panel-transient" style="animation-name:zt-chat-panel-b13"><i class="zt-chat-panel-d zt-chat-panel-blink" style="left:43.3643em;top:25.5357em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b14"><div class="zt-chat-panel-r zt-chat-panel-m" style="left:46.7077em;top:27.0769em"><span class="zt-chat-panel-green">✓</span></div><div class="zt-chat-panel-r zt-chat-panel-m" style="left:4.3077em;top:29.5385em"><span class="zt-chat-panel-green">✓</span> docs/clips/demo.toml</div></div><div class="zt-chat-panel-b zt-chat-panel-transient" style="animation-name:zt-chat-panel-b15"><i class="zt-chat-panel-d zt-chat-panel-pulse" style="left:3em;top:30.5714em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-panel-d zt-chat-panel-pulse" style="left:3.8571em;top:30.5714em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-panel-d zt-chat-panel-pulse" style="left:4.7143em;top:30.5714em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-panel-b" style="animation-name:zt-chat-panel-b16"><i class="zt-chat-panel-x" style="left:3em;top:33.6429em;width:41.9286em;height:2.2143em;border-radius:0.4286em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-d" style="left:1.7857em;top:30.5357em;width:0.5714em;height:0.5714em;background:var(--magenta)"></i><div class="zt-chat-panel-r zt-chat-panel-s" style="left:3em;top:30.0714em;width:41.8767em;animation-name:zt-chat-panel-r16-0">Done. The README shows <span class="zt-chat-panel-m zt-chat-panel-cyan">docs/clips/demo.svg</span>, built from real output. Add this step to CI,</div><div class="zt-chat-panel-r zt-chat-panel-s" style="left:3em;top:31.5714em;width:12.45em;animation-name:zt-chat-panel-r16-1">so a stale clip fails the build:</div><div class="zt-chat-panel-r zt-chat-panel-m zt-chat-panel-s" style="left:4.1538em;top:36.6923em;width:24.6em;animation-name:zt-chat-panel-r16-2">- run: uvx zoetty check docs/clips/*.toml</div></div></div></div></div>
+</div>
+<style>
+.zt-chat-panel{--bg:#1e1e2e;--fg:#cdd6f4;--bar:#181825;--red:#f38ba8;--green:#a6e3a1;--yellow:#f9e2af;--blue:#89b4fa;--magenta:#f5c2e7;--cyan:#94e2d5;--surface:#2c2d3e;--line:#3a3b4e;--inset:#1e1e2e;--inset-fg:#cdd6f4;font:clamp(9px,1.6vw,14px)/1.5 Arial,"Liberation Sans","Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;width:min(100%,46.6429em);box-shadow:0 10px 30px #0006;text-align:left;margin:1.5em 0}
+.zt-chat-panel-bar{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}
+.zt-chat-panel-bar span{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}
+.zt-chat-panel-bar b{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}
+.zt-chat-panel-screen{position:relative;height:29.5714em}
+.zt-chat-panel-view{position:absolute;left:0;right:0;top:1.2857em;height:27em;overflow:hidden}
+.zt-chat-panel-body{position:absolute;left:0;right:0;top:-1.2857em}
+.zt-chat-panel-screen,.zt-chat-panel-body,.zt-chat-panel-b,.zt-chat-panel-s{animation-duration:16.31s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.zt-chat-panel-x,.zt-chat-panel-d,.zt-chat-panel-r{position:absolute}.zt-chat-panel-x{box-sizing:border-box}.zt-chat-panel-d{border-radius:50%}
+.zt-chat-panel-r{white-space:pre}.zt-chat-panel-m{font-family:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:0.9286em}.zt-chat-panel-r.zt-chat-panel-m{line-height:1.4615}
+.zt-chat-panel-pulse{animation:zt-chat-panel-pulse 1.2s ease-in-out infinite}.zt-chat-panel-blink{animation:zt-chat-panel-blink 1s step-end infinite}
+@keyframes zt-chat-panel-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes zt-chat-panel-blink{50%{opacity:.25}}
+.zt-chat-panel-dim{opacity:.55}.zt-chat-panel-bold{font-weight:700}.zt-chat-panel-italic{font-style:italic}.zt-chat-panel-green{color:var(--green)}.zt-chat-panel-blue{color:var(--blue)}.zt-chat-panel-cyan{color:var(--cyan)}
+@keyframes zt-chat-panel-b0{0%{opacity:0}2.452%,100%{opacity:1}}
+@keyframes zt-chat-panel-b1{0%{opacity:0}6.131%{opacity:1}12.262%,100%{opacity:0}}
+@keyframes zt-chat-panel-b2{0%{opacity:0}12.262%,100%{opacity:1}}
+@keyframes zt-chat-panel-r2-0{0%{clip-path:inset(0 100% 0 0)}12.262%{clip-path:inset(0 98.89% 0 0)}12.330%{clip-path:inset(0 98.13% 0 0)}12.397%{clip-path:inset(0 96.37% 0 0)}12.532%{clip-path:inset(0 86.87% 0 0)}12.943%{clip-path:inset(0 83.55% 0 0)}13.078%{clip-path:inset(0 71.83% 0 0)}13.556%{clip-path:inset(0 64.76% 0 0)}13.899%{clip-path:inset(0 63.66% 0 0)}13.967%{clip-path:inset(0 54.15% 0 0)}14.372%{clip-path:inset(0 51.06% 0 0)}14.580%{clip-path:inset(0 49.95% 0 0)}14.647%{clip-path:inset(0 42.21% 0 0)}14.917%{clip-path:inset(0 30.72% 0 0)}15.328%{clip-path:inset(0 27.62% 0 0)}15.530%{clip-path:inset(0 20.99% 0 0)}15.806%{clip-path:inset(0 12.81% 0 0)}16.076%{clip-path:inset(0 7.73% 0 0)}16.284%{clip-path:inset(0 1.11% 0 0)}16.622%,100%{clip-path:none}}
+@keyframes zt-chat-panel-b3{0%{opacity:0}20.368%,100%{opacity:1}}
+@keyframes zt-chat-panel-b4{0%{opacity:0}20.368%{opacity:1}25.273%,100%{opacity:0}}
+@keyframes zt-chat-panel-b5{0%{opacity:0}25.273%,100%{opacity:1}}
+@keyframes zt-chat-panel-b6{0%{opacity:0}28.952%,100%{opacity:1}}
+@keyframes zt-chat-panel-b7{0%{opacity:0}28.952%{opacity:1}33.857%,100%{opacity:0}}
+@keyframes zt-chat-panel-b8{0%{opacity:0}33.857%,100%{opacity:1}}
+@keyframes zt-chat-panel-b9{0%{opacity:0}37.535%,100%{opacity:1}}
+@keyframes zt-chat-panel-b10{0%{opacity:0}37.535%{opacity:1}42.440%,100%{opacity:0}}
+@keyframes zt-chat-panel-b11{0%{opacity:0}42.440%,100%{opacity:1}}
+@keyframes zt-chat-panel-b12{0%{opacity:0}46.119%,100%{opacity:1}}
+@keyframes zt-chat-panel-b13{0%{opacity:0}46.119%{opacity:1}51.024%,100%{opacity:0}}
+@keyframes zt-chat-panel-b14{0%{opacity:0}51.024%,100%{opacity:1}}
+@keyframes zt-chat-panel-b15{0%{opacity:0}54.703%{opacity:1}60.834%,100%{opacity:0}}
+@keyframes zt-chat-panel-b16{0%{opacity:0}60.834%,100%{opacity:1}}
+@keyframes zt-chat-panel-r16-0{0%{clip-path:inset(0 100% 0 0)}60.834%{clip-path:inset(0 94.29% 0 0)}61.104%{clip-path:inset(0 93.63% 0 0)}61.177%{clip-path:inset(0 88.85% 0 0)}61.447%{clip-path:inset(0 77.97% 0 0)}61.925%{clip-path:inset(0 70.54% 0 0)}62.330%{clip-path:inset(0 64.55% 0 0)}62.673%{clip-path:inset(0 63.22% 0 0)}62.741%{clip-path:inset(0 56.57% 0 0)}63.084%{clip-path:inset(0 55.24% 0 0)}63.151%{clip-path:inset(0 49.92% 0 0)}63.421%{clip-path:inset(0 48.59% 0 0)}63.489%{clip-path:inset(0 44.6% 0 0)}63.697%{clip-path:inset(0 43.93% 0 0)}63.765%{clip-path:inset(0 38.89% 0 0)}64.169%{clip-path:inset(0 33.45% 0 0)}64.513%{clip-path:inset(0 28.81% 0 0)}64.856%{clip-path:inset(0 21.5% 0 0)}65.328%{clip-path:inset(0 20.84% 0 0)}65.395%{clip-path:inset(0 15.93% 0 0)}65.671%{clip-path:inset(0 11.55% 0 0)}66.009%{clip-path:inset(0 6.37% 0 0)}66.352%{clip-path:inset(0 3.72% 0 0)}66.554%{clip-path:inset(0 0.66% 0 0)}66.763%,100%{clip-path:none}}
+@keyframes zt-chat-panel-r16-1{0%{clip-path:inset(0 100% 0 0)}66.830%{clip-path:inset(0 91.52% 0 0)}66.965%{clip-path:inset(0 84.82% 0 0)}67.100%{clip-path:inset(0 65.62% 0 0)}67.511%{clip-path:inset(0 51.34% 0 0)}67.854%{clip-path:inset(0 34.83% 0 0)}68.259%{clip-path:inset(0 21.43% 0 0)}68.535%{clip-path:inset(0 2.23% 0 0)}68.939%,100%{clip-path:none}}
+@keyframes zt-chat-panel-r16-2{0%{clip-path:inset(0 100% 0 0)}69.013%{clip-path:inset(0 97.56% 0 0)}69.080%{clip-path:inset(0 87.8% 0 0)}69.356%{clip-path:inset(0 85.37% 0 0)}69.424%{clip-path:inset(0 75.61% 0 0)}69.693%{clip-path:inset(0 58.54% 0 0)}70.172%{clip-path:inset(0 43.9% 0 0)}70.582%{clip-path:inset(0 31.71% 0 0)}70.920%{clip-path:inset(0 29.27% 0 0)}70.987%{clip-path:inset(0 17.07% 0 0)}71.330%{clip-path:inset(0 9.76% 0 0)}71.533%,100%{clip-path:none}}
+@keyframes zt-chat-panel-scroll{0%{transform:translateY(0)}46.119%{transform:translateY(-0.9286em)}54.703%{transform:translateY(-2.7857em)}60.834%{transform:translateY(-3.2857em)}66.830%{transform:translateY(-4.7857em)}69.013%{transform:translateY(-7.1429em)}71.809%{transform:translateY(-7.5714em)}100%{transform:translateY(-7.5714em)}}
+@keyframes zt-chat-panel-fade{0%{opacity:1}96.321%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.zt-chat-panel *{animation:none!important}.zt-chat-panel-transient{display:none}.zt-chat-panel-body{transform:translateY(-7.5714em)}}
+</style>
+
+<p>In a light theme, <code>github-light</code>:</p>
+<div class="zt-chat-panel-light" role="img" aria-label="A user asks an agent for a README demo that can&#x27;t go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI">
+<div class="zt-chat-panel-light-bar"><span></span><span></span><span></span><b>~/my-project</b></div>
+<div class="zt-chat-panel-light-screen" style="animation-name:zt-chat-panel-light-fade"><div class="zt-chat-panel-light-view"><div class="zt-chat-panel-light-body" style="animation-name:zt-chat-panel-light-scroll"><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b0"><i class="zt-chat-panel-light-x" style="left:1.7143em;top:1.2857em;width:43.2143em;height:2.7857em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><div class="zt-chat-panel-light-r" style="left:2.7143em;top:1.9286em">Add a demo of our CLI to the README, and make sure it can&#x27;t go stale.</div></div><div class="zt-chat-panel-light-b zt-chat-panel-light-transient" style="animation-name:zt-chat-panel-light-b1"><i class="zt-chat-panel-light-d zt-chat-panel-light-pulse" style="left:3em;top:5.4286em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-panel-light-d zt-chat-panel-light-pulse" style="left:3.8571em;top:5.4286em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-panel-light-d zt-chat-panel-light-pulse" style="left:4.7143em;top:5.4286em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b2"><i class="zt-chat-panel-light-d" style="left:1.7857em;top:5.3929em;width:0.5714em;height:0.5714em;background:var(--magenta)"></i><div class="zt-chat-panel-light-r zt-chat-panel-light-s" style="left:3em;top:4.9286em;width:25.144em;animation-name:zt-chat-panel-light-r2-0">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</div></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b3"><i class="zt-chat-panel-light-x" style="left:3em;top:7.2857em;width:41.9286em;height:5.8571em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-light-x" style="left:3em;top:9.5em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:8.3077em"><span class="zt-chat-panel-light-blue zt-chat-panel-light-bold">Bash</span> <span class="zt-chat-panel-light-dim">zoetty init docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-light-b zt-chat-panel-light-transient" style="animation-name:zt-chat-panel-light-b4"><i class="zt-chat-panel-light-d zt-chat-panel-light-blink" style="left:43.3643em;top:8.1071em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b5"><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:46.7077em;top:8.3077em"><span class="zt-chat-panel-light-green">✓</span></div><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:10.7692em"><span class="zt-chat-panel-light-green">✓</span> wrote docs/clips/demo.toml</div><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:12.2308em">  next: <span class="zt-chat-panel-light-bold">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b6"><i class="zt-chat-panel-light-x" style="left:3em;top:14em;width:41.9286em;height:4.5em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-light-x" style="left:3em;top:16.2143em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:15.5385em"><span class="zt-chat-panel-light-blue zt-chat-panel-light-bold">Bash</span> <span class="zt-chat-panel-light-dim">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-light-b zt-chat-panel-light-transient" style="animation-name:zt-chat-panel-light-b7"><i class="zt-chat-panel-light-d zt-chat-panel-light-blink" style="left:43.3643em;top:14.8214em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b8"><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:46.7077em;top:15.5385em"><span class="zt-chat-panel-light-green">✓</span></div><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:18em"><span class="zt-chat-panel-light-green">✓</span> docs/clips/demo.svg <span class="zt-chat-panel-light-dim">(4.2KB)</span></div></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b9"><i class="zt-chat-panel-light-x" style="left:3em;top:19.3571em;width:41.9286em;height:4.5em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-light-x" style="left:3em;top:21.5714em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:21.3077em"><span class="zt-chat-panel-light-blue zt-chat-panel-light-bold">Edit</span> <span class="zt-chat-panel-light-dim">README.md</span></div></div><div class="zt-chat-panel-light-b zt-chat-panel-light-transient" style="animation-name:zt-chat-panel-light-b10"><i class="zt-chat-panel-light-d zt-chat-panel-light-blink" style="left:43.3643em;top:20.1786em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b11"><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:46.7077em;top:21.3077em"><span class="zt-chat-panel-light-green">✓</span></div><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:23.7692em"><span class="zt-chat-panel-light-green">+ ![A demo of the CLI](docs/clips/demo.svg)</span></div></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b12"><i class="zt-chat-panel-light-x" style="left:3em;top:24.7143em;width:41.9286em;height:4.5em;border-radius:0.5714em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-light-x" style="left:3em;top:26.9286em;width:41.9286em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:27.0769em"><span class="zt-chat-panel-light-blue zt-chat-panel-light-bold">Bash</span> <span class="zt-chat-panel-light-dim">zoetty check docs/clips/demo.toml</span></div></div><div class="zt-chat-panel-light-b zt-chat-panel-light-transient" style="animation-name:zt-chat-panel-light-b13"><i class="zt-chat-panel-light-d zt-chat-panel-light-blink" style="left:43.3643em;top:25.5357em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b14"><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:46.7077em;top:27.0769em"><span class="zt-chat-panel-light-green">✓</span></div><div class="zt-chat-panel-light-r zt-chat-panel-light-m" style="left:4.3077em;top:29.5385em"><span class="zt-chat-panel-light-green">✓</span> docs/clips/demo.toml</div></div><div class="zt-chat-panel-light-b zt-chat-panel-light-transient" style="animation-name:zt-chat-panel-light-b15"><i class="zt-chat-panel-light-d zt-chat-panel-light-pulse" style="left:3em;top:30.5714em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-panel-light-d zt-chat-panel-light-pulse" style="left:3.8571em;top:30.5714em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-panel-light-d zt-chat-panel-light-pulse" style="left:4.7143em;top:30.5714em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-panel-light-b" style="animation-name:zt-chat-panel-light-b16"><i class="zt-chat-panel-light-x" style="left:3em;top:33.6429em;width:41.9286em;height:2.2143em;border-radius:0.4286em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-panel-light-d" style="left:1.7857em;top:30.5357em;width:0.5714em;height:0.5714em;background:var(--magenta)"></i><div class="zt-chat-panel-light-r zt-chat-panel-light-s" style="left:3em;top:30.0714em;width:41.8767em;animation-name:zt-chat-panel-light-r16-0">Done. The README shows <span class="zt-chat-panel-light-m zt-chat-panel-light-cyan">docs/clips/demo.svg</span>, built from real output. Add this step to CI,</div><div class="zt-chat-panel-light-r zt-chat-panel-light-s" style="left:3em;top:31.5714em;width:12.45em;animation-name:zt-chat-panel-light-r16-1">so a stale clip fails the build:</div><div class="zt-chat-panel-light-r zt-chat-panel-light-m zt-chat-panel-light-s" style="left:4.1538em;top:36.6923em;width:24.6em;animation-name:zt-chat-panel-light-r16-2">- run: uvx zoetty check docs/clips/*.toml</div></div></div></div></div>
+</div>
+<style>
+.zt-chat-panel-light{--bg:#ffffff;--fg:#1f2328;--bar:#f6f8fa;--red:#cf222e;--green:#116329;--yellow:#4d2d00;--blue:#0969da;--magenta:#8250df;--cyan:#1b7c83;--surface:#ededee;--line:#dbdcdd;--inset:#1f2328;--inset-fg:#ffffff;font:clamp(9px,1.6vw,14px)/1.5 Arial,"Liberation Sans","Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;width:min(100%,46.6429em);box-shadow:0 10px 30px #0006;text-align:left;margin:1.5em 0}
+.zt-chat-panel-light-bar{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}
+.zt-chat-panel-light-bar span{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}
+.zt-chat-panel-light-bar b{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}
+.zt-chat-panel-light-screen{position:relative;height:29.5714em}
+.zt-chat-panel-light-view{position:absolute;left:0;right:0;top:1.2857em;height:27em;overflow:hidden}
+.zt-chat-panel-light-body{position:absolute;left:0;right:0;top:-1.2857em}
+.zt-chat-panel-light-screen,.zt-chat-panel-light-body,.zt-chat-panel-light-b,.zt-chat-panel-light-s{animation-duration:16.31s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.zt-chat-panel-light-x,.zt-chat-panel-light-d,.zt-chat-panel-light-r{position:absolute}.zt-chat-panel-light-x{box-sizing:border-box}.zt-chat-panel-light-d{border-radius:50%}
+.zt-chat-panel-light-r{white-space:pre}.zt-chat-panel-light-m{font-family:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:0.9286em}.zt-chat-panel-light-r.zt-chat-panel-light-m{line-height:1.4615}
+.zt-chat-panel-light-pulse{animation:zt-chat-panel-light-pulse 1.2s ease-in-out infinite}.zt-chat-panel-light-blink{animation:zt-chat-panel-light-blink 1s step-end infinite}
+@keyframes zt-chat-panel-light-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes zt-chat-panel-light-blink{50%{opacity:.25}}
+.zt-chat-panel-light-dim{opacity:.55}.zt-chat-panel-light-bold{font-weight:700}.zt-chat-panel-light-italic{font-style:italic}.zt-chat-panel-light-green{color:var(--green)}.zt-chat-panel-light-blue{color:var(--blue)}.zt-chat-panel-light-cyan{color:var(--cyan)}
+@keyframes zt-chat-panel-light-b0{0%{opacity:0}2.452%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b1{0%{opacity:0}6.131%{opacity:1}12.262%,100%{opacity:0}}
+@keyframes zt-chat-panel-light-b2{0%{opacity:0}12.262%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-r2-0{0%{clip-path:inset(0 100% 0 0)}12.262%{clip-path:inset(0 98.89% 0 0)}12.330%{clip-path:inset(0 98.13% 0 0)}12.397%{clip-path:inset(0 96.37% 0 0)}12.532%{clip-path:inset(0 86.87% 0 0)}12.943%{clip-path:inset(0 83.55% 0 0)}13.078%{clip-path:inset(0 71.83% 0 0)}13.556%{clip-path:inset(0 64.76% 0 0)}13.899%{clip-path:inset(0 63.66% 0 0)}13.967%{clip-path:inset(0 54.15% 0 0)}14.372%{clip-path:inset(0 51.06% 0 0)}14.580%{clip-path:inset(0 49.95% 0 0)}14.647%{clip-path:inset(0 42.21% 0 0)}14.917%{clip-path:inset(0 30.72% 0 0)}15.328%{clip-path:inset(0 27.62% 0 0)}15.530%{clip-path:inset(0 20.99% 0 0)}15.806%{clip-path:inset(0 12.81% 0 0)}16.076%{clip-path:inset(0 7.73% 0 0)}16.284%{clip-path:inset(0 1.11% 0 0)}16.622%,100%{clip-path:none}}
+@keyframes zt-chat-panel-light-b3{0%{opacity:0}20.368%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b4{0%{opacity:0}20.368%{opacity:1}25.273%,100%{opacity:0}}
+@keyframes zt-chat-panel-light-b5{0%{opacity:0}25.273%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b6{0%{opacity:0}28.952%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b7{0%{opacity:0}28.952%{opacity:1}33.857%,100%{opacity:0}}
+@keyframes zt-chat-panel-light-b8{0%{opacity:0}33.857%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b9{0%{opacity:0}37.535%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b10{0%{opacity:0}37.535%{opacity:1}42.440%,100%{opacity:0}}
+@keyframes zt-chat-panel-light-b11{0%{opacity:0}42.440%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b12{0%{opacity:0}46.119%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b13{0%{opacity:0}46.119%{opacity:1}51.024%,100%{opacity:0}}
+@keyframes zt-chat-panel-light-b14{0%{opacity:0}51.024%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-b15{0%{opacity:0}54.703%{opacity:1}60.834%,100%{opacity:0}}
+@keyframes zt-chat-panel-light-b16{0%{opacity:0}60.834%,100%{opacity:1}}
+@keyframes zt-chat-panel-light-r16-0{0%{clip-path:inset(0 100% 0 0)}60.834%{clip-path:inset(0 94.29% 0 0)}61.104%{clip-path:inset(0 93.63% 0 0)}61.177%{clip-path:inset(0 88.85% 0 0)}61.447%{clip-path:inset(0 77.97% 0 0)}61.925%{clip-path:inset(0 70.54% 0 0)}62.330%{clip-path:inset(0 64.55% 0 0)}62.673%{clip-path:inset(0 63.22% 0 0)}62.741%{clip-path:inset(0 56.57% 0 0)}63.084%{clip-path:inset(0 55.24% 0 0)}63.151%{clip-path:inset(0 49.92% 0 0)}63.421%{clip-path:inset(0 48.59% 0 0)}63.489%{clip-path:inset(0 44.6% 0 0)}63.697%{clip-path:inset(0 43.93% 0 0)}63.765%{clip-path:inset(0 38.89% 0 0)}64.169%{clip-path:inset(0 33.45% 0 0)}64.513%{clip-path:inset(0 28.81% 0 0)}64.856%{clip-path:inset(0 21.5% 0 0)}65.328%{clip-path:inset(0 20.84% 0 0)}65.395%{clip-path:inset(0 15.93% 0 0)}65.671%{clip-path:inset(0 11.55% 0 0)}66.009%{clip-path:inset(0 6.37% 0 0)}66.352%{clip-path:inset(0 3.72% 0 0)}66.554%{clip-path:inset(0 0.66% 0 0)}66.763%,100%{clip-path:none}}
+@keyframes zt-chat-panel-light-r16-1{0%{clip-path:inset(0 100% 0 0)}66.830%{clip-path:inset(0 91.52% 0 0)}66.965%{clip-path:inset(0 84.82% 0 0)}67.100%{clip-path:inset(0 65.62% 0 0)}67.511%{clip-path:inset(0 51.34% 0 0)}67.854%{clip-path:inset(0 34.83% 0 0)}68.259%{clip-path:inset(0 21.43% 0 0)}68.535%{clip-path:inset(0 2.23% 0 0)}68.939%,100%{clip-path:none}}
+@keyframes zt-chat-panel-light-r16-2{0%{clip-path:inset(0 100% 0 0)}69.013%{clip-path:inset(0 97.56% 0 0)}69.080%{clip-path:inset(0 87.8% 0 0)}69.356%{clip-path:inset(0 85.37% 0 0)}69.424%{clip-path:inset(0 75.61% 0 0)}69.693%{clip-path:inset(0 58.54% 0 0)}70.172%{clip-path:inset(0 43.9% 0 0)}70.582%{clip-path:inset(0 31.71% 0 0)}70.920%{clip-path:inset(0 29.27% 0 0)}70.987%{clip-path:inset(0 17.07% 0 0)}71.330%{clip-path:inset(0 9.76% 0 0)}71.533%,100%{clip-path:none}}
+@keyframes zt-chat-panel-light-scroll{0%{transform:translateY(0)}46.119%{transform:translateY(-0.9286em)}54.703%{transform:translateY(-2.7857em)}60.834%{transform:translateY(-3.2857em)}66.830%{transform:translateY(-4.7857em)}69.013%{transform:translateY(-7.1429em)}71.809%{transform:translateY(-7.5714em)}100%{transform:translateY(-7.5714em)}}
+@keyframes zt-chat-panel-light-fade{0%{opacity:1}96.321%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.zt-chat-panel-light *{animation:none!important}.zt-chat-panel-light-transient{display:none}.zt-chat-panel-light-body{transform:translateY(-7.5714em)}}
+</style>
+
+<h3 id="bubbles"><code>bubbles</code></h3>
+<div class="highlight"><pre><span></span><code><span class="n">style</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"bubbles"</span>
+</code></pre></div>
+<div class="zt-chat-bubbles" role="img" aria-label="A user asks an agent for a README demo that can&#x27;t go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI">
+<div class="zt-chat-bubbles-bar"><span></span><span></span><span></span><b>~/my-project</b></div>
+<div class="zt-chat-bubbles-screen" style="animation-name:zt-chat-bubbles-fade"><div class="zt-chat-bubbles-view"><div class="zt-chat-bubbles-body" style="animation-name:zt-chat-bubbles-scroll"><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b0"><i class="zt-chat-bubbles-x" style="left:13.8346em;top:1.2857em;width:31.094em;height:4.1429em;border-radius:1.1429em;background:var(--blue)"></i><div class="zt-chat-bubbles-r" style="left:14.8346em;top:1.8571em"><span class="zt-chat-bubbles-bg">Add a demo of our CLI to the README, and make sure it can&#x27;t go</span></div><div class="zt-chat-bubbles-r" style="left:14.8346em;top:3.3571em"><span class="zt-chat-bubbles-bg">stale.</span></div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b1"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:6.1429em;width:4.2143em;height:2.6429em;border-radius:1.1429em;background:var(--surface)"></i><i class="zt-chat-bubbles-d zt-chat-bubbles-pulse" style="left:2.7143em;top:7.2143em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-bubbles-d zt-chat-bubbles-pulse" style="left:3.5714em;top:7.2143em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-bubbles-d zt-chat-bubbles-pulse" style="left:4.4286em;top:7.2143em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b2"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:6.1429em;width:27.144em;height:2.6429em;border-radius:1.1429em;background:var(--surface)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-s" style="left:2.7143em;top:6.7143em;width:25.144em;animation-name:zt-chat-bubbles-r2-0">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</div></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b3"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:9.5em;width:24.5571em;height:5.8571em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-x" style="left:1.7143em;top:11.7143em;width:24.5571em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:10.6923em"><span class="zt-chat-bubbles-blue zt-chat-bubbles-bold">Bash</span> <span class="zt-chat-bubbles-dim">zoetty init docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b4"><i class="zt-chat-bubbles-d zt-chat-bubbles-blink" style="left:24.85em;top:10.3214em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b5"><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:26.7692em;top:10.6923em"><span class="zt-chat-bubbles-green">✓</span></div><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:13.1538em"><span class="zt-chat-bubbles-green">✓</span> wrote docs/clips/demo.toml</div><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:14.6154em">  next: <span class="zt-chat-bubbles-bold">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b6"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:16.0714em;width:24em;height:4.5em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-x" style="left:1.7143em;top:18.2857em;width:24em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:17.7692em"><span class="zt-chat-bubbles-blue zt-chat-bubbles-bold">Bash</span> <span class="zt-chat-bubbles-dim">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b7"><i class="zt-chat-bubbles-d zt-chat-bubbles-blink" style="left:24.2929em;top:16.8929em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b8"><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:26.1692em;top:17.7692em"><span class="zt-chat-bubbles-green">✓</span></div><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:20.2308em"><span class="zt-chat-bubbles-green">✓</span> docs/clips/demo.svg <span class="zt-chat-bubbles-dim">(4.2KB)</span></div></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b9"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:21.2857em;width:25.6714em;height:4.5em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-x" style="left:1.7143em;top:23.5em;width:25.6714em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:23.3846em"><span class="zt-chat-bubbles-blue zt-chat-bubbles-bold">Edit</span> <span class="zt-chat-bubbles-dim">README.md</span></div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b10"><i class="zt-chat-bubbles-d zt-chat-bubbles-blink" style="left:25.9643em;top:22.1071em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b11"><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:27.9692em;top:23.3846em"><span class="zt-chat-bubbles-green">✓</span></div><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:25.8462em"><span class="zt-chat-bubbles-green">+ ![A demo of the CLI](docs/clips/demo.svg)</span></div></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b12"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:26.5em;width:24em;height:4.5em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-x" style="left:1.7143em;top:28.7143em;width:24em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:29em"><span class="zt-chat-bubbles-blue zt-chat-bubbles-bold">Bash</span> <span class="zt-chat-bubbles-dim">zoetty check docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b13"><i class="zt-chat-bubbles-d zt-chat-bubbles-blink" style="left:24.2929em;top:27.3214em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b14"><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:26.1692em;top:29em"><span class="zt-chat-bubbles-green">✓</span></div><div class="zt-chat-bubbles-r zt-chat-bubbles-m" style="left:2.7692em;top:31.4615em"><span class="zt-chat-bubbles-green">✓</span> docs/clips/demo.toml</div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b15"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:31.7143em;width:4.2143em;height:2.6429em;border-radius:1.1429em;background:var(--surface)"></i><i class="zt-chat-bubbles-d zt-chat-bubbles-pulse" style="left:2.7143em;top:32.7857em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-bubbles-d zt-chat-bubbles-pulse" style="left:3.5714em;top:32.7857em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-bubbles-d zt-chat-bubbles-pulse" style="left:4.4286em;top:32.7857em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b16"><i class="zt-chat-bubbles-x" style="left:1.7143em;top:31.7143em;width:35.1497em;height:6.9286em;border-radius:1.1429em;background:var(--surface)"></i><i class="zt-chat-bubbles-x" style="left:2.7143em;top:35.8571em;width:33.1497em;height:2.2143em;border-radius:0.5714em;background:var(--inset)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-s" style="left:2.7143em;top:32.2857em;width:33.1497em;animation-name:zt-chat-bubbles-r16-0">Done. The README shows <span class="zt-chat-bubbles-m zt-chat-bubbles-cyan">docs/clips/demo.svg</span>, built from real output.</div><div class="zt-chat-bubbles-r zt-chat-bubbles-s" style="left:2.7143em;top:33.7857em;width:21.177em;animation-name:zt-chat-bubbles-r16-1">Add this step to CI, so a stale clip fails the build:</div><div class="zt-chat-bubbles-r zt-chat-bubbles-m zt-chat-bubbles-s" style="left:3.6923em;top:39.0769em;width:24.6em;animation-name:zt-chat-bubbles-r16-2"><span class="zt-chat-bubbles-inset-fg">- run: uvx zoetty check docs/clips/*.toml</span></div></div></div></div><div class="zt-chat-bubbles-b" style="animation-name:zt-chat-bubbles-b17"><i class="zt-chat-bubbles-x" style="left:0em;top:29.5714em;width:46.6429em;height:0.0714em;border-radius:0em;background:var(--line)"></i><i class="zt-chat-bubbles-x" style="left:1.7143em;top:30.2857em;width:43.2143em;height:2.6429em;border-radius:1.2857em;background:var(--bg);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-d" style="left:42.6429em;top:30.6429em;width:1.8571em;height:1.8571em;background:var(--blue)"></i><div class="zt-chat-bubbles-r" style="left:2.8571em;top:30.8571em"><span class="zt-chat-bubbles-dim">Message…</span></div><div class="zt-chat-bubbles-r" style="left:43.3214em;top:30.8214em"><span class="zt-chat-bubbles-bg zt-chat-bubbles-bold">↑</span></div></div><div class="zt-chat-bubbles-b zt-chat-bubbles-transient" style="animation-name:zt-chat-bubbles-b18"><i class="zt-chat-bubbles-x" style="left:2.5714em;top:30.4286em;width:39.7857em;height:2.3571em;border-radius:0em;background:var(--bg)"></i><div class="zt-chat-bubbles-r zt-chat-bubbles-s" style="left:2.8571em;top:30.8571em;width:31.762em;animation-name:zt-chat-bubbles-r18-0">Add a demo of our CLI to the README, and make sure it can&#x27;t go stale.</div></div></div>
+</div>
+<style>
+.zt-chat-bubbles{--bg:#1e1e2e;--fg:#cdd6f4;--bar:#181825;--red:#f38ba8;--green:#a6e3a1;--yellow:#f9e2af;--blue:#89b4fa;--magenta:#f5c2e7;--cyan:#94e2d5;--surface:#2c2d3e;--line:#3a3b4e;--inset:#1e1e2e;--inset-fg:#cdd6f4;font:clamp(9px,1.6vw,14px)/1.5 Arial,"Liberation Sans","Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;width:min(100%,46.6429em);box-shadow:0 10px 30px #0006;text-align:left;margin:1.5em 0}
+.zt-chat-bubbles-bar{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}
+.zt-chat-bubbles-bar span{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}
+.zt-chat-bubbles-bar b{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}
+.zt-chat-bubbles-screen{position:relative;height:33.7857em}
+.zt-chat-bubbles-view{position:absolute;left:0;right:0;top:1.2857em;height:27em;overflow:hidden}
+.zt-chat-bubbles-body{position:absolute;left:0;right:0;top:-1.2857em}
+.zt-chat-bubbles-screen,.zt-chat-bubbles-body,.zt-chat-bubbles-b,.zt-chat-bubbles-s{animation-duration:19.01s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.zt-chat-bubbles-x,.zt-chat-bubbles-d,.zt-chat-bubbles-r{position:absolute}.zt-chat-bubbles-x{box-sizing:border-box}.zt-chat-bubbles-d{border-radius:50%}
+.zt-chat-bubbles-r{white-space:pre}.zt-chat-bubbles-m{font-family:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:0.9286em}.zt-chat-bubbles-r.zt-chat-bubbles-m{line-height:1.4615}
+.zt-chat-bubbles-pulse{animation:zt-chat-bubbles-pulse 1.2s ease-in-out infinite}.zt-chat-bubbles-blink{animation:zt-chat-bubbles-blink 1s step-end infinite}
+@keyframes zt-chat-bubbles-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes zt-chat-bubbles-blink{50%{opacity:.25}}
+.zt-chat-bubbles-dim{opacity:.55}.zt-chat-bubbles-bold{font-weight:700}.zt-chat-bubbles-italic{font-style:italic}.zt-chat-bubbles-bg{color:var(--bg)}.zt-chat-bubbles-green{color:var(--green)}.zt-chat-bubbles-blue{color:var(--blue)}.zt-chat-bubbles-cyan{color:var(--cyan)}.zt-chat-bubbles-inset-fg{color:var(--inset-fg)}
+@keyframes zt-chat-bubbles-b0{0%{opacity:0}16.307%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b1{0%{opacity:0}19.463%{opacity:1}24.724%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-b2{0%{opacity:0}24.724%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-r2-0{0%{clip-path:inset(0 100% 0 0)}24.724%{clip-path:inset(0 98.89% 0 0)}24.782%{clip-path:inset(0 98.13% 0 0)}24.840%{clip-path:inset(0 96.37% 0 0)}24.955%{clip-path:inset(0 86.87% 0 0)}25.308%{clip-path:inset(0 83.55% 0 0)}25.423%{clip-path:inset(0 71.83% 0 0)}25.834%{clip-path:inset(0 64.76% 0 0)}26.128%{clip-path:inset(0 63.66% 0 0)}26.186%{clip-path:inset(0 54.15% 0 0)}26.533%{clip-path:inset(0 51.06% 0 0)}26.712%{clip-path:inset(0 49.95% 0 0)}26.770%{clip-path:inset(0 42.21% 0 0)}27.002%{clip-path:inset(0 30.72% 0 0)}27.354%{clip-path:inset(0 27.62% 0 0)}27.528%{clip-path:inset(0 20.99% 0 0)}27.764%{clip-path:inset(0 12.81% 0 0)}27.996%{clip-path:inset(0 7.73% 0 0)}28.175%{clip-path:inset(0 1.11% 0 0)}28.464%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-b3{0%{opacity:0}31.678%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b4{0%{opacity:0}31.678%{opacity:1}35.886%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-b5{0%{opacity:0}35.886%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b6{0%{opacity:0}39.043%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b7{0%{opacity:0}39.043%{opacity:1}43.251%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-b8{0%{opacity:0}43.251%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b9{0%{opacity:0}46.407%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b10{0%{opacity:0}46.407%{opacity:1}50.615%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-b11{0%{opacity:0}50.615%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b12{0%{opacity:0}53.772%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b13{0%{opacity:0}53.772%{opacity:1}57.980%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-b14{0%{opacity:0}57.980%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b15{0%{opacity:0}61.136%{opacity:1}66.397%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-b16{0%{opacity:0}66.397%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-r16-0{0%{clip-path:inset(0 100% 0 0)}66.397%{clip-path:inset(0 92.79% 0 0)}66.628%{clip-path:inset(0 91.95% 0 0)}66.691%{clip-path:inset(0 85.92% 0 0)}66.923%{clip-path:inset(0 72.17% 0 0)}67.333%{clip-path:inset(0 62.78% 0 0)}67.680%{clip-path:inset(0 55.22% 0 0)}67.975%{clip-path:inset(0 53.54% 0 0)}68.033%{clip-path:inset(0 45.14% 0 0)}68.327%{clip-path:inset(0 43.46% 0 0)}68.385%{clip-path:inset(0 36.74% 0 0)}68.617%{clip-path:inset(0 35.05% 0 0)}68.674%{clip-path:inset(0 30.01% 0 0)}68.853%{clip-path:inset(0 29.17% 0 0)}68.911%{clip-path:inset(0 22.8% 0 0)}69.258%{clip-path:inset(0 15.93% 0 0)}69.553%{clip-path:inset(0 10.06% 0 0)}69.847%{clip-path:inset(0 0.84% 0 0)}70.252%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-r16-1{0%{clip-path:inset(0 100% 0 0)}70.310%{clip-path:inset(0 91.6% 0 0)}70.484%{clip-path:inset(0 82.94% 0 0)}70.779%{clip-path:inset(0 72.7% 0 0)}71.068%{clip-path:inset(0 67.45% 0 0)}71.247%{clip-path:inset(0 61.42% 0 0)}71.420%{clip-path:inset(0 60.1% 0 0)}71.478%{clip-path:inset(0 53.8% 0 0)}71.657%{clip-path:inset(0 49.87% 0 0)}71.773%{clip-path:inset(0 38.58% 0 0)}72.120%{clip-path:inset(0 30.18% 0 0)}72.415%{clip-path:inset(0 20.48% 0 0)}72.767%{clip-path:inset(0 12.6% 0 0)}72.998%{clip-path:inset(0 1.31% 0 0)}73.351%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-r16-2{0%{clip-path:inset(0 100% 0 0)}73.409%{clip-path:inset(0 97.56% 0 0)}73.467%{clip-path:inset(0 87.8% 0 0)}73.703%{clip-path:inset(0 85.37% 0 0)}73.761%{clip-path:inset(0 75.61% 0 0)}73.993%{clip-path:inset(0 58.54% 0 0)}74.403%{clip-path:inset(0 43.9% 0 0)}74.755%{clip-path:inset(0 31.71% 0 0)}75.045%{clip-path:inset(0 29.27% 0 0)}75.103%{clip-path:inset(0 17.07% 0 0)}75.397%{clip-path:inset(0 9.76% 0 0)}75.571%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-b17{0%{opacity:0}0.000%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-b18{0%{opacity:0}2.104%{opacity:1}16.307%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-r18-0{0%{clip-path:inset(0 100% 0 0)}2.893%{clip-path:inset(0 97.9% 0 0)}3.062%{clip-path:inset(0 96.15% 0 0)}3.230%{clip-path:inset(0 94.4% 0 0)}3.398%{clip-path:inset(0 91.77% 0 0)}3.730%{clip-path:inset(0 89.15% 0 0)}4.066%{clip-path:inset(0 87.4% 0 0)}4.235%{clip-path:inset(0 84.77% 0 0)}4.403%{clip-path:inset(0 83.02% 0 0)}4.571%{clip-path:inset(0 80.4% 0 0)}4.908%{clip-path:inset(0 79.52% 0 0)}5.071%{clip-path:inset(0 76.9% 0 0)}5.408%{clip-path:inset(0 75.15% 0 0)}5.576%{clip-path:inset(0 74.1% 0 0)}5.744%{clip-path:inset(0 70.95% 0 0)}6.081%{clip-path:inset(0 69.2% 0 0)}6.249%{clip-path:inset(0 68.32% 0 0)}6.418%{clip-path:inset(0 66.57% 0 0)}6.749%{clip-path:inset(0 64.82% 0 0)}6.917%{clip-path:inset(0 63.07% 0 0)}7.254%{clip-path:inset(0 61.32% 0 0)}7.422%{clip-path:inset(0 59.57% 0 0)}7.591%{clip-path:inset(0 56.42% 0 0)}7.927%{clip-path:inset(0 54.32% 0 0)}8.090%{clip-path:inset(0 52.22% 0 0)}8.259%{clip-path:inset(0 49.95% 0 0)}8.427%{clip-path:inset(0 47.33% 0 0)}8.595%{clip-path:inset(0 45.23% 0 0)}8.764%{clip-path:inset(0 44.35% 0 0)}8.932%{clip-path:inset(0 41.73% 0 0)}9.269%{clip-path:inset(0 39.98% 0 0)}9.432%{clip-path:inset(0 38.22% 0 0)}9.600%{clip-path:inset(0 34.73% 0 0)}9.937%{clip-path:inset(0 32.98% 0 0)}10.105%{clip-path:inset(0 31.4% 0 0)}10.274%{clip-path:inset(0 29.65% 0 0)}10.442%{clip-path:inset(0 27.2% 0 0)}10.779%{clip-path:inset(0 25.45% 0 0)}10.942%{clip-path:inset(0 24.4% 0 0)}11.110%{clip-path:inset(0 22.65% 0 0)}11.278%{clip-path:inset(0 21.08% 0 0)}11.615%{clip-path:inset(0 20.2% 0 0)}11.783%{clip-path:inset(0 17.75% 0 0)}12.120%{clip-path:inset(0 16% 0 0)}12.288%{clip-path:inset(0 14.25% 0 0)}12.451%{clip-path:inset(0 13.65% 0 0)}12.620%{clip-path:inset(0 12.78% 0 0)}12.788%{clip-path:inset(0 10.15% 0 0)}13.125%{clip-path:inset(0 8.4% 0 0)}13.293%{clip-path:inset(0 5.95% 0 0)}13.630%{clip-path:inset(0 5.08% 0 0)}13.793%{clip-path:inset(0 3.32% 0 0)}13.961%{clip-path:inset(0 2.63% 0 0)}14.129%{clip-path:inset(0 0.88% 0 0)}14.298%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-scroll{0%{transform:translateY(0)}53.772%{transform:translateY(-2.7143em)}61.136%{transform:translateY(-5em)}66.397%{transform:translateY(-5.5em)}70.310%{transform:translateY(-7em)}73.409%{transform:translateY(-9.3571em)}75.807%{transform:translateY(-10.3571em)}100%{transform:translateY(-10.3571em)}}
+@keyframes zt-chat-bubbles-fade{0%{opacity:1}96.844%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.zt-chat-bubbles *{animation:none!important}.zt-chat-bubbles-transient{display:none}.zt-chat-bubbles-body{transform:translateY(-10.3571em)}}
+</style>
+
+<p>In a light theme, <code>github-light</code>:</p>
+<div class="zt-chat-bubbles-light" role="img" aria-label="A user asks an agent for a README demo that can&#x27;t go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI">
+<div class="zt-chat-bubbles-light-bar"><span></span><span></span><span></span><b>~/my-project</b></div>
+<div class="zt-chat-bubbles-light-screen" style="animation-name:zt-chat-bubbles-light-fade"><div class="zt-chat-bubbles-light-view"><div class="zt-chat-bubbles-light-body" style="animation-name:zt-chat-bubbles-light-scroll"><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b0"><i class="zt-chat-bubbles-light-x" style="left:13.8346em;top:1.2857em;width:31.094em;height:4.1429em;border-radius:1.1429em;background:var(--blue)"></i><div class="zt-chat-bubbles-light-r" style="left:14.8346em;top:1.8571em"><span class="zt-chat-bubbles-light-bg">Add a demo of our CLI to the README, and make sure it can&#x27;t go</span></div><div class="zt-chat-bubbles-light-r" style="left:14.8346em;top:3.3571em"><span class="zt-chat-bubbles-light-bg">stale.</span></div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b1"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:6.1429em;width:4.2143em;height:2.6429em;border-radius:1.1429em;background:var(--surface)"></i><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-pulse" style="left:2.7143em;top:7.2143em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-pulse" style="left:3.5714em;top:7.2143em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-pulse" style="left:4.4286em;top:7.2143em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b2"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:6.1429em;width:27.144em;height:2.6429em;border-radius:1.1429em;background:var(--surface)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-s" style="left:2.7143em;top:6.7143em;width:25.144em;animation-name:zt-chat-bubbles-light-r2-0">I&#x27;ll write a zoetty clip, build it, and check it the way CI will.</div></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b3"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:9.5em;width:24.5571em;height:5.8571em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:11.7143em;width:24.5571em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:10.6923em"><span class="zt-chat-bubbles-light-blue zt-chat-bubbles-light-bold">Bash</span> <span class="zt-chat-bubbles-light-dim">zoetty init docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b4"><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-blink" style="left:24.85em;top:10.3214em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b5"><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:26.7692em;top:10.6923em"><span class="zt-chat-bubbles-light-green">✓</span></div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:13.1538em"><span class="zt-chat-bubbles-light-green">✓</span> wrote docs/clips/demo.toml</div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:14.6154em">  next: <span class="zt-chat-bubbles-light-bold">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b6"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:16.0714em;width:24em;height:4.5em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:18.2857em;width:24em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:17.7692em"><span class="zt-chat-bubbles-light-blue zt-chat-bubbles-light-bold">Bash</span> <span class="zt-chat-bubbles-light-dim">zoetty build docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b7"><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-blink" style="left:24.2929em;top:16.8929em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b8"><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:26.1692em;top:17.7692em"><span class="zt-chat-bubbles-light-green">✓</span></div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:20.2308em"><span class="zt-chat-bubbles-light-green">✓</span> docs/clips/demo.svg <span class="zt-chat-bubbles-light-dim">(4.2KB)</span></div></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b9"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:21.2857em;width:25.6714em;height:4.5em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:23.5em;width:25.6714em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:23.3846em"><span class="zt-chat-bubbles-light-blue zt-chat-bubbles-light-bold">Edit</span> <span class="zt-chat-bubbles-light-dim">README.md</span></div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b10"><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-blink" style="left:25.9643em;top:22.1071em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b11"><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:27.9692em;top:23.3846em"><span class="zt-chat-bubbles-light-green">✓</span></div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:25.8462em"><span class="zt-chat-bubbles-light-green">+ ![A demo of the CLI](docs/clips/demo.svg)</span></div></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b12"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:26.5em;width:24em;height:4.5em;border-radius:0.7143em;background:var(--bar);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:28.7143em;width:24em;height:0.0714em;border-radius:0em;background:var(--line)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:29em"><span class="zt-chat-bubbles-light-blue zt-chat-bubbles-light-bold">Bash</span> <span class="zt-chat-bubbles-light-dim">zoetty check docs/clips/demo.toml</span></div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b13"><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-blink" style="left:24.2929em;top:27.3214em;width:0.5714em;height:0.5714em;background:var(--yellow)"></i></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b14"><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:26.1692em;top:29em"><span class="zt-chat-bubbles-light-green">✓</span></div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m" style="left:2.7692em;top:31.4615em"><span class="zt-chat-bubbles-light-green">✓</span> docs/clips/demo.toml</div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b15"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:31.7143em;width:4.2143em;height:2.6429em;border-radius:1.1429em;background:var(--surface)"></i><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-pulse" style="left:2.7143em;top:32.7857em;width:0.5em;height:0.5em;background:var(--fg)"></i><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-pulse" style="left:3.5714em;top:32.7857em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.2s"></i><i class="zt-chat-bubbles-light-d zt-chat-bubbles-light-pulse" style="left:4.4286em;top:32.7857em;width:0.5em;height:0.5em;background:var(--fg);animation-delay:0.4s"></i></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b16"><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:31.7143em;width:35.1497em;height:6.9286em;border-radius:1.1429em;background:var(--surface)"></i><i class="zt-chat-bubbles-light-x" style="left:2.7143em;top:35.8571em;width:33.1497em;height:2.2143em;border-radius:0.5714em;background:var(--inset)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-s" style="left:2.7143em;top:32.2857em;width:33.1497em;animation-name:zt-chat-bubbles-light-r16-0">Done. The README shows <span class="zt-chat-bubbles-light-m zt-chat-bubbles-light-cyan">docs/clips/demo.svg</span>, built from real output.</div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-s" style="left:2.7143em;top:33.7857em;width:21.177em;animation-name:zt-chat-bubbles-light-r16-1">Add this step to CI, so a stale clip fails the build:</div><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-m zt-chat-bubbles-light-s" style="left:3.6923em;top:39.0769em;width:24.6em;animation-name:zt-chat-bubbles-light-r16-2"><span class="zt-chat-bubbles-light-inset-fg">- run: uvx zoetty check docs/clips/*.toml</span></div></div></div></div><div class="zt-chat-bubbles-light-b" style="animation-name:zt-chat-bubbles-light-b17"><i class="zt-chat-bubbles-light-x" style="left:0em;top:29.5714em;width:46.6429em;height:0.0714em;border-radius:0em;background:var(--line)"></i><i class="zt-chat-bubbles-light-x" style="left:1.7143em;top:30.2857em;width:43.2143em;height:2.6429em;border-radius:1.2857em;background:var(--bg);border:1px solid var(--line)"></i><i class="zt-chat-bubbles-light-d" style="left:42.6429em;top:30.6429em;width:1.8571em;height:1.8571em;background:var(--blue)"></i><div class="zt-chat-bubbles-light-r" style="left:2.8571em;top:30.8571em"><span class="zt-chat-bubbles-light-dim">Message…</span></div><div class="zt-chat-bubbles-light-r" style="left:43.3214em;top:30.8214em"><span class="zt-chat-bubbles-light-bg zt-chat-bubbles-light-bold">↑</span></div></div><div class="zt-chat-bubbles-light-b zt-chat-bubbles-light-transient" style="animation-name:zt-chat-bubbles-light-b18"><i class="zt-chat-bubbles-light-x" style="left:2.5714em;top:30.4286em;width:39.7857em;height:2.3571em;border-radius:0em;background:var(--bg)"></i><div class="zt-chat-bubbles-light-r zt-chat-bubbles-light-s" style="left:2.8571em;top:30.8571em;width:31.762em;animation-name:zt-chat-bubbles-light-r18-0">Add a demo of our CLI to the README, and make sure it can&#x27;t go stale.</div></div></div>
+</div>
+<style>
+.zt-chat-bubbles-light{--bg:#ffffff;--fg:#1f2328;--bar:#f6f8fa;--red:#cf222e;--green:#116329;--yellow:#4d2d00;--blue:#0969da;--magenta:#8250df;--cyan:#1b7c83;--surface:#ededee;--line:#dbdcdd;--inset:#1f2328;--inset-fg:#ffffff;font:clamp(9px,1.6vw,14px)/1.5 Arial,"Liberation Sans","Helvetica Neue",Helvetica,sans-serif;background:var(--bg);color:var(--fg);border-radius:10px;overflow:hidden;width:min(100%,46.6429em);box-shadow:0 10px 30px #0006;text-align:left;margin:1.5em 0}
+.zt-chat-bubbles-light-bar{display:flex;align-items:center;gap:.45em;padding:.6em .9em;background:var(--bar)}
+.zt-chat-bubbles-light-bar span{width:.8em;height:.8em;border-radius:50%;background:var(--fg);opacity:.3}
+.zt-chat-bubbles-light-bar b{flex:1;text-align:center;font-weight:400;opacity:.5;margin-right:3em}
+.zt-chat-bubbles-light-screen{position:relative;height:33.7857em}
+.zt-chat-bubbles-light-view{position:absolute;left:0;right:0;top:1.2857em;height:27em;overflow:hidden}
+.zt-chat-bubbles-light-body{position:absolute;left:0;right:0;top:-1.2857em}
+.zt-chat-bubbles-light-screen,.zt-chat-bubbles-light-body,.zt-chat-bubbles-light-b,.zt-chat-bubbles-light-s{animation-duration:19.01s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.zt-chat-bubbles-light-x,.zt-chat-bubbles-light-d,.zt-chat-bubbles-light-r{position:absolute}.zt-chat-bubbles-light-x{box-sizing:border-box}.zt-chat-bubbles-light-d{border-radius:50%}
+.zt-chat-bubbles-light-r{white-space:pre}.zt-chat-bubbles-light-m{font-family:ui-monospace,"JetBrains Mono","SF Mono",Menlo,Consolas,monospace;font-size:0.9286em}.zt-chat-bubbles-light-r.zt-chat-bubbles-light-m{line-height:1.4615}
+.zt-chat-bubbles-light-pulse{animation:zt-chat-bubbles-light-pulse 1.2s ease-in-out infinite}.zt-chat-bubbles-light-blink{animation:zt-chat-bubbles-light-blink 1s step-end infinite}
+@keyframes zt-chat-bubbles-light-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes zt-chat-bubbles-light-blink{50%{opacity:.25}}
+.zt-chat-bubbles-light-dim{opacity:.55}.zt-chat-bubbles-light-bold{font-weight:700}.zt-chat-bubbles-light-italic{font-style:italic}.zt-chat-bubbles-light-bg{color:var(--bg)}.zt-chat-bubbles-light-green{color:var(--green)}.zt-chat-bubbles-light-blue{color:var(--blue)}.zt-chat-bubbles-light-cyan{color:var(--cyan)}.zt-chat-bubbles-light-inset-fg{color:var(--inset-fg)}
+@keyframes zt-chat-bubbles-light-b0{0%{opacity:0}16.307%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b1{0%{opacity:0}19.463%{opacity:1}24.724%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-b2{0%{opacity:0}24.724%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-r2-0{0%{clip-path:inset(0 100% 0 0)}24.724%{clip-path:inset(0 98.89% 0 0)}24.782%{clip-path:inset(0 98.13% 0 0)}24.840%{clip-path:inset(0 96.37% 0 0)}24.955%{clip-path:inset(0 86.87% 0 0)}25.308%{clip-path:inset(0 83.55% 0 0)}25.423%{clip-path:inset(0 71.83% 0 0)}25.834%{clip-path:inset(0 64.76% 0 0)}26.128%{clip-path:inset(0 63.66% 0 0)}26.186%{clip-path:inset(0 54.15% 0 0)}26.533%{clip-path:inset(0 51.06% 0 0)}26.712%{clip-path:inset(0 49.95% 0 0)}26.770%{clip-path:inset(0 42.21% 0 0)}27.002%{clip-path:inset(0 30.72% 0 0)}27.354%{clip-path:inset(0 27.62% 0 0)}27.528%{clip-path:inset(0 20.99% 0 0)}27.764%{clip-path:inset(0 12.81% 0 0)}27.996%{clip-path:inset(0 7.73% 0 0)}28.175%{clip-path:inset(0 1.11% 0 0)}28.464%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-light-b3{0%{opacity:0}31.678%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b4{0%{opacity:0}31.678%{opacity:1}35.886%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-b5{0%{opacity:0}35.886%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b6{0%{opacity:0}39.043%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b7{0%{opacity:0}39.043%{opacity:1}43.251%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-b8{0%{opacity:0}43.251%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b9{0%{opacity:0}46.407%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b10{0%{opacity:0}46.407%{opacity:1}50.615%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-b11{0%{opacity:0}50.615%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b12{0%{opacity:0}53.772%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b13{0%{opacity:0}53.772%{opacity:1}57.980%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-b14{0%{opacity:0}57.980%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b15{0%{opacity:0}61.136%{opacity:1}66.397%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-b16{0%{opacity:0}66.397%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-r16-0{0%{clip-path:inset(0 100% 0 0)}66.397%{clip-path:inset(0 92.79% 0 0)}66.628%{clip-path:inset(0 91.95% 0 0)}66.691%{clip-path:inset(0 85.92% 0 0)}66.923%{clip-path:inset(0 72.17% 0 0)}67.333%{clip-path:inset(0 62.78% 0 0)}67.680%{clip-path:inset(0 55.22% 0 0)}67.975%{clip-path:inset(0 53.54% 0 0)}68.033%{clip-path:inset(0 45.14% 0 0)}68.327%{clip-path:inset(0 43.46% 0 0)}68.385%{clip-path:inset(0 36.74% 0 0)}68.617%{clip-path:inset(0 35.05% 0 0)}68.674%{clip-path:inset(0 30.01% 0 0)}68.853%{clip-path:inset(0 29.17% 0 0)}68.911%{clip-path:inset(0 22.8% 0 0)}69.258%{clip-path:inset(0 15.93% 0 0)}69.553%{clip-path:inset(0 10.06% 0 0)}69.847%{clip-path:inset(0 0.84% 0 0)}70.252%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-light-r16-1{0%{clip-path:inset(0 100% 0 0)}70.310%{clip-path:inset(0 91.6% 0 0)}70.484%{clip-path:inset(0 82.94% 0 0)}70.779%{clip-path:inset(0 72.7% 0 0)}71.068%{clip-path:inset(0 67.45% 0 0)}71.247%{clip-path:inset(0 61.42% 0 0)}71.420%{clip-path:inset(0 60.1% 0 0)}71.478%{clip-path:inset(0 53.8% 0 0)}71.657%{clip-path:inset(0 49.87% 0 0)}71.773%{clip-path:inset(0 38.58% 0 0)}72.120%{clip-path:inset(0 30.18% 0 0)}72.415%{clip-path:inset(0 20.48% 0 0)}72.767%{clip-path:inset(0 12.6% 0 0)}72.998%{clip-path:inset(0 1.31% 0 0)}73.351%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-light-r16-2{0%{clip-path:inset(0 100% 0 0)}73.409%{clip-path:inset(0 97.56% 0 0)}73.467%{clip-path:inset(0 87.8% 0 0)}73.703%{clip-path:inset(0 85.37% 0 0)}73.761%{clip-path:inset(0 75.61% 0 0)}73.993%{clip-path:inset(0 58.54% 0 0)}74.403%{clip-path:inset(0 43.9% 0 0)}74.755%{clip-path:inset(0 31.71% 0 0)}75.045%{clip-path:inset(0 29.27% 0 0)}75.103%{clip-path:inset(0 17.07% 0 0)}75.397%{clip-path:inset(0 9.76% 0 0)}75.571%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-light-b17{0%{opacity:0}0.000%,100%{opacity:1}}
+@keyframes zt-chat-bubbles-light-b18{0%{opacity:0}2.104%{opacity:1}16.307%,100%{opacity:0}}
+@keyframes zt-chat-bubbles-light-r18-0{0%{clip-path:inset(0 100% 0 0)}2.893%{clip-path:inset(0 97.9% 0 0)}3.062%{clip-path:inset(0 96.15% 0 0)}3.230%{clip-path:inset(0 94.4% 0 0)}3.398%{clip-path:inset(0 91.77% 0 0)}3.730%{clip-path:inset(0 89.15% 0 0)}4.066%{clip-path:inset(0 87.4% 0 0)}4.235%{clip-path:inset(0 84.77% 0 0)}4.403%{clip-path:inset(0 83.02% 0 0)}4.571%{clip-path:inset(0 80.4% 0 0)}4.908%{clip-path:inset(0 79.52% 0 0)}5.071%{clip-path:inset(0 76.9% 0 0)}5.408%{clip-path:inset(0 75.15% 0 0)}5.576%{clip-path:inset(0 74.1% 0 0)}5.744%{clip-path:inset(0 70.95% 0 0)}6.081%{clip-path:inset(0 69.2% 0 0)}6.249%{clip-path:inset(0 68.32% 0 0)}6.418%{clip-path:inset(0 66.57% 0 0)}6.749%{clip-path:inset(0 64.82% 0 0)}6.917%{clip-path:inset(0 63.07% 0 0)}7.254%{clip-path:inset(0 61.32% 0 0)}7.422%{clip-path:inset(0 59.57% 0 0)}7.591%{clip-path:inset(0 56.42% 0 0)}7.927%{clip-path:inset(0 54.32% 0 0)}8.090%{clip-path:inset(0 52.22% 0 0)}8.259%{clip-path:inset(0 49.95% 0 0)}8.427%{clip-path:inset(0 47.33% 0 0)}8.595%{clip-path:inset(0 45.23% 0 0)}8.764%{clip-path:inset(0 44.35% 0 0)}8.932%{clip-path:inset(0 41.73% 0 0)}9.269%{clip-path:inset(0 39.98% 0 0)}9.432%{clip-path:inset(0 38.22% 0 0)}9.600%{clip-path:inset(0 34.73% 0 0)}9.937%{clip-path:inset(0 32.98% 0 0)}10.105%{clip-path:inset(0 31.4% 0 0)}10.274%{clip-path:inset(0 29.65% 0 0)}10.442%{clip-path:inset(0 27.2% 0 0)}10.779%{clip-path:inset(0 25.45% 0 0)}10.942%{clip-path:inset(0 24.4% 0 0)}11.110%{clip-path:inset(0 22.65% 0 0)}11.278%{clip-path:inset(0 21.08% 0 0)}11.615%{clip-path:inset(0 20.2% 0 0)}11.783%{clip-path:inset(0 17.75% 0 0)}12.120%{clip-path:inset(0 16% 0 0)}12.288%{clip-path:inset(0 14.25% 0 0)}12.451%{clip-path:inset(0 13.65% 0 0)}12.620%{clip-path:inset(0 12.78% 0 0)}12.788%{clip-path:inset(0 10.15% 0 0)}13.125%{clip-path:inset(0 8.4% 0 0)}13.293%{clip-path:inset(0 5.95% 0 0)}13.630%{clip-path:inset(0 5.08% 0 0)}13.793%{clip-path:inset(0 3.32% 0 0)}13.961%{clip-path:inset(0 2.63% 0 0)}14.129%{clip-path:inset(0 0.88% 0 0)}14.298%,100%{clip-path:none}}
+@keyframes zt-chat-bubbles-light-scroll{0%{transform:translateY(0)}53.772%{transform:translateY(-2.7143em)}61.136%{transform:translateY(-5em)}66.397%{transform:translateY(-5.5em)}70.310%{transform:translateY(-7em)}73.409%{transform:translateY(-9.3571em)}75.807%{transform:translateY(-10.3571em)}100%{transform:translateY(-10.3571em)}}
+@keyframes zt-chat-bubbles-light-fade{0%{opacity:1}96.844%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.zt-chat-bubbles-light *{animation:none!important}.zt-chat-bubbles-light-transient{display:none}.zt-chat-bubbles-light-body{transform:translateY(-10.3571em)}}
+</style>
+
+<p>Each is built from a spec in <a href="https://github.com/phalt/zoetty/tree/main/docs/clips"><code>docs/clips/</code></a>: <code>chat-panel.toml</code>, <code>chat-bubbles.toml</code>, and their <code>-light</code> versions.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer" >
+        
+          
+          <a href="../examples/" class="md-footer__link md-footer__link--prev" aria-label="Previous: 🎬 Examples">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                🎬 Examples
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../agents/" class="md-footer__link md-footer__link--next" aria-label="Next: 🤖 Using zoetty with an agent">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                🤖 Using zoetty with an agent
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://zensical.org/" target="_blank" rel="noopener">
+      Zensical
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.tabs","content.code.copy","search.suggest","search.highlight","navigation.footer"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d31f0ffa.min.js"></script>
+      
+    
+  </body>
+</html>
