@@ -122,10 +122,11 @@ Data shapes:
 ```python
 Role = Literal["user", "assistant", "tool"]
 
+
 @dataclass(frozen=True)
 class Message:
     role: Role
-    text: str | None = None          # markdown
+    text: str | None = None  # markdown
     output: Path | None = None
     lines: list[str] | None = None
     exec: str | None = None
@@ -139,13 +140,17 @@ class Message:
     run: float = 0.8
     pause: float = 0.6
 
+
 @dataclass(frozen=True)
-class Block:                          # phase 2
-    at: float                         # when it appears
-    x: float; y: float; width: float; height: float
-    fill: str | None                  # bubble, card, or None for prose
+class Block:  # phase 2
+    at: float  # when it appears
+    x: float
+    y: float
+    width: float
+    height: float
+    fill: str | None  # bubble, card, or None for prose
     radius: float
-    rows: list[Row]                   # each: x, y, font, segments, stream (start, end) or None
+    rows: list[Row]  # each: x, y, font, segments, stream (start, end) or None
 ```
 
 - Validation keeps `clip.py`'s table style: one allowed-keys table per role, looked up by `role`, instead of branches per role.

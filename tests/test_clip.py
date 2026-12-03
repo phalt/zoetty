@@ -190,21 +190,6 @@ def test_every_problem_is_reported_at_once(spec):
     assert len(found) == len(expected)
 
 
-def test_runs_or_steps_but_not_both_or_neither(spec):
-    assert problems(spec('label = "x"')) == ["give either [[run]] entries or [[step]] entries (one or more, not both)"]
-    both = spec(
-        """
-        label = "x"
-        [[run]]
-        cmd = "ls"
-        [[step]]
-        at = 1
-        lines = ["x"]
-        """
-    )
-    assert problems(both) == ["give either [[run]] entries or [[step]] entries (one or more, not both)"]
-
-
 def test_wrongly_shaped_tables_are_reported_not_crashed_on(spec):
     found = problems(spec('label = "x"\nrecord = 1\ntheme = 2\nrun = 3\nout = "a.svg"'))
     assert "record should be a table, got 1" in found
@@ -265,3 +250,191 @@ def test_unknown_theme_names_list_the_presets(spec, theme):
     where = "theme" if top else "theme.name"
     assert problem.startswith(f"{where} should be one of catppuccin-latte, catppuccin-mocha, dracula,")
     assert problem.endswith(f"tokyo-night, got {'3' if '3' in theme else repr('pink')}")
+
+
+CHAT = """
+label = "A chat"
+
+[[message]]
+role = "user"
+text = "How do I keep a demo fresh?"
+
+[[message]]
+role = "assistant"
+text = "Run **zoetty check** in CI."
+
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "zoetty check docs/clips/*.toml"
+output = "captures/check.ansi"
+"""
+
+
+def test_messages_get_defaults(spec, tmp_path):
+    clip = load(spec(CHAT))
+    assert (clip.style, clip.stream_speed) == ("terminal", 90)
+    assert clip.runs == [] and clip.steps == []
+    user, assistant, tool = clip.messages
+    assert (user.role, user.text, user.pause) == ("user", "How do I keep a demo fresh?", 0.6)
+    assert (assistant.role, assistant.text, assistant.think, assistant.expect) == (
+        "assistant",
+        "Run **zoetty check** in CI.",
+        1.0,
+        [],
+    )
+    assert not assistant.recordable and assistant.command is None
+    assert (tool.name, tool.cmd, tool.status, tool.run, tool.record) == (
+        "Bash",
+        "zoetty check docs/clips/*.toml",
+        "ok",
+        0.8,
+        True,
+    )
+    assert tool.output == tmp_path / "captures/check.ansi" and tool.recordable
+    assert tool.command == "zoetty check docs/clips/*.toml"
+
+
+def test_every_message_key(spec, tmp_path):
+    clip = load(
+        spec(
+            """
+            label = "Everything"
+            style = "panel"
+            stream_speed = 40
+
+            [[message]]
+            role = "user"
+            text = "Hi"
+            pause = 0
+
+            [[message]]
+            role = "assistant"
+            exec = "claude -p"
+            output = "captures/answer.md"
+            expect = ["zoetty check"]
+            think = 2
+            pause = 1
+
+            [[message]]
+            role = "tool"
+            name = "Bash"
+            cmd = "tool go"
+            exec = ".venv/bin/tool go"
+            output = "captures/go.ansi"
+            input = "y\\n"
+            record = false
+            status = "error"
+            expect = ["done"]
+            run = 0.2
+            pause = 0.3
+
+            [[message]]
+            role = "tool"
+            name = "Edit"
+            cmd = "README.md"
+            lines = ["[green]+ added[/]"]
+            """
+        )
+    )
+    assert (clip.style, clip.stream_speed) == ("panel", 40)
+    user, assistant, go, edit = clip.messages
+    assert user.pause == 0
+    assert assistant.command == "claude -p" and assistant.output == tmp_path / "captures/answer.md"
+    assert (assistant.expect, assistant.think, assistant.pause, assistant.recordable) == (["zoetty check"], 2, 1, True)
+    assert go.command == ".venv/bin/tool go" and not go.recordable
+    assert (go.input, go.status, go.expect, go.run, go.pause) == ("y\n", "error", ["done"], 0.2, 0.3)
+    assert edit.lines == ["[green]+ added[/]"] and edit.output is None and not edit.recordable
+
+
+def test_every_message_problem_is_reported_at_once(spec):
+    found = problems(
+        spec(
+            """
+            label = "x"
+            style = "chat"
+            stream_speed = 0
+
+            [[message]]
+            text = "no role"
+
+            [[message]]
+            role = "robot"
+
+            [[message]]
+            role = "user"
+            output = "a.md"
+
+            [[message]]
+            role = "assistant"
+            text = "Hi"
+            output = "a.md"
+            exec = "claude -p"
+            think = -1
+
+            [[message]]
+            role = "assistant"
+
+            [[message]]
+            role = "assistant"
+            output = "a.md"
+
+            [[message]]
+            role = "assistant"
+            text = "Hi"
+            exec = "claude -p"
+            expect = "Hi"
+
+            [[message]]
+            role = "tool"
+            output = "a.ansi"
+            lines = ["[wobble]x"]
+            status = "broken"
+
+            [[message]]
+            role = "tool"
+            name = "Read"
+            output = "a.ansi"
+            """
+        )
+    )
+    assert found == [
+        "style should be one of terminal, panel, bubbles, got 'chat'",
+        "stream_speed should be a positive number, got 0",
+        "message 1: role is required: user, assistant or tool",
+        "message 2: role should be one of user, assistant, tool, got 'robot'",
+        "message 3: unknown key 'output'",
+        "message 3: text is required",
+        "message 4: think should be a number, 0 or more, got -1",
+        "message 4: give text or output, not both",
+        "message 5: give text or output, not both",
+        "message 6: give exec with output: record runs it and saves its reply there",
+        "message 7: expect should be a list of str, got 'Hi'",
+        "message 7: give exec with output: record runs it and saves its reply there",
+        "message 8: lines unknown style '[wobble]' in '[wobble]x': styles are bold, dim, italic, blue, green,"
+        " yellow, red, cyan, magenta. Write \\[ for a literal [",
+        "message 8: status should be one of ok, error, got 'broken'",
+        "message 8: name is required",
+        "message 8: give output or lines, not both",
+        "message 8: output needs cmd or exec, the command record runs",
+        "message 9: output needs cmd or exec, the command record runs",
+    ]
+
+
+def test_style_is_only_for_messages(spec):
+    assert problems(spec('style = "terminal"\n' + MINIMAL)) == ["style only applies to [[message]] clips"]
+
+
+@pytest.mark.parametrize(
+    "entries",
+    [
+        "",
+        '[[run]]\ncmd = "ls"\n[[step]]\nat = 1\nlines = ["x"]',
+        '[[run]]\ncmd = "ls"\n[[message]]\nrole = "user"\ntext = "x"',
+        '[[step]]\nat = 1\nlines = ["x"]\n[[message]]\nrole = "user"\ntext = "x"',
+    ],
+)
+def test_runs_steps_or_messages_one_kind_only(spec, entries):
+    assert problems(spec('label = "x"\n' + entries)) == [
+        "give [[run]], [[step]] or [[message]] entries: one or more, all of one kind"
+    ]
