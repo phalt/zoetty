@@ -106,6 +106,34 @@ Long output scrolls once it passes `rows`, and `[theme]` recolours the whole win
 
 See [more examples](https://phalt.github.io/zoetty/examples/), including the HTML output and hand-timed clips.
 
+## Chat clips
+
+zoetty also shows conversations with an AI assistant or coding agent. Give a spec `[[message]]` entries instead of `[[run]]`s, and pick a `style`: `terminal`, `panel` or `bubbles`. Tool messages are recorded for real, like runs:
+
+```toml
+title = "~/my-project"
+label = "A user asks an agent to check the README demo, and the agent runs zoetty check"
+style = "panel"
+
+[[message]]
+role = "user"
+text = "Is the README demo up to date?"
+
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "zoetty check docs/clips/demo.toml"
+lines = ["[green]✓[/] docs/clips/demo.toml"]
+
+[[message]]
+role = "assistant"
+text = "Yes. `zoetty check` passes, so the clip matches its spec."
+```
+
+![A user asks an agent for a README demo that can't go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI](https://raw.githubusercontent.com/phalt/zoetty/main/docs/clips/chat-panel.svg)
+
+See [chat clips](https://phalt.github.io/zoetty/chat/) for every style, recording real replies, and how `expect` keeps them on message.
+
 ## Themes
 
 Pick from 17 themes with one line, `theme = "dracula"`: Catppuccin, Dracula, Monokai, Nord, Gruvbox, Solarized, Tokyo Night and more.
