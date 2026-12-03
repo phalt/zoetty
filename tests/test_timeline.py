@@ -151,3 +151,12 @@ def test_lines_wider_than_the_terminal_wrap(spec):
 
 def test_wrap_keeps_empty_lines():
     assert timeline.wrap([], 10) == [[]]
+
+
+def test_a_chat_ends_on_an_empty_prompt_box(spec):
+    clip = load(spec('label = "x"\ncols = 6\nhold = 2\n[[message]]\nrole = "user"\ntext = "hi"\n'))
+    built = timeline.build(clip)
+    *_, top, prompt, bottom = built.lines
+    assert [text(top), text(prompt), text(bottom)] == ["──────", "> ", "──────"]
+    assert top.segments[0].styles == ("dim",) and prompt.caret_until == built.duration
+    assert built.duration == pytest.approx(prompt.at + 2)

@@ -90,7 +90,7 @@ Used in `lines`, `prompt` and `final_prompt`. Captures are converted to it.
 
 ### Low-level timelines
 
-Instead of `[[run]]`, a spec can give `[[step]]` entries (`at` seconds, `lines` list, optional `caret`), for clips that aren't command sessions. A spec has `run` or `step`, not both. This is what the paulrun prototype used.
+Instead of `[[run]]`, a spec can give `[[step]]` entries (`at` seconds, `lines` list, optional `caret`), for clips that aren't command sessions. This is what the paulrun prototype used. A spec has `run`, `step` or `message` entries, one kind only: `[[message]]` chat clips are specified in [CHAT.md](CHAT.md).
 
 ## Outputs
 

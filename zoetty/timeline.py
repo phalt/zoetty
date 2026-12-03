@@ -11,6 +11,8 @@ from zoetty.markup import Segment, escape, parse
 START = 0.4
 FADE = 0.6
 MIN_TYPING, MAX_TYPING = 0.4, 2.2
+RULE = "─"
+PROMPT = Segment("> ", ("bold",))
 
 
 class MissingCapture(Exception):
@@ -131,6 +133,14 @@ def _from_steps(clip: Clip) -> tuple[list[Line], float]:
     return _lines(steps, duration), duration
 
 
+def _from_messages(clip: Clip) -> tuple[list[Line], float]:
+    t = START
+    rule = [Segment(RULE * clip.cols, ("dim",))]
+    steps = [(t, rule, False), (t, [PROMPT], True), (t, rule, False)]
+    duration = clip.duration or round(t + clip.hold, 2)
+    return _lines(steps, duration), duration
+
+
 def _lines(steps: list[tuple[float, list[Segment], bool]], duration: float) -> list[Line]:
     """Lines from (time, segments, has caret) steps. A caret lasts until the next line appears."""
     lines = []
@@ -143,5 +153,6 @@ def _lines(steps: list[tuple[float, list[Segment], bool]], duration: float) -> l
 
 def build(clip: Clip) -> Timeline:
     """Everything shown in the clip, with times in seconds. Raises MissingCapture."""
-    lines, duration = _from_runs(clip) if clip.runs else _from_steps(clip)
+    layout = _from_runs if clip.runs else _from_steps if clip.steps else _from_messages
+    lines, duration = layout(clip)
     return Timeline(lines, duration, clip.rows or len(lines), clip.plays)
