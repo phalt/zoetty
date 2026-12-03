@@ -133,6 +133,6 @@ Status: done (2026-11-22). Plan: [tasks/plan.md](plan.md#theme-presets).
 
 # Chat clips
 
-Status: built, awaiting CI. Spec, plan and tasks 19-30: [specs/CHAT.md](../specs/CHAT.md). Release: 0.3.0.
+Status: done, CI green (2026-12-03). Not yet released: run `PUBLISHING.md` with VERSION=0.3.0. Spec, plan and tasks 19-30: [specs/CHAT.md](../specs/CHAT.md). Release: 0.3.0.
 
 Task boxes live in `specs/CHAT.md` and are ticked once CI is green.

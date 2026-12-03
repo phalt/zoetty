@@ -189,20 +189,20 @@ Each task ends green on `make format ty lint-imports test` with 100% line and br
 
 ### Phase 1: schema, recording, honesty, terminal style
 
-- [ ] Task 19. `clip.py` loads `[[message]]` and `style`, with every check in the table above. `run`, `step` and `message` are exclusive. Existing specs load unchanged.
-- [ ] Task 20. `markdown.py` turns the subset into markup lines. Code blocks and inline code keep their text exactly.
-- [ ] Task 21. `timeline.py` lays out `terminal` style: a prompt box with the user message typed in it, bullets, indented tool results, the thinking dots, streamed replies. Existing clips build byte for byte as before.
-- [ ] Task 22. `record` runs tool messages as runs, and runs assistant `exec`s with the last user message on stdin. `expect` failures are reported per message.
-- [ ] Task 23. `check` fails when a capture or `text` misses its `expect`.
-- [ ] Task 24. Docs: clip format, a chat page with a recorded example in `docs/clips/`, the agents page, changelog.
+- [x] Task 19. `clip.py` loads `[[message]]` and `style`, with every check in the table above. `run`, `step` and `message` are exclusive. Existing specs load unchanged.
+- [x] Task 20. `markdown.py` turns the subset into markup lines. Code blocks and inline code keep their text exactly.
+- [x] Task 21. `timeline.py` lays out `terminal` style: a prompt box with the user message typed in it, bullets, indented tool results, the thinking dots, streamed replies. Existing clips build byte for byte as before.
+- [x] Task 22. `record` runs tool messages as runs, and runs assistant `exec`s with the last user message on stdin. `expect` failures are reported per message.
+- [x] Task 23. `check` fails when a capture or `text` misses its `expect`.
+- [x] Task 24. Docs: clip format, a chat page with a recorded example in `docs/clips/`, the agents page, changelog.
 
 ### Phase 2: panel and bubbles
 
-- [ ] Task 25. `metrics.py` and measured wrapping, tested against widths measured in Chromium with the reference font.
-- [ ] Task 26. `layout.py`: messages become `Block`s for `panel`.
-- [ ] Task 27. `chat_svg.py` and `chat_html.py` render blocks, with scroll, fade, loop, hover pause, replay and reduced motion as now.
-- [ ] Task 28. `bubbles` layout and the composer.
-- [ ] Task 29. Docs: a gallery of all three styles across a few themes.
+- [x] Task 25. `metrics.py` and measured wrapping, tested against widths measured in Chromium with the reference font.
+- [x] Task 26. `layout.py`: messages become `Block`s for `panel`.
+- [x] Task 27. `chat_svg.py` and `chat_html.py` render blocks, with scroll, fade, loop, hover pause, replay and reduced motion as now.
+- [x] Task 28. `bubbles` layout and the composer.
+- [x] Task 29. Docs: a gallery of all three styles across a few themes.
 
 ### Throughput
 
@@ -219,4 +219,4 @@ Each task ends green on `make format ty lint-imports test` with 100% line and br
 
 ### Phase 3: release 0.3.0
 
-- [ ] Task 30. Version 0.3.0, changelog, README chat clip, `tasks/` updated.
+- [x] Task 30. Version 0.3.0, changelog, README chat clip, `tasks/` updated.
