@@ -670,6 +670,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#recording-a-real-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording a real reply
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-a-chat-clip-stays-honest" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -852,6 +863,17 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#recording-a-real-reply" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Recording a real reply
+      </span>
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#how-a-chat-clip-stays-honest" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -1001,7 +1023,7 @@
 </style>
 
 <h2 id="the-spec">The spec</h2>
-<p><div class="highlight"><pre><span></span><code><span class="c1"># A chat clip: a coding agent adds a zoetty demo to a README.</span>
+<div class="highlight"><pre><span></span><code><span class="c1"># A chat clip: a coding agent adds a zoetty demo to a README.</span>
 <span class="c1"># The tool messages are recorded by zoetty record; the assistant's text is written by hand.</span>
 <span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"~/my-project"</span>
 <span class="n">label</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"A user asks an agent for a README demo that can't go stale. The agent writes, builds and checks a zoetty clip, embeds it, and says to run zoetty check in CI"</span>
@@ -1057,26 +1079,23 @@
 
 <span class="s2">```yaml</span>
 <span class="s2">- run: uvx zoetty check docs/clips/*.toml</span>
+<span class="s2">```</span>
+<span class="s2">"""</span>
 </code></pre></div>
-"""</p>
-<div class="highlight"><pre><span></span><code>Each `[[message]]` has a `role`:
-
-- A `user` message is typed into the prompt box.
-- An `assistant` message is markdown. The caret blinks for `think` seconds, then the reply streams in.
-- A `tool` message shows the tool's `name` and `cmd`, then its output.
-
-The three `Bash` messages have an `output` file, so `zoetty record` ran their commands and saved what they printed. The `Edit` message changes a file instead of printing anything, so its `lines` are written by hand. The assistant's replies are written by hand too, because no model was run to make these docs. Every key is in the [clip format](clip-format.md#message-chat-clips).
-
-## Recording a real reply
-
-Give an assistant message an `exec` command and an `output` file, and `zoetty record` saves a real reply:
-
-```toml
-[[message]]
-role = "assistant"
-exec = "claude -p"
-output = "captures/answer.md"
-expect = ["zoetty check"]
+<p>Each <code>[[message]]</code> has a <code>role</code>:</p>
+<ul>
+<li>A <code>user</code> message is typed into the prompt box.</li>
+<li>An <code>assistant</code> message is markdown. The caret blinks for <code>think</code> seconds, then the reply streams in.</li>
+<li>A <code>tool</code> message shows the tool's <code>name</code> and <code>cmd</code>, then its output.</li>
+</ul>
+<p>The three <code>Bash</code> messages have an <code>output</code> file, so <code>zoetty record</code> ran their commands and saved what they printed. The <code>Edit</code> message changes a file instead of printing anything, so its <code>lines</code> are written by hand. The assistant's replies are written by hand too, because no model was run to make these docs. Every key is in the <a href="../clip-format/#message-chat-clips">clip format</a>.</p>
+<h2 id="recording-a-real-reply">Recording a real reply</h2>
+<p>Give an assistant message an <code>exec</code> command and an <code>output</code> file, and <code>zoetty record</code> saves a real reply:</p>
+<div class="highlight"><pre><span></span><code><span class="k">[[message]]</span>
+<span class="n">role</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"assistant"</span>
+<span class="n">exec</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"claude -p"</span>
+<span class="n">output</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"captures/answer.md"</span>
+<span class="n">expect</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"zoetty check"</span><span class="p">]</span>
 </code></pre></div>
 <p>The command gets the text of the last user message before it on stdin, so <code>claude -p</code> and <code>llm</code> work as they are. A command that needs the rest of the conversation has to get it itself, for example with <code>claude -p --continue</code>. zoetty never calls a model. The command does, with your credentials. <code>zoetty build</code> and <code>zoetty check</code> run nothing.</p>
 <h2 id="how-a-chat-clip-stays-honest">How a chat clip stays honest</h2>
