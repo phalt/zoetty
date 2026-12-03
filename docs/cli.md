@@ -54,7 +54,7 @@ If a spec is broken, or a run's `output` hasn't been recorded yet, `build` says 
 
 ## `zoetty check SPEC...`
 
-Checks each spec is valid and that every one of its `out` files exists and matches a fresh build. Nothing is written. Exits 1 if anything is wrong, so it's made for CI:
+Checks each spec is valid and that every one of its `out` files exists and matches a fresh build. In a chat clip, it also checks that every message shows the phrases in its `expect`. Nothing is written. Exits 1 if anything is wrong, so it's made for CI:
 
 ```sh
 zoetty check docs/clips/*.toml
@@ -63,6 +63,7 @@ zoetty check docs/clips/*.toml
 ```text
 ✓ docs/clips/hello.toml
 ✗ docs/clips/zen.svg is out of date: run zoetty build docs/clips/zen.toml
+✗ docs/clips/chat.toml: message 4 doesn't contain 'zoetty check'
 ```
 
 `check` doesn't re-record anything: it trusts the captures in your repo. It only needs zoetty installed, not the tools your clips show.
