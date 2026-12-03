@@ -150,6 +150,77 @@ def test_record_reports_broken_specs(invoke, spec):
     assert result.exit_code == 1 and "isn't valid TOML" in result.output
 
 
+CHAT = """
+label = "Chat"
+[record]
+setup = ["echo prepared > state"]
+[[message]]
+role = "user"
+text = "What's in state?"
+[[message]]
+role = "tool"
+name = "Bash"
+cmd = "cat state"
+output = "captures/state.ansi"
+expect = ["prepared"]
+[[message]]
+role = "assistant"
+exec = "cat; echo; cat state"
+output = "captures/reply.md"
+expect = ["What's in state?", "prepared"]
+[[message]]
+role = "user"
+text = "Shout it"
+[[message]]
+role = "tool"
+name = "Read"
+cmd = "skipped"
+output = "captures/kept.ansi"
+record = false
+[[message]]
+role = "assistant"
+exec = "tr a-z A-Z"
+output = "captures/shout.md"
+expect = ["SHOUT IT", "nope", "also nope"]
+[[message]]
+role = "assistant"
+exec = "echo 'no credentials' >&2; exit 3"
+output = "captures/broken.md"
+"""
+
+
+def test_record_runs_tools_like_runs_and_pipes_the_last_user_message_to_assistants(invoke, spec, tmp_path):
+    spec(CHAT)
+    (tmp_path / "captures").mkdir()
+    (tmp_path / "captures/broken.md").write_text("an earlier reply")
+    result = invoke("record", "clip.toml")
+    assert result.exit_code == 1
+    assert (tmp_path / "captures/state.ansi").read_bytes() == b"prepared\r\n"
+    assert (tmp_path / "captures/reply.md").read_text() == "What's in state?\nprepared\n"
+    assert (tmp_path / "captures/shout.md").read_text() == "SHOUT IT"
+    assert not (tmp_path / "captures/kept.ansi").exists() and "skipped" not in result.output
+    # A reply that failed doesn't replace the one recorded before.
+    assert (tmp_path / "captures/broken.md").read_text() == "an earlier reply"
+    assert result.output.splitlines()[1:] == [
+        "  ✓ cat state · exit 0 → captures/state.ansi",
+        "  ✓ cat; echo; cat state · exit 0 → captures/reply.md",
+        "  ✓ tr a-z A-Z · exit 0 → captures/shout.md",
+        "  ✗ message 6 doesn't contain 'nope', 'also nope'",
+        "  ✗ echo 'no credentials' >&2; exit 3 exited 3: kept captures/broken.md as it was",
+    ]
+
+
+def test_record_stops_a_chat_on_timeout(invoke, spec, tmp_path):
+    spec(
+        'label = "x"\n[record]\ntimeout = 0.5\n'
+        '[[message]]\nrole = "assistant"\nexec = "sleep 5"\noutput = "a.md"\n'
+        '[[message]]\nrole = "tool"\nname = "Bash"\ncmd = "true"\noutput = "b.ansi"\n'
+    )
+    result = invoke("record", "clip.toml")
+    assert result.exit_code == 1 and "✗ sleep 5 timed out after 0.5s" in result.output
+    assert not (tmp_path / "a.md").exists() and not (tmp_path / "b.ansi").exists()
+
+
 def test_themes_lists_every_preset(invoke):
     result = invoke("themes")
     assert result.exit_code == 0

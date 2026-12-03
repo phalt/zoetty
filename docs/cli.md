@@ -28,6 +28,15 @@ A command that exits non-zero is marked `!` and still recorded. A failing setup 
 
 Runs with `lines` are never executed, so `record` is safe to run on every clip.
 
+In a [chat clip](clip-format.md#message-chat-clips), tool messages with an `output` file are recorded the same way. An assistant message with `exec` gets its reply from that command, with the last user message on stdin. `record` exits 1 if a new recording doesn't contain a phrase from its message's `expect`, or if an assistant's command fails. A failed command leaves the old reply in place.
+
+```text
+docs/clips/chat.toml
+  ✓ zoetty check docs/clips/*.toml · exit 0 → docs/clips/captures/chat-check.ansi
+  ✓ claude -p · exit 0 → docs/clips/captures/chat-answer.md
+  ✗ message 4 doesn't contain 'zoetty check'
+```
+
 ## `zoetty build SPEC...`
 
 Renders each spec to its `out` files.

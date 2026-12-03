@@ -207,14 +207,40 @@ The clip is drawn as a coding agent in a terminal:
 | `text` | user, assistant | required for a user | The message. A user's text is typed as it is. An assistant's is [markdown](#markdown-in-replies). |
 | `name` | tool | required | The tool's name, such as `Bash` or `Edit`. |
 | `cmd` | tool | | Shown after the name: the command the tool ran, or the file it changed. |
-| `output` | tool | | A file holding the tool's captured output. |
+| `output` | assistant, tool | | A capture file that `zoetty record` writes: what the tool printed, or the assistant's reply as markdown (`.md`). See [recording messages](#recording-messages). |
 | `lines` | tool | | The tool's output written by hand, one [markup](#markup) string per line. |
+| `exec` | assistant, tool | a tool's `cmd` | What `zoetty record` runs. An assistant's `exec` gets the last user message on stdin, and needs `output`. |
+| `input` | tool | | Typed into the command while recording, as for a run. |
+| `record` | tool | `true` | Set to `false` to keep an `output` file but never re-record it. |
+| `expect` | assistant, tool | `[]` | Phrases the message must show. `zoetty record` fails when a new recording doesn't contain one. |
 | `status` | tool | `"ok"` | `"error"` turns the tool's dot red. |
 | `think` | assistant | `1.0` | Seconds the caret blinks before the reply. |
 | `run` | tool | `0.8` | Seconds before the tool's output appears. |
 | `pause` | all | `0.6` | Seconds after the message, before the next one. |
 
-A tool message has `output` or `lines`, not both. Output lines wider than the screen wrap, as they do for runs.
+An assistant message has `text`, or `exec` and `output`. A tool message has `output` or `lines`, not both. Output lines wider than the screen wrap, as they do for runs.
+
+### Recording messages
+
+`zoetty record` records a tool message that has an `output` file the way it records a run: in a pseudo-terminal, with `input`, `record = false` and `[record]` working the same.
+
+An assistant message with `exec` and `output` gets a real reply. `zoetty record` runs `exec` with the text of the last user message before it on stdin, and saves what the command prints to `output`. `claude -p` and `llm` work as they are. A command that needs the rest of the conversation has to get it itself, for example with `claude -p --continue`.
+
+```toml
+[[message]]
+role = "user"
+text = "How do I keep the demo in our README from going stale?"
+
+[[message]]
+role = "assistant"
+exec = "claude -p"
+output = "captures/answer.md"
+expect = ["zoetty check"]
+```
+
+The command runs in `[record] cwd`, with `[record] env` and `timeout`, through plain pipes rather than a terminal, so it doesn't colour its reply. zoetty never calls a model itself: the command does, with your credentials. `zoetty build` runs nothing, so it needs no network.
+
+A model replies differently every time. Put the phrases the clip relies on in `expect`, and `zoetty record` fails when a new reply drops one. If the command exits non-zero, `record` keeps the reply that was there and fails.
 
 ### Markdown in replies
 

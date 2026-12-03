@@ -53,6 +53,25 @@ def _render(clip: clips.Clip) -> dict[Path, str]:
     }
 
 
+def _in_terminal(clip: clips.Clip, env: dict[str, str], command: str, input: str | None) -> record.Result:
+    rows = clip.rows or 24
+    return record.run(
+        command, cwd=clip.record.cwd, env=env, cols=clip.cols, rows=rows, input=input, timeout=clip.record.timeout
+    )
+
+
+def _save(console: Console, clip: clips.Clip, shown: str, output: Path, result: record.Result) -> bool:
+    """Write a recording to its capture file and report it. False if it timed out, which stops the clip."""
+    if result.timed_out:
+        console.print(f"  [red]✗ {escape(shown)}[/] timed out after {clip.record.timeout:g}s")
+        return False
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_bytes(result.output)
+    mark = "[green]✓[/]" if result.exit_code == 0 else "[yellow]![/]"
+    console.print(f"  {mark} {escape(shown)} [dim]· exit {result.exit_code} → {escape(str(output))}[/]")
+    return True
+
+
 @click.group()
 @click.version_option(VERSION, prog_name="zoetty")
 def cli() -> None:
@@ -137,9 +156,8 @@ def record_(specs: tuple[Path, ...]) -> None:
         if clip is None:
             failed = True
             continue
-        runs = [run for run in clip.runs if run.recordable]
-        if not runs:
-            console.print(f"[yellow]•[/] {escape(str(path))}: nothing to record (no run has an output file)")
+        if not any(item.recordable for item in (*clip.runs, *clip.messages)):
+            console.print(f"[yellow]•[/] {escape(str(path))}: nothing to record (no run or message has an output file)")
             continue
         console.print(f"[bold]{escape(str(path))}[/]")
         env = record.environment(clip)
@@ -150,25 +168,37 @@ def record_(specs: tuple[Path, ...]) -> None:
             console.print(escape(error.output.rstrip()), style="dim")
             failed = True
             continue
-        for run in runs:
-            assert run.output is not None
-            result = record.run(
-                run.command,
-                cwd=clip.record.cwd,
-                env=env,
-                cols=clip.cols,
-                rows=clip.rows or 24,
-                input=run.input,
-                timeout=clip.record.timeout,
-            )
-            if result.timed_out:
-                console.print(f"  [red]✗ {escape(run.cmd)}[/] timed out after {clip.record.timeout:g}s")
+        for run in clip.runs:
+            if run.recordable:
+                assert run.output is not None
+                if not _save(console, clip, run.cmd, run.output, _in_terminal(clip, env, run.command, run.input)):
+                    failed = True
+                    break
+        heard = ""
+        for number, message in enumerate(clip.messages, 1):
+            if message.role == "user":
+                heard = message.text or ""
+            if not message.recordable:
+                continue
+            assert message.output is not None and message.command is not None
+            shown = message.cmd or message.command
+            if message.role == "assistant":
+                result = record.ask(clip, message.command, heard)
+                if result.exit_code:  # a failed model call is never the reply to keep
+                    console.print(
+                        f"  [red]✗ {escape(shown)}[/] exited {result.exit_code}:"
+                        f" kept {escape(str(message.output))} as it was"
+                    )
+                    failed = True
+                    continue
+            else:
+                result = _in_terminal(clip, env, message.command, message.input)
+            if not _save(console, clip, shown, message.output, result):
                 failed = True
                 break
-            run.output.parent.mkdir(parents=True, exist_ok=True)
-            run.output.write_bytes(result.output)
-            mark = "[green]✓[/]" if result.exit_code == 0 else "[yellow]![/]"
-            console.print(f"  {mark} {escape(run.cmd)} [dim]· exit {result.exit_code} → {escape(str(run.output))}[/]")
+            if phrases := timeline.missing(message):
+                console.print(f"  [red]✗ message {number}[/] doesn't contain {escape(', '.join(map(repr, phrases)))}")
+                failed = True
     if failed:
         raise SystemExit(1)
 

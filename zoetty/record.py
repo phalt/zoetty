@@ -1,4 +1,8 @@
-"""Run commands in a pseudo-terminal and capture what they print, colours and all."""
+"""Run commands in a pseudo-terminal and capture what they print, colours and all.
+
+An assistant's command is the exception: it gets the user's message on stdin and its reply is
+read from a plain pipe.
+"""
 
 import fcntl
 import os
@@ -128,3 +132,26 @@ def run(
         if marker != -1:
             del output[marker : marker + 2]
     return Result(process.wait(), bytes(output))
+
+
+def ask(clip: Clip, command: str, prompt: str) -> Result:
+    """Run an assistant's command with `prompt` on stdin and return what it wrote to stdout.
+
+    It runs in the clip's folder and environment through plain pipes, not a terminal: the reply
+    is markdown, so nothing should colour it. What it writes to stderr goes to zoetty's own.
+    """
+    process = subprocess.Popen(
+        ["/bin/sh", "-c", command],
+        stdin=subprocess.PIPE,
+        stdout=subprocess.PIPE,
+        cwd=clip.record.cwd,
+        env=os.environ | clip.record.env,
+        start_new_session=True,
+    )
+    try:
+        output, _ = process.communicate(prompt.encode(), timeout=clip.record.timeout)
+    except subprocess.TimeoutExpired:
+        os.killpg(process.pid, signal.SIGKILL)
+        output, _ = process.communicate()
+        return Result(None, output, timed_out=True)
+    return Result(process.returncode, output)
