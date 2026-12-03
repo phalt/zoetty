@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from zoetty import timeline
+from zoetty import metrics, timeline
 from zoetty.clip import load
 from zoetty.markup import Segment, plain
 
@@ -151,6 +151,14 @@ def test_lines_wider_than_the_terminal_wrap(spec):
 
 def test_wrap_keeps_empty_lines():
     assert timeline.wrap([], 10) == [[]]
+
+
+def test_fill_wraps_by_measured_width_when_given_one():
+    line = [Segment("iiii iiii iiii "), Segment("WWWW WWWW", ("bold",))]
+    assert timeline.fill(line, 60) == [line]  # 24 characters fit in 60
+    # In pixels of 14px sans, narrow i's share a row and wide bold W's don't: "WWWW" alone is 52.9px.
+    rows = timeline.fill(line, 60, lambda char, styles: metrics.width(char, 14, "bold" in styles))
+    assert rows == [[Segment("iiii iiii iiii")], [Segment("WWWW", ("bold",))], [Segment("WWWW", ("bold",))]]
 
 
 USER = 'label = "x"\ncols = 20\nhold = 1\n[[message]]\nrole = "user"\ntext = "Add a demo clip to the README please"\n'

@@ -127,6 +127,8 @@ make test
 
 New behaviour needs tests, and coverage stays at 100%. A new spec feature also gets an example in `docs/clips/` and on `docs/examples.md`.
 
+Chat clips lay out sans text with the advance widths in `zoetty/metrics.py`, measured from Liberation Sans in Chromium. To change the font or add characters, edit `scripts/measure_fonts.py` and run it with `uv run python scripts/measure_fonts.py`. It needs Node with [Playwright](https://playwright.dev) and its Chromium. With them installed, `make test` also checks the table against what Chromium draws.
+
 If you've changed how clips are written or built, update `docs/clip-format.md` or `docs/cli.md` to match. If a change alters what zoetty draws, rebuild the docs clips with `uv run zoetty build docs/clips/*.toml`; a test fails if they're stale.
 
 Make sure you add to `CHANGELOG.md` and `docs/CHANGELOG.md` what changes you have made. The two must be identical, and a test checks they are.

@@ -99,7 +99,7 @@ layers = [
     "zoetty.record | zoetty.svg | zoetty.html",
     "zoetty.timeline",
     "zoetty.clip",
-    "zoetty.ansi | zoetty.markdown | zoetty.themes",
+    "zoetty.ansi | zoetty.markdown | zoetty.metrics | zoetty.themes",
     "zoetty.markup",
     "zoetty.settings",
 ]
@@ -122,6 +122,7 @@ source_modules = [
     "zoetty.clip",
     "zoetty.ansi",
     "zoetty.markdown",
+    "zoetty.metrics",
     "zoetty.themes",
     "zoetty.markup",
     "zoetty.settings",

@@ -1,6 +1,7 @@
 """Turn a clip into timed lines: what appears on screen, and when."""
 
 import re
+from collections.abc import Callable
 from dataclasses import dataclass
 from itertools import dropwhile, groupby
 from operator import itemgetter
@@ -18,6 +19,8 @@ PROMPT = Segment("> ", ("bold",))
 BULLET = "● "
 RESULT = Segment("  ⎿ ", ("dim",))
 
+# How wide a character is, given its styles.
+Measure = Callable[[str, tuple[str, ...]], float]
 # (time, segments, has caret): a line before `_lines` works out when its caret ends.
 _Step = tuple[float, list[Segment], bool]
 
@@ -111,13 +114,25 @@ def wrap(segments: list[Segment], cols: int) -> list[list[Segment]]:
     return rows
 
 
-def fill(segments: list[Segment], width: int) -> list[list[Segment]]:
-    """Word-wrap a line into rows of at most `width` characters, breaking a word only if it's wider than a row."""
-    width = max(width, 1)
+def _fits(chars: list[tuple[str, tuple[str, ...]]], width: float, measure: Measure) -> int:
+    """How many of the characters fit in `width`: at least one, so a row always moves on."""
+    used = 0.0
+    for index, (char, styles) in enumerate(chars):
+        used += measure(char, styles)
+        if used > width:
+            return max(index, 1)
+    return len(chars)
+
+
+def fill(segments: list[Segment], width: float, measure: Measure = lambda char, styles: 1) -> list[list[Segment]]:
+    """Word-wrap a line into rows at most `width` wide, breaking a word only if it's wider than a row.
+
+    Width is in characters, unless `measure` gives each character (and its styles) a width.
+    """
     chars = [(char, segment.styles) for segment in segments for char in segment.text]
     rows = []
-    while len(chars) > width:
-        cut = max((index for index, (char, _) in enumerate(chars[: width + 1]) if char == " "), default=0) or width
+    while (fits := _fits(chars, width, measure)) < len(chars):
+        cut = max((index for index, (char, _) in enumerate(chars[: fits + 1]) if char == " "), default=0) or fits
         rows.append(chars[:cut])
         chars = list(dropwhile(lambda styled: styled[0] == " ", chars[cut:]))
     rows.append(chars)
