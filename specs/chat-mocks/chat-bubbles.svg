@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="470" viewBox="0 0 480 470" role="img" aria-label="A chat: the user asks how to stop a README demo going stale and the assistant answers with a zoetty check command">
+<title>A chat: the user asks how to stop a README demo going stale and the assistant answers with a zoetty check command</title>
+<style>
+.sans{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono","Liberation Mono",monospace;font-size:13px;white-space:pre}
+.a{animation-duration:15.68s;animation-iteration-count:infinite;animation-timing-function:step-end}
+.pulse{animation:chat-bubbles-pulse 1.2s ease-in-out infinite}
+@keyframes chat-bubbles-pulse{0%,100%{opacity:.25}50%{opacity:1}}
+.spin{animation:chat-bubbles-blink 0.8s step-end infinite}
+@keyframes chat-bubbles-blink{50%{opacity:.2}}
+@keyframes chat-bubbles-fade{0%{opacity:1}96.173%{opacity:1;animation-timing-function:ease}100%{opacity:0}}
+@keyframes chat-bubbles-e1{0%{opacity:0}2.353%{opacity:1}13.333%,100%{opacity:0}}
+@keyframes chat-bubbles-s3{0%,2.353%{transform:translateX(0);animation-timing-function:steps(10,end)}10.392%,100%{transform:translateX(340.2px)}}
+@keyframes chat-bubbles-e4{0%{opacity:0}2.353%,100%{opacity:1}}
+@keyframes chat-bubbles-e5{0%{opacity:0}13.333%,100%{opacity:1}}
+@keyframes chat-bubbles-e6{0%{opacity:0}15.098%{opacity:1}21.569%,100%{opacity:0}}
+@keyframes chat-bubbles-e7{0%{opacity:0}21.569%,100%{opacity:1}}
+@keyframes chat-bubbles-s9{0%,21.569%{transform:translateX(0);animation-timing-function:steps(9,end)}25.526%,100%{transform:translateX(307.4px)}}
+@keyframes chat-bubbles-s10{0%,25.526%{transform:translateX(0);animation-timing-function:steps(3,end)}27.130%,100%{transform:translateX(127.0px)}}
+@keyframes chat-bubbles-s11{0%,27.130%{transform:translateX(0);animation-timing-function:steps(7,end)}30.339%,100%{transform:translateX(238.0px)}}
+@keyframes chat-bubbles-s12{0%,30.339%{transform:translateX(0);animation-timing-function:steps(9,end)}34.189%,100%{transform:translateX(299.2px)}}
+@keyframes chat-bubbles-s13{0%,34.189%{transform:translateX(0);animation-timing-function:steps(6,end)}36.756%,100%{transform:translateX(200.8px)}}
+@keyframes chat-bubbles-e14{0%{opacity:0}21.569%,100%{opacity:1}}
+@keyframes chat-bubbles-e15{0%{opacity:0}43.815%{opacity:1}52.834%,100%{opacity:0}}
+@keyframes chat-bubbles-s17{0%,43.815%{transform:translateX(0);animation-timing-function:steps(7,end)}49.893%,100%{transform:translateX(258.2px)}}
+@keyframes chat-bubbles-e18{0%{opacity:0}43.815%,100%{opacity:1}}
+@keyframes chat-bubbles-e19{0%{opacity:0}52.834%,100%{opacity:1}}
+@keyframes chat-bubbles-e20{0%{opacity:0}54.599%{opacity:1}59.893%,100%{opacity:0}}
+@keyframes chat-bubbles-e21{0%{opacity:0}59.893%,100%{opacity:1}}
+@keyframes chat-bubbles-s23{0%,59.893%{transform:translateX(0);animation-timing-function:steps(9,end)}63.743%,100%{transform:translateX(299.2px)}}
+@keyframes chat-bubbles-s24{0%,63.743%{transform:translateX(0);animation-timing-function:steps(8,end)}67.166%,100%{transform:translateX(266.4px)}}
+@keyframes chat-bubbles-s25{0%,67.166%{transform:translateX(0);animation-timing-function:steps(2,end)}68.128%,100%{transform:translateX(77.8px)}}
+@keyframes chat-bubbles-e26{0%{opacity:0}59.893%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.a,.pulse,.spin{animation:none!important}.cover,.transient{display:none}}
+</style>
+<rect width="480" height="470" rx="10" fill="#ffffff"/>
+<line x1="0" x2="480" y1="408" y2="408" stroke="#d0d7de"/><rect x="20" y="418" width="440" height="36" rx="18" fill="#ffffff" stroke="#d0d7de"/><circle cx="440" cy="436" r="12" fill="#0969da"/><path d="M436 436h8m-4 -4l4 4-4 4" stroke="#fff" stroke-width="2" fill="none"/>
+<g class="a" style="animation-name:chat-bubbles-fade">
+<g class="a transient" style="animation-name:chat-bubbles-e1"><text class="sans" x="36" y="443" fill="#1f2328">How do I stop my README demo going stale?</text></g>
+<clipPath id="chat-bubbles-c2"><rect x="24" y="418" width="380" height="36"/></clipPath>
+<g class="a" style="animation-name:chat-bubbles-e4"><g clip-path="url(#chat-bubbles-c2)"><g class="a cover" style="animation-name:chat-bubbles-s3"><rect x="34" y="428" width="342.2" height="22" fill="#ffffff"/></g></g></g>
+<g class="a" style="animation-name:chat-bubbles-e5"><rect x="202.40000000000003" y="52" width="257.59999999999997" height="58" rx="16" fill="#0969da"/><text class="sans" x="216.40000000000003" y="76" fill="#ffffff">How do I stop my README demo</text><text class="sans" x="216.40000000000003" y="96" fill="#ffffff">going stale?</text></g>
+<g class="a transient" style="animation-name:chat-bubbles-e6"><circle class="pulse" style="animation-delay:0.0s" cx="36" cy="140" r="3.5" fill="#1f2328"/><circle class="pulse" style="animation-delay:0.2s" cx="48" cy="140" r="3.5" fill="#1f2328"/><circle class="pulse" style="animation-delay:0.4s" cx="60" cy="140" r="3.5" fill="#1f2328"/></g>
+<g class="a" style="animation-name:chat-bubbles-e7"><rect x="20" y="122" width="370" height="144" rx="16" fill="#eef1f4"/><text class="sans" x="34" y="147" fill="#1f2328">Keep the clip&#x27;s spec in your repo and</text><text class="sans" x="34" y="167" fill="#1f2328">check it in CI:</text><rect x="32" y="178" width="346" height="30" rx="6" fill="#1f2328"/><text class="mono" x="44" y="198" fill="#e6edf3">zoetty check docs/clips/*.toml</text><text class="sans" x="34" y="231" fill="#1f2328">It fails the build the moment a clip</text><text class="sans" x="34" y="251" fill="#1f2328">stops matching its spec.</text></g>
+<clipPath id="chat-bubbles-c8"><rect x="20" y="122" width="370" height="144"/></clipPath>
+<g class="a" style="animation-name:chat-bubbles-e14"><g clip-path="url(#chat-bubbles-c8)"><g class="a cover" style="animation-name:chat-bubbles-s9"><rect x="32" y="132" width="309.4" height="20" fill="#eef1f4"/></g><g class="a cover" style="animation-name:chat-bubbles-s10"><rect x="32" y="152" width="129.0" height="20" fill="#eef1f4"/></g><g class="a cover" style="animation-name:chat-bubbles-s11"><rect x="42" y="182" width="240.0" height="22" fill="#1f2328"/></g><g class="a cover" style="animation-name:chat-bubbles-s12"><rect x="32" y="216" width="301.2" height="20" fill="#eef1f4"/></g><g class="a cover" style="animation-name:chat-bubbles-s13"><rect x="32" y="236" width="202.8" height="20" fill="#eef1f4"/></g></g></g>
+<g class="a transient" style="animation-name:chat-bubbles-e15"><text class="sans" x="36" y="443" fill="#1f2328">Does CI need my tool installed?</text></g>
+<clipPath id="chat-bubbles-c16"><rect x="24" y="418" width="380" height="36"/></clipPath>
+<g class="a" style="animation-name:chat-bubbles-e18"><g clip-path="url(#chat-bubbles-c16)"><g class="a cover" style="animation-name:chat-bubbles-s17"><rect x="34" y="428" width="260.2" height="22" fill="#ffffff"/></g></g></g>
+<g class="a" style="animation-name:chat-bubbles-e19"><rect x="268.0" y="278" width="192.0" height="58" rx="16" fill="#0969da"/><text class="sans" x="282.0" y="302" fill="#ffffff">Does CI need my tool</text><text class="sans" x="282.0" y="322" fill="#ffffff">installed?</text></g>
+<g class="a transient" style="animation-name:chat-bubbles-e20"><circle class="pulse" style="animation-delay:0.0s" cx="36" cy="366" r="3.5" fill="#1f2328"/><circle class="pulse" style="animation-delay:0.2s" cx="48" cy="366" r="3.5" fill="#1f2328"/><circle class="pulse" style="animation-delay:0.4s" cx="60" cy="366" r="3.5" fill="#1f2328"/></g>
+<g class="a" style="animation-name:chat-bubbles-e21"><rect x="20" y="348" width="370" height="80" rx="16" fill="#eef1f4"/><text class="sans" x="34" y="373" fill="#1f2328">No. Captures are committed files, so</text><text class="sans" x="34" y="393" fill="#1f2328">check only rebuilds the clip and</text><text class="sans" x="34" y="413" fill="#1f2328">compares.</text></g>
+<clipPath id="chat-bubbles-c22"><rect x="20" y="348" width="370" height="80"/></clipPath>
+<g class="a" style="animation-name:chat-bubbles-e26"><g clip-path="url(#chat-bubbles-c22)"><g class="a cover" style="animation-name:chat-bubbles-s23"><rect x="32" y="358" width="301.2" height="20" fill="#eef1f4"/></g><g class="a cover" style="animation-name:chat-bubbles-s24"><rect x="32" y="378" width="268.4" height="20" fill="#eef1f4"/></g><g class="a cover" style="animation-name:chat-bubbles-s25"><rect x="32" y="398" width="79.8" height="20" fill="#eef1f4"/></g></g></g>
+</g>
+<path d="M0 10a10 10 0 0 1 10-10h460a10 10 0 0 1 10 10v24h-480z" fill="#f6f8fa"/><circle cx="18" cy="17.0" r="5.5" fill="#1f2328" opacity=".3"/><circle cx="36" cy="17.0" r="5.5" fill="#1f2328" opacity=".3"/><circle cx="54" cy="17.0" r="5.5" fill="#1f2328" opacity=".3"/><text x="240.0" y="22.0" text-anchor="middle" opacity=".55" fill="#1f2328" class="sans" font-size="13">Assistant</text>
+</svg>
